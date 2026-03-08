@@ -21,11 +21,9 @@ export default function Score() {
     setErr(null)
     setResult(null)
     setLoading(true)
-
     try {
       const form = new FormData()
       form.append('file', file)
-
       const res = await api.post('/api/score/upload', form, {
         headers: { 'Content-Type': 'multipart/form-data' },
       })
@@ -67,11 +65,8 @@ export default function Score() {
           onClick={score}
           className="btn-primary-grad"
         >
-          {loading ? (
-            <><span className="spinner-sm" />Scoring…</>
-          ) : '⚡ Run Score'}
+          {loading ? <><span className="spinner-sm" />Scoring…</> : '⚡ Run Score'}
         </button>
-
         {runId && (
           <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
             Run ID: <span style={{ fontFamily: 'monospace', color: 'var(--text)', fontWeight: 600 }}>{runId}</span>
@@ -90,37 +85,63 @@ export default function Score() {
       {result && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
 
-          {/* ── 1. Summary Gauge + Histogram ── */}
+          {/* ── 1. Summary stat strip ── */}
+          {summary.total_employees > 0 && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 12 }}>
+              {[
+                { label: 'Total Employees',   value: summary.total_employees,  icon: '👥', accent: 'linear-gradient(180deg,#2563eb,#1d4ed8)' },
+                { label: 'High Risk',         value: summary.high_risk_count,  icon: '🔴', accent: 'linear-gradient(180deg,#ef4444,#dc2626)' },
+                { label: 'High Risk %',       value: `${summary.high_risk_pct}%`, icon: '⚠️', accent: 'linear-gradient(180deg,#f59e0b,#d97706)' },
+                { label: 'Avg Attrition Prob',value: `${(summary.avg_attrition_prob * 100).toFixed(1)}%`, icon: '📈', accent: 'linear-gradient(180deg,#6366f1,#4f46e5)' },
+              ].map(c => (
+                <div key={c.label} className="stat-card" style={{ '--stat-accent': c.accent }}>
+                  <div className="stat-card-head">
+                    <div className="stat-card-label">{c.label}</div>
+                    <div className="stat-card-ico">{c.icon}</div>
+                  </div>
+                  <div className="stat-card-value">{c.value}</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* ── 2. Risk Donut + Probability Histogram ── */}
           <div>
             <div className="section-title">
-              🎯 Overall Attrition Risk
-              <span className="sub">summary of this snapshot</span>
+              🎯 Risk Distribution
+              <span className="sub">snapshot overview</span>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-              <div className="content-card card-accent-red" style={{ padding: '18px 20px' }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text)', marginBottom: 12 }}>
-                  🔴 Risk Gauge
+              <div className="content-card card-accent-red" style={{ padding: '16px 18px' }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text)', marginBottom: 10 }}>
+                  🍩 Risk Band Breakdown
                 </div>
-                <RiskGauge summary={summary} />
+                <RiskGauge data={
+                  cd.risk_distribution?.labels
+                    ? Object.fromEntries(
+                        cd.risk_distribution.labels.map((l, i) => [l, cd.risk_distribution.values[i]])
+                      )
+                    : cd.risk_distribution
+                } />
               </div>
-              <div className="content-card card-accent-amber" style={{ padding: '18px 20px' }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text)', marginBottom: 12 }}>
-                  📊 Probability Distribution
+              <div className="content-card card-accent-amber" style={{ padding: '16px 18px' }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>
+                  📊 Attrition Probability Histogram
                 </div>
-                <div style={{ fontSize: 11, color: 'var(--text-xs)', marginBottom: 10 }}>
-                  How employees spread across 0–1 attrition probability
+                <div style={{ fontSize: 11, color: 'var(--text-xs)', marginBottom: 8 }}>
+                  Distribution from 0 (stay) → 1 (leave)
                 </div>
                 <RiskHistogram data={cd.risk_score_histogram} />
               </div>
             </div>
           </div>
 
-          {/* ── 2. Word Cloud ── */}
+          {/* ── 3. Word Cloud (drivers) ── */}
           {cd.driver_word_cloud?.length > 0 && (
             <div>
               <div className="section-title">
                 ☁️ Attrition Drivers Word Cloud
-                <span className="sub">frequency of departure drivers across employees</span>
+                <span className="sub">most common departure reasons across employees — bigger = more frequent</span>
               </div>
               <div className="content-card card-accent-purple" style={{ padding: '18px 20px' }}>
                 <WordCloud data={cd.driver_word_cloud} />
@@ -128,12 +149,12 @@ export default function Score() {
             </div>
           )}
 
-          {/* ── 3. Heatmap ── */}
+          {/* ── 4. Dept × Risk Heatmap ── */}
           {cd.dept_risk_heatmap?.departments?.length > 0 && (
             <div>
               <div className="section-title">
-                🗺️ Department × Risk Band Matrix
-                <span className="sub">how many employees in each risk level per department</span>
+                🗺️ Department × Risk Band Heatmap
+                <span className="sub">headcount by department and risk level — darker = more people</span>
               </div>
               <div className="content-card card-accent-blue" style={{ padding: '18px 20px' }}>
                 <DeptRiskHeatmap data={cd.dept_risk_heatmap} />
@@ -141,16 +162,13 @@ export default function Score() {
             </div>
           )}
 
-          {/* ── 4. Risk Distribution + Avg Value charts ── */}
+          {/* ── 5. Avg Value Charts ── */}
           <div>
             <div className="section-title">
-              📈 Risk & Value Analytics
-              <span className="sub">from scored dataset</span>
+              💰 Preserved Value at Risk
+              <span className="sub">estimated value if high-risk employees leave</span>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12 }}>
-              <div className="content-card card-accent-red" style={{ padding: 0, overflow: 'hidden' }}>
-                <RiskChart data={cd.risk_distribution} />
-              </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               <div className="content-card card-accent-sky" style={{ padding: 0, overflow: 'hidden' }}>
                 <HorizontalBarChart title="Avg preserved value by level" data={cd.avg_by_level} />
               </div>
@@ -160,12 +178,12 @@ export default function Score() {
             </div>
           </div>
 
-          {/* ── 5. Feature Importance ── */}
+          {/* ── 6. Feature Importance ── */}
           {cd.global_feature_importance?.length > 0 && (
             <div>
               <div className="section-title">
                 🧠 Global Feature Importance
-                <span className="sub">what drives the model's predictions (gain-based)</span>
+                <span className="sub">what drives the model's predictions (gain-based, top 12)</span>
               </div>
               <div className="content-card card-accent-emerald" style={{ padding: '18px 20px' }}>
                 <FeatureImportanceChart data={cd.global_feature_importance} />
@@ -173,45 +191,32 @@ export default function Score() {
             </div>
           )}
 
-          {/* ── 6. Downloads ── */}
+          {/* ── 7. Downloads ── */}
           <div className="content-card card-accent-emerald" style={{ padding: '16px 20px' }}>
             <div className="section-title">⬇️ Downloads</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              <a
-                className="btn-secondary"
-                href={`${import.meta.env.VITE_API_BASE || ''}/api/score/${runId}/download/action`}
-              >
+              <a className="btn-secondary" href={`${import.meta.env.VITE_API_BASE || ''}/api/score/${runId}/download/action`}>
                 📋 action_list.csv
               </a>
-              <a
-                className="btn-secondary"
-                href={`${import.meta.env.VITE_API_BASE || ''}/api/score/${runId}/download/scored`}
-              >
+              <a className="btn-secondary" href={`${import.meta.env.VITE_API_BASE || ''}/api/score/${runId}/download/scored`}>
                 📊 scored_all_with_value_and_riskbands.csv
               </a>
             </div>
           </div>
 
-          {/* ── 7. Action Table ── */}
+          {/* ── 8. Action Table ── */}
           <DataTable title="Action list (Top High-Risk)" rows={result.action_list} />
           <DataTable title="Scored dataset (preview: first 200 rows)" rows={result.scored_preview} />
 
-          {/* ── 8. Debug ── */}
+          {/* ── 9. Debug (collapsed) ── */}
           <details>
-            <summary style={{
-              cursor: 'pointer', fontSize: 12,
-              fontWeight: 600, color: 'var(--text-muted)',
-              padding: '6px 0',
-            }}>
+            <summary style={{ cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', padding: '6px 0' }}>
               🔧 Debug info
             </summary>
             <div className="content-card" style={{ padding: '14px 16px', marginTop: 8 }}>
-              <pre style={{
-                fontSize: 11, overflow: 'auto',
-                background: '#f8fafc', border: '1px solid var(--border)',
-                borderRadius: 8, padding: '10px 12px',
-                color: 'var(--text-muted)',
-              }}>{JSON.stringify(result.debug, null, 2)}</pre>
+              <pre style={{ fontSize: 11, overflow: 'auto', background: '#f8fafc', border: '1px solid var(--border)', borderRadius: 8, padding: '10px 12px', color: 'var(--text-muted)' }}>
+                {JSON.stringify(result.debug, null, 2)}
+              </pre>
             </div>
           </details>
 

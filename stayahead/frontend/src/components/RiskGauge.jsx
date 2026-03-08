@@ -1,146 +1,115 @@
+import React, { useState } from 'react'
+
 /**
- * RiskGauge — SVG semicircle gauge showing overall attrition risk %.
- * Inspired by Policy Dashboard's StatusRing chart.
+ * RiskDonut — SVG donut chart for risk band distribution
+ * data: { High: N, Medium: N, Low: N }
  */
-import React from 'react'
+export default function RiskDonut({ data }) {
+  const [hover, setHover] = useState(null)
 
-function polarToXY(cx, cy, r, angleDeg) {
-  const rad = ((angleDeg - 90) * Math.PI) / 180
-  return {
-    x: cx + r * Math.cos(rad),
-    y: cy + r * Math.sin(rad),
+  const BANDS = [
+    { key: 'High',   color: '#ef4444', label: '🔴 High Risk' },
+    { key: 'Medium', color: '#f59e0b', label: '🟡 Medium Risk' },
+    { key: 'Low',    color: '#22c55e', label: '🟢 Low Risk' },
+  ]
+
+  const total = BANDS.reduce((s, b) => s + (data?.[b.key] ?? 0), 0)
+
+  if (!data || !total) {
+    return (
+      <div style={{ padding: '28px 16px', textAlign: 'center', color: 'var(--text-xs)', fontSize: 12 }}>
+        No risk distribution data
+      </div>
+    )
   }
-}
 
-function arcPath(cx, cy, r, startDeg, endDeg) {
-  const s = polarToXY(cx, cy, r, startDeg)
-  const e = polarToXY(cx, cy, r, endDeg)
-  const large = endDeg - startDeg > 180 ? 1 : 0
-  return `M ${s.x} ${s.y} A ${r} ${r} 0 ${large} 1 ${e.x} ${e.y}`
-}
+  // SVG donut via stroke-dasharray trick
+  const R = 52, cx = 70, cy = 70
+  const circumference = 2 * Math.PI * R
 
-export default function RiskGauge({ summary }) {
-  const pct = summary?.high_risk_pct ?? 0
-  const total = summary?.total_employees ?? 0
-  const highCount = summary?.high_risk_count ?? 0
-  const avgProb = summary?.avg_attrition_prob ?? 0
+  let offset = 0
+  const slices = BANDS.map(b => {
+    const val = data[b.key] ?? 0
+    const pct = val / total
+    const dash = circumference * pct
+    const gap  = circumference - dash
+    const slice = { ...b, val, pct, dash, gap, offset }
+    offset += dash
+    return slice
+  })
 
-  // semicircle: -90° to 90° (top half)
-  const START = -90
-  const END = 90
-  const RANGE = END - START
-  const fillEnd = START + (pct / 100) * RANGE
-
-  const CX = 100, CY = 100, R = 70, STROKE = 12
-  const trackR = R
-
-  // risk level colors
-  let riskColor, riskLabel, riskBg
-  if (pct >= 30) {
-    riskColor = '#ef4444'; riskLabel = 'High Risk'; riskBg = '#fef2f2'
-  } else if (pct >= 15) {
-    riskColor = '#f59e0b'; riskLabel = 'Moderate Risk'; riskBg = '#fffbeb'
-  } else {
-    riskColor = '#22c55e'; riskLabel = 'Low Risk'; riskBg = '#f0fdf4'
-  }
+  const highPct = Math.round(((data['High'] ?? 0) / total) * 100)
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-      {/* SVG gauge */}
-      <div style={{ flexShrink: 0 }}>
-        <svg width={200} height={120} viewBox="0 0 200 120">
-          {/* track arc */}
-          <path
-            d={arcPath(CX, CY, trackR, START, END)}
-            fill="none"
-            stroke="#f1f5f9"
-            strokeWidth={STROKE}
-            strokeLinecap="round"
-          />
-          {/* fill arc */}
-          {pct > 0 && (
-            <path
-              d={arcPath(CX, CY, trackR, START, fillEnd)}
+    <div style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '12px 14px' }}>
+      {/* SVG Donut */}
+      <div style={{ position: 'relative', flexShrink: 0 }}>
+        <svg width={140} height={140} style={{ overflow: 'visible' }}>
+          {/* Base ring */}
+          <circle cx={cx} cy={cy} r={R} fill="none" stroke="#f1f5f9" strokeWidth={20} />
+
+          {slices.map(s => (
+            <circle
+              key={s.key}
+              cx={cx} cy={cy} r={R}
               fill="none"
-              stroke={riskColor}
-              strokeWidth={STROKE}
-              strokeLinecap="round"
+              stroke={s.color}
+              strokeWidth={hover === s.key ? 24 : 20}
+              strokeDasharray={`${s.dash} ${s.gap}`}
+              strokeDashoffset={-s.offset}
+              strokeLinecap="butt"
+              style={{
+                transform: 'rotate(-90deg)',
+                transformOrigin: `${cx}px ${cy}px`,
+                transition: 'stroke-width .14s',
+                cursor: 'default',
+                opacity: hover && hover !== s.key ? 0.6 : 1,
+              }}
+              onMouseEnter={() => setHover(s.key)}
+              onMouseLeave={() => setHover(null)}
             />
-          )}
-          {/* tick marks at 15% and 30% */}
-          {[15, 30].map(tick => {
-            const angle = START + (tick / 100) * RANGE
-            const inner = polarToXY(CX, CY, trackR - STROKE / 2 - 2, angle)
-            const outer = polarToXY(CX, CY, trackR + STROKE / 2 + 2, angle)
-            return (
-              <line
-                key={tick}
-                x1={inner.x} y1={inner.y}
-                x2={outer.x} y2={outer.y}
-                stroke="#e2e8f0"
-                strokeWidth={1.5}
-              />
-            )
-          })}
-          {/* center percentage text */}
-          <text
-            x={CX}
-            y={CY + 8}
-            textAnchor="middle"
-            style={{ fontSize: 26, fontWeight: 800, fill: riskColor, fontFamily: 'inherit' }}
-          >
-            {pct.toFixed(1)}%
+          ))}
+
+          {/* Center text */}
+          <text x={cx} y={cy - 6} textAnchor="middle" fontSize={22} fontWeight={800} fill="#0f172a">
+            {highPct}%
           </text>
-          <text
-            x={CX}
-            y={CY + 24}
-            textAnchor="middle"
-            style={{ fontSize: 9, fontWeight: 600, fill: '#94a3b8', fontFamily: 'inherit' }}
-          >
-            HIGH RISK
+          <text x={cx} y={cy + 12} textAnchor="middle" fontSize={10} fill="#475569">
+            High Risk
           </text>
-          {/* axis labels */}
-          <text x={30} y={CY + 14} textAnchor="middle"
-            style={{ fontSize: 8, fill: '#94a3b8', fontFamily: 'inherit' }}>0%</text>
-          <text x={CX} y={28} textAnchor="middle"
-            style={{ fontSize: 8, fill: '#94a3b8', fontFamily: 'inherit' }}>50%</text>
-          <text x={170} y={CY + 14} textAnchor="middle"
-            style={{ fontSize: 8, fill: '#94a3b8', fontFamily: 'inherit' }}>100%</text>
         </svg>
       </div>
 
-      {/* stats */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {/* risk badge */}
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 6,
-          padding: '4px 12px',
-          borderRadius: 999,
-          background: riskBg,
-          border: `1px solid ${riskColor}40`,
-          fontSize: 12,
-          fontWeight: 700,
-          color: riskColor,
-        }}>
-          {pct >= 30 ? '🔴' : pct >= 15 ? '🟡' : '🟢'} {riskLabel}
+      {/* Legend */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
+        {slices.map(s => {
+          const pctStr = (s.pct * 100).toFixed(1)
+          return (
+            <div
+              key={s.key}
+              onMouseEnter={() => setHover(s.key)}
+              onMouseLeave={() => setHover(null)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                opacity: hover && hover !== s.key ? 0.5 : 1,
+                transition: 'opacity .12s',
+                cursor: 'default',
+              }}
+            >
+              <div style={{ width: 10, height: 10, borderRadius: 3, background: s.color, flexShrink: 0 }} />
+              <div style={{ flex: 1, fontSize: 12, fontWeight: 600, color: 'var(--text)' }}>{s.label}</div>
+              <div style={{ textAlign: 'right' }}>
+                <div style={{ fontSize: 14, fontWeight: 800, color: s.color }}>{s.val}</div>
+                <div style={{ fontSize: 10, color: 'var(--text-xs)' }}>{pctStr}%</div>
+              </div>
+            </div>
+          )
+        })}
+        <div style={{ marginTop: 2, fontSize: 10, color: 'var(--text-xs)' }}>
+          Total: {total} employees
         </div>
-
-        {[
-          { label: 'Total employees', value: total.toLocaleString() },
-          { label: 'High-risk employees', value: highCount.toLocaleString(), color: '#ef4444' },
-          { label: 'Avg attrition probability', value: `${(avgProb * 100).toFixed(1)}%`, color: '#1e40af' },
-        ].map(row => (
-          <div key={row.label} style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-            <div style={{ fontSize: 10, color: 'var(--text-xs)', fontWeight: 600 }}>
-              {row.label}
-            </div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: row.color || 'var(--text)', letterSpacing: '-0.02em' }}>
-              {row.value}
-            </div>
-          </div>
-        ))}
       </div>
     </div>
   )

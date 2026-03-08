@@ -1,127 +1,95 @@
-/**
- * FeatureImportanceChart — horizontal bar chart for global feature importance.
- * Clean design with gradient bars, inspired by Policy Dashboard source bar.
- */
 import React, { useState } from 'react'
 
-export default function FeatureImportanceChart({ data = [] }) {
-  const [hovered, setHovered] = useState(null)
+/**
+ * FeatureImportanceBar — horizontal bar chart for global feature importance
+ * data: [{feature, gain, weight}]  weight 0-1
+ */
+export default function FeatureImportanceBar({ data = [] }) {
+  const [hover, setHover] = useState(null)
 
   if (!data.length) {
     return (
-      <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-xs)', fontSize: 12 }}>
-        Feature importance not available
+      <div style={{ padding: '28px 16px', textAlign: 'center', color: 'var(--text-xs)', fontSize: 12 }}>
+        No feature importance data available
       </div>
     )
   }
 
-  const maxGain = Math.max(...data.map(d => d.gain))
+  const items = data.slice(0, 12) // top 12
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      {data.map((item, i) => {
-        const pct = maxGain > 0 ? (item.gain / maxGain) * 100 : 0
-        const isHov = hovered === i
-        const rank = i + 1
-
-        // color gradient by rank
-        const colors = [
-          'linear-gradient(90deg, #1e40af, #2563eb)',
-          'linear-gradient(90deg, #1d4ed8, #3b82f6)',
-          'linear-gradient(90deg, #0369a1, #0ea5e9)',
-          'linear-gradient(90deg, #0891b2, #22d3ee)',
-        ]
-        const barColor = rank <= 3
-          ? 'linear-gradient(90deg, #b45309, #f59e0b)'
-          : rank <= 7
-            ? colors[1]
-            : colors[3]
-
-        return (
-          <div
-            key={item.feature}
-            onMouseEnter={() => setHovered(i)}
-            onMouseLeave={() => setHovered(null)}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '3px 0',
-              cursor: 'default',
-            }}
-          >
-            {/* rank badge */}
-            <div style={{
-              width: 20,
-              height: 20,
-              borderRadius: 6,
-              background: rank <= 3 ? '#fef3c7' : '#f1f5f9',
-              color: rank <= 3 ? '#92400e' : 'var(--text-muted)',
-              fontSize: 10,
-              fontWeight: 700,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}>
-              {rank}
-            </div>
-
-            {/* label */}
-            <div style={{
-              width: 130,
-              flexShrink: 0,
-              fontSize: 11,
-              fontWeight: rank <= 3 ? 700 : 600,
-              color: isHov ? 'var(--primary)' : 'var(--text)',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-              transition: 'color .14s',
-            }} title={item.feature}>
-              {item.feature}
-            </div>
-
-            {/* bar track */}
-            <div style={{
-              flex: 1,
-              height: 10,
-              background: '#f1f5f9',
-              borderRadius: 999,
-              overflow: 'hidden',
-              position: 'relative',
-            }}>
-              <div style={{
-                width: `${pct}%`,
-                height: '100%',
-                background: barColor,
-                borderRadius: 999,
-                transition: 'width .3s ease',
-                boxShadow: isHov ? '0 0 6px rgba(37,99,235,.3)' : 'none',
-              }} />
-            </div>
-
-            {/* value label */}
-            <div style={{
-              width: 48,
-              fontSize: 10,
-              fontWeight: 600,
-              color: 'var(--text-muted)',
-              textAlign: 'right',
-              flexShrink: 0,
-            }}>
-              {item.gain >= 1000
-                ? `${(item.gain / 1000).toFixed(1)}k`
-                : item.gain >= 1
-                  ? item.gain.toFixed(0)
-                  : item.gain.toFixed(2)}
-            </div>
+    <div style={{ padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: 7 }}>
+      {items.map((item, i) => (
+        <div
+          key={i}
+          onMouseEnter={() => setHover(i)}
+          onMouseLeave={() => setHover(null)}
+          style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'default' }}
+        >
+          {/* Rank */}
+          <div style={{
+            width: 18,
+            textAlign: 'right',
+            fontSize: 10,
+            color: i < 3 ? '#1e3a5f' : 'var(--text-xs)',
+            fontWeight: 700,
+            flexShrink: 0,
+          }}>
+            {i + 1}
           </div>
-        )
-      })}
 
-      <div style={{ fontSize: 10, color: 'var(--text-xs)', marginTop: 4 }}>
-        Gain-based importance — higher = feature has more impact on the model's predictions
+          {/* Label */}
+          <div style={{
+            width: 140,
+            fontSize: 11,
+            fontWeight: i < 3 ? 700 : 500,
+            color: hover === i ? '#1e3a5f' : 'var(--text)',
+            flexShrink: 0,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          }}>
+            {i === 0 ? '🥇 ' : i === 1 ? '🥈 ' : i === 2 ? '🥉 ' : ''}
+            {item.feature}
+          </div>
+
+          {/* Bar track */}
+          <div style={{
+            flex: 1,
+            height: 14,
+            background: '#f1f5f9',
+            borderRadius: 999,
+            overflow: 'hidden',
+            position: 'relative',
+          }}>
+            <div style={{
+              width: `${(item.weight * 100).toFixed(1)}%`,
+              height: '100%',
+              background: `linear-gradient(90deg,
+                ${i < 3 ? '#1e3a5f' : '#2563eb'} 0%,
+                ${i < 3 ? '#2563eb' : '#60a5fa'} 100%)`,
+              borderRadius: 999,
+              transition: 'width .3s ease',
+              boxShadow: hover === i ? '0 0 6px rgba(37,99,235,.4)' : 'none',
+            }} />
+          </div>
+
+          {/* Weight label */}
+          <div style={{
+            width: 38,
+            textAlign: 'right',
+            fontSize: 10,
+            color: 'var(--text-muted)',
+            fontWeight: 600,
+            flexShrink: 0,
+          }}>
+            {(item.weight * 100).toFixed(0)}%
+          </div>
+        </div>
+      ))}
+
+      <div style={{ marginTop: 4, fontSize: 10, color: 'var(--text-xs)' }}>
+        Relative importance (gain-based, top {items.length} features)
       </div>
     </div>
   )
