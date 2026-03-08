@@ -396,6 +396,78 @@ def _chart_risk_distribution(df: pd.DataFrame):
     return {"labels": order, "values": counts.tolist()}
 
 
+def _chart_driver_word_cloud(score_df: pd.DataFrame, top_n: int = 30):
+    """Count frequency of each driver name across all employees."""
+    if "top_drivers" not in score_df.columns:
+        return []
+    from collections import Counter
+    counter: Counter = Counter()
+    for row in score_df["top_drivers"].dropna():
+        for d in str(row).split(";"):
+            d = d.strip()
+            if d:
+                counter[d] += 1
+    if not counter:
+        return []
+    items = counter.most_common(top_n)
+    max_v = items[0][1]
+    return [{"text": t, "value": v, "weight": round(v / max_v, 3)} for t, v in items]
+
+
+def _chart_dept_risk_heatmap(score_df: pd.DataFrame):
+    """Cross-tab: department × risk band, returns cells for heatmap."""
+    if DEPT_COL_FOR_CHART not in score_df.columns or "risk_band" not in score_df.columns:
+        return {"departments": [], "bands": [], "cells": []}
+    bands = ["High", "Medium", "Low"]
+    ct = (
+        score_df.groupby([DEPT_COL_FOR_CHART, "risk_band"])
+        .size()
+        .unstack(fill_value=0)
+        .reindex(columns=bands, fill_value=0)
+    )
+    ct = ct[ct.sum(axis=1) > 0]
+    ct["_total"] = ct.sum(axis=1)
+    ct = ct.sort_values("_total", ascending=False).drop(columns="_total").head(15)
+    max_val = int(ct.values.max()) if ct.size > 0 else 1
+    cells = []
+    for dept in ct.index:
+        for band in bands:
+            v = int(ct.loc[dept, band])
+            cells.append({"dept": str(dept), "band": band, "value": v,
+                          "weight": round(v / max_val, 3) if max_val > 0 else 0})
+    return {"departments": [str(d) for d in ct.index.tolist()], "bands": bands, "cells": cells, "max": max_val}
+
+
+def _chart_global_feature_importance(model, trained_cols: list, top_n: int = 15):
+    """Global feature importance from the XGBoost model (gain-based)."""
+    try:
+        booster = model.get_booster()
+        scores = booster.get_score(importance_type="gain")
+        items = sorted(scores.items(), key=lambda x: x[1], reverse=True)[:top_n]
+        max_v = items[0][1] if items else 1
+        result = []
+        for feat, gain in items:
+            label = clean_display_name(feat.split("_", 1)[0] if "_" in feat else feat) or feat
+            result.append({"feature": label, "raw_feature": feat, "gain": round(gain, 3),
+                           "weight": round(gain / max_v, 3)})
+        return result
+    except Exception:
+        return []
+
+
+def _chart_risk_score_histogram(score_df: pd.DataFrame, bins: int = 10):
+    """Histogram of pred_prob_leave_6m (0-1 in equal bins)."""
+    if "pred_prob_leave_6m" not in score_df.columns:
+        return {"labels": [], "values": []}
+    probs = score_df["pred_prob_leave_6m"].dropna().clip(0, 1)
+    edges = [i / bins for i in range(bins + 1)]
+    labels = [f"{edges[i]:.1f}–{edges[i+1]:.1f}" for i in range(bins)]
+    values = [int(((probs >= edges[i]) & (probs < edges[i + 1])).sum()) for i in range(bins)]
+    # include right edge in last bin
+    values[-1] += int((probs == 1.0).sum())
+    return {"labels": labels, "values": values}
+
+
 def _chart_avg_value_by_group(action_df: pd.DataFrame, group_col: str, top_k: int = 15):
     if group_col not in action_df.columns or action_df.empty:
         return {"labels": [], "values": [], "group_col": group_col}
@@ -473,9 +545,21 @@ def score_and_save(score_df: pd.DataFrame, artifact_dir: Path, score_out_dir: Pa
     (score_out_dir / "value_layer_debug.json").write_text(json.dumps(debug, indent=2))
 
     chart_data = {
-        "risk_distribution": _chart_risk_distribution(score_df),
-        "avg_by_level": _chart_avg_value_by_group(action_df, LEVEL_COL_FOR_CHART, top_k=20),
-        "avg_by_department": _chart_avg_value_by_group(action_df, DEPT_COL_FOR_CHART, top_k=15),
+        "risk_distribution":        _chart_risk_distribution(score_df),
+        "avg_by_level":             _chart_avg_value_by_group(action_df, LEVEL_COL_FOR_CHART, top_k=20),
+        "avg_by_department":        _chart_avg_value_by_group(action_df, DEPT_COL_FOR_CHART, top_k=15),
+        # ── new rich charts ──
+        "driver_word_cloud":        _chart_driver_word_cloud(score_df),
+        "dept_risk_heatmap":        _chart_dept_risk_heatmap(score_df),
+        "global_feature_importance": _chart_global_feature_importance(trained_model, trained_cols),
+        "risk_score_histogram":     _chart_risk_score_histogram(score_df),
+        # overall stats
+        "summary": {
+            "total_employees": int(len(score_df)),
+            "high_risk_count": int((score_df["risk_band"] == "High").sum()),
+            "high_risk_pct": round(float((score_df["risk_band"] == "High").mean() * 100), 1),
+            "avg_attrition_prob": round(float(score_df["pred_prob_leave_6m"].mean()), 3),
+        },
     }
 
     paths = {

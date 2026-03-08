@@ -262,27 +262,29 @@ def api_dashboard(
 # ─────────────────────────────────────────────────────────
 @app.get("/api/items")
 def api_items(
-    days:         int                  = Query(30, ge=1, le=365),
-    categories:   Optional[List[str]] = Query(None),
-    region:       Optional[str]        = Query(None),
-    source_id:    Optional[str]        = Query(None),
-    keyword:      Optional[str]        = Query(None),
-    tags:         Optional[List[str]] = Query(None),
-    status:       Optional[str]        = Query(None),
-    level:        Optional[str]        = Query(None),
-    impact_on:    Optional[List[str]] = Query(None),
-    limit:        int                  = Query(25, ge=1, le=200),
-    offset:       int                  = Query(0, ge=0),
-    current_user: Optional[dict]       = Depends(get_optional_user),
+    days:           int                  = Query(30, ge=1, le=365),
+    categories:     Optional[List[str]] = Query(None),
+    region:         Optional[str]        = Query(None),
+    source_id:      Optional[str]        = Query(None),
+    keyword:        Optional[str]        = Query(None),
+    tags:           Optional[List[str]] = Query(None),
+    status:         Optional[str]        = Query(None),
+    level:          Optional[str]        = Query(None),
+    impact_on:      Optional[List[str]] = Query(None),
+    relevant_only:  bool                 = Query(False),
+    limit:          int                  = Query(25, ge=1, le=200),
+    offset:         int                  = Query(0, ge=0),
+    current_user:   Optional[dict]       = Depends(get_optional_user),
 ):
     items = query_items(
         days=days, categories=categories, region=region, source_id=source_id,
         keyword=keyword, tags=tags, status=status, level=level, impact_on=impact_on,
-        limit=limit, offset=offset,
+        relevant_only=relevant_only, limit=limit, offset=offset,
     )
     total = count_items(
         days=days, categories=categories, region=region, source_id=source_id,
         keyword=keyword, tags=tags, status=status, level=level, impact_on=impact_on,
+        relevant_only=relevant_only,
     )
     return {"total": total, "limit": limit, "offset": offset, "items": items}
 

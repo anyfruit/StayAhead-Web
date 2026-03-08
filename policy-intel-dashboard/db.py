@@ -717,6 +717,7 @@ def query_items(
     status: Optional[str] = None,
     level: Optional[str] = None,
     impact_on: Optional[List[str]] = None,
+    relevant_only: bool = False,
     limit: int = 100,
     offset: int = 0,
 ) -> List[Dict[str, Any]]:
@@ -756,6 +757,8 @@ def query_items(
         if keyword:
             conditions.append("(i.title LIKE ? OR i.summary LIKE ? OR i.doc_no LIKE ?)")
             params.extend([f"%{keyword}%", f"%{keyword}%", f"%{keyword}%"])
+        if relevant_only:
+            conditions.append("(i.tags IS NOT NULL AND i.tags != '[]' AND i.tags != '')")
 
         where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
         sql = f"""
@@ -794,6 +797,7 @@ def count_items(
     status: Optional[str] = None,
     level: Optional[str] = None,
     impact_on: Optional[List[str]] = None,
+    relevant_only: bool = False,
 ) -> int:
     """返回符合筛选条件的 items 数量（高性能 COUNT(*)）。
 
@@ -836,6 +840,8 @@ def count_items(
         if keyword:
             conditions.append("(i.title LIKE ? OR i.summary LIKE ? OR i.doc_no LIKE ?)")
             params.extend([f"%{keyword}%", f"%{keyword}%", f"%{keyword}%"])
+        if relevant_only:
+            conditions.append("(i.tags IS NOT NULL AND i.tags != '[]' AND i.tags != '')")
 
         where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
         row = conn.execute(
