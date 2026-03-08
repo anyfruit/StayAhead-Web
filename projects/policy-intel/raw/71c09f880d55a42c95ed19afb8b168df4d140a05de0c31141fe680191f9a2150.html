@@ -1,0 +1,226 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="135360390.11.3.0"/><meta name="pageid" content="11200.1157.0.0.1117575.0.0.0.0.0.11247.135360390"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="专家解读《关于健全生态保护补偿机制的意见》" />
+<meta name="PubDate" content="2016-05-15 15:09:32" />
+<meta name="ContentSource" content="中国电力报" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+专家解读《关于健全生态保护补偿机制的意见》---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+专家解读《关于健全生态保护补偿机制的意见》
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2016-05-15
+</span>
+<span class="author">
+来源：中国电力报
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center" align="center"><strong>从顶层设计层面打通</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>生态保护补偿面临的“中梗阻”</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong> ——专家解读《关于健全生态保护补偿机制的意见》</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>《中国电力报》记者 朱怡</strong></p>
+<p>    《关于健全生态保护补偿机制的意见》（以下简称《意见》）于近日印发。事实上，“生态保护补偿机制”并非首次提出。此次政策亮点在于实现“谁受益、谁补偿”原则的依托不再是政策的呼吁，而是有了实实在在的抓手，明确了责任主体、目标任务以及补偿办法等。</p>
+<p>      “《意见》发力方向具有很强的针对性，标志着各方期待已久的生态保护补偿机制顶层设计获得重大进展。”水电水利规划设计总院副院长龚和平在接受记者采访时表示，《意见》的提出，旨在通过切实可行的机制建设，从顶层设计层面打通当前生态保护补偿面临的“中梗阻”，探索建立多元化生态保护补偿制度体系。它彰显了我国在生态文明建设中的科学和法制精神，其意义和影响都将是深远的。</p>
+<p style="TEXT-ALIGN: center" align="center"><strong>权责统一 推进横向生态保护补偿</strong></p>
+<p>    “坚持‘谁受益、谁补偿’原则，完善对重点生态功能区的生态补偿机制，推动地区间建立横向生态补偿制度。”早在2013年年底，党的十八届三中全会曾明确，将实行资源有偿使用制度和生态补偿制度。</p>
+<p>    煤炭加工利用协会理事长张绍强告诉记者，有序推进生态补偿制度建设两年来，取得了阶段性进展。但生态保护补偿的范围仍然偏小、标准偏低，保护者和受益者良性互动的体制机制有待完善。</p>
+<p>    “水电行业开展‘干流开发、支流保护’的流域生态保护探索已经有好多年了，主要难点是相关政策、法规、标准和机制不健全。”水电水利规划设计总院环境保护部副主任薛联芳表示，此次文件内容的重点是强调了体制机制创新，包括生态保护补偿资金征收、分配、监测、评估、交易等，具有较强可操作性。</p>
+<p>    “目前多元化补偿方式尚未形成，基金来源单一，从受益部门、企业和单位，乃至跨地区、跨省份得到的补偿较少。此次《意见》尝试‘啃硬骨头’，是难能可贵的。”国务院发展研究中心资源与环境政策研究所副所长谷树忠认为，明确提出要推进横向生态补偿是《意见》的一大亮点。他指出，从补偿关系看，生态补偿分为纵向补偿和横向补偿，前者强调中央政府的职责，后者强调谁受益谁补偿。在现实操作层面，前者更容易，后者更难。</p>
+<p>    针对该问题，《意见》明确，研究制定以地方补偿为主，中央财政给予支持的横向生态保护补偿机制办法。鼓励在具有重要生态功能、水资源供需矛盾突出、受各种污染危害或威胁严重的典型流域开展横向生态保护补偿试点。</p>
+<p>    记者注意到，《意见》还提出了目标任务：到2020年，实现森林、草原、湿地、荒漠、海洋、水流、耕地等重点领域和禁止开发区域、重点生态功能区等重要区域生态保护补偿全覆盖，基本建立符合我国国情的生态保护补偿制度体系。</p>
+<p>    龚和平坦言，离《意见》提出的目标只有四年多的时间，总体来看，任务标准较高，完成起来压力较大。</p>
+<p>    “《意见》的出台是全面深入推进生态文明体制改革的具体措施。有了政策保障，加上有关部门和企业的积极配合、广泛参与，完全有信心到2020年建立起符合中国国情的生态保护补偿制度体系。”谷树忠认为，制度体系的建立健全不可能一蹴而就，需要科学、有序地推进，更要注重实效，决不能为建立制度而建立制度，关键在落实，关键看实效。</p>
+<p style="TEXT-ALIGN: center" align="center"><strong>试点先行 强化组织领导和督促落实</strong></p>
+<p>    今年的《政府工作报告》提出“健全生态保护补偿机制”，重视还体现在对试点实践与创新的鼓励和引导上。在有关部门的指导和推动下，一些省区已在大胆探索，稳步推进跨地区、跨流域生态保护补偿机制建设，并取得了积极进展和初步成效。</p>
+<p>    龚和平介绍，2011年以来，安徽、浙江两省在新安江流域开展水环境横向补偿试点，净化上游水质，对下游调咸，流域水环境质量稳中趋好。今年3月21日，广西壮族自治区与广东省签署了九洲江流域水环境补偿协议。根据协议，流域上下游省区将明确治理目标和措施，协商建立“联防联控、协力治污”机制。</p>
+<p>    “在实施中应加强生态补偿监管工作，变一般转移支付为专项转移支付，杜绝之前在少数试点地区出现过的生态补偿资金被任意挪用的情况。”张绍强指出，《意见》进一步体现“受益者付费，保护者得到合理补偿”的运行机制。“生态补偿”和“损害赔偿”将一一对应，稳妥有序开展生态环境损害赔偿制度改革试点，并建立用水权、排污权、碳排放权初始分配制度。</p>
+<p>    生态保护补偿，说易行难。薛联芳表示，要确保《意见》真正落地并产生实效，除了规范、稳定、配套的制度体系外，还要有推动制度正常运行的“动力源”，即要有出于自身利益而积极推动和监督制度运行的组织和个体，包括中央和地方各级政府、流域生态保护的各参与方和受益方等，需要建立科学的监测和评估体系。</p>
+<p>    除此之外，生态价值评估标准滞后是我国生态补偿面临的另一难题。“补偿肯定是要有标准的，标准从哪里来，就是要依靠生态服务和价值。这就要求加强生态系统服务价值评估理论和方法的研究，尽快出台生态价值评估规范化。此外，要明确生态系统、生态空间的产权主体。” 谷树忠说。</p>
+<p>    对此，龚和平建议：一是根据生态功能区定位和区域特点，有针对性分区域建立科学的定量目标（考核）指标体系，指标客观，便于获得，可对比，操作性强。二是要有严谨考核制度，奖惩到位。三要严格监管，创新监管方法，加大信息公开力度，发挥社会监督作用。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

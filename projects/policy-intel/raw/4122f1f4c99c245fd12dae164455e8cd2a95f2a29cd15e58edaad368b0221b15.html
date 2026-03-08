@@ -1,0 +1,213 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310615358.11.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.115104.1310615358"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="《核电厂消防验收评审实施细则》政策解读" />
+<meta name="PubDate" content="2022-06-06 16:44:04" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+《核电厂消防验收评审实施细则》政策解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+《核电厂消防验收评审实施细则》政策解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2022-06-06
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　近日，国家能源局印发了<a href="http://zfxxgk.nea.gov.cn/2022-04/12/c_1310599406.htm" target="_blank"><font color="blue">《核电厂消防验收评审实施细则》（国能发核电规〔2022〕45号）（以下简称《实施细则》）</font></a><font color="blue">。</font>现就《实施细则》解读如下。</p>
+<p><strong>　　一、出台背景</strong></p>
+<p>　　核电厂消防验收是国家能源局负责的行政许可事项。2018年，我局印发《核电厂消防工程竣工验收管理办法》（国能发核电〔2018〕82号）。2019年，为贯彻中央关于深化消防执法改革的意见，印发《国家能源局关于进一步规范核电厂消防设计和验收审批有关工作的通知》（国能发核电〔2019〕84号，以下简称84号文），全面贯彻“安全第一”方针和“放管服”改革要求，在不降低安全要求的前提下，简化审批流程，提高审批效率，进一步压实企业主体责任和第三方专业机构评审责任，将委托第三方评估的工作下放给企业，引入企业整改承诺制，建立专业机构全过程参与制度。</p>
+<p>　　84号文印发实施2年多来，已完成6个核电厂14台机组的消防验收工作，改革措施落地取得良好成效。同时工作中也发现一些需要进一步明确和规范的问题，如：有的专业机构评审主要依靠外部专家，本单位技术力量不足；对专业机构全过程参与制度尚缺少具体要求；有的核电厂承诺整改问题整改时限偏长等。</p>
+<p>　　为进一步规范核电厂消防验收工作，依据84号文，坚持问题导向，对2018年《核电厂消防工程竣工验收管理办法》进行修订，形成了《核电厂消防验收评审实施细则》（以下简称《实施细则》）。</p>
+<p>　<strong>　二、主要内容</strong></p>
+<p>　　《实施细则》共5章23条。<strong>第一章</strong>总则，明确了适用范围、依据、职责分工等。<strong>第二章</strong>专业机构全过程参与，规定了专业机构开展消防设计变更和施工图审查，实施消防系统安装、试验、自验收等抽查见证，组织装料前消防评估等工作要求。<strong>第三章</strong>验收方式和内容，规定了资料审查、现场检查、功能性能测试等验收方式以及相应的验收内容。<strong>第四章</strong>验收整改，规定了问题的记录、排查、整改等要求。<strong>第五章</strong>附则，规定了文件有效期等。</p>
+<p>　　《实施细则》全面落实84号文要求，并在以下方面作出进一步规范和细化：<strong>一是</strong>明确评审专家组成员应当以专业机构本单位人员为主，外部专家比例不得超过40%。<strong>二是</strong>细化专业机构全过程参与制度要求，对专业机构开展消防设计变更和施工图设计审查，消防系统安装、系统试验、自验收等抽查见证，以及装料前消防评估等工作提出具体要求。<strong>三是</strong>从严设定验收中发现问题的承诺整改时限，原则上不得超过一个换料周期。<strong>四是</strong>建立重要问题技术咨询机制，明确专业机构评审过程中如遇到特殊情况或没有明确规定的重大问题，可提请我局核电厂消防专家委员会审议。<strong>五是</strong>规范验收评审报告内容和格式。</p>
+<p>　　需要说明的是，按照此前规定，核电厂消防设计变更和消防施工图设计分别由核电集团和核电厂营运单位负责审查。在《实施细则》编制过程中，根据专家和企业建议，统一规范为由核电厂营运单位委托专业机构审查。主要考虑是，消防施工图设计和设计变更是消防验收的重要依据，由专业机构审查，工作更连贯，职责更统一，有利于将全过程参与制度落到实处，从设计源头上严格把关，提高消防工程建设质量，也有利于进一步压实核电厂营运单位全面责任和专业机构评审责任。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310615358</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310615358")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310615358" border="0" /></noscript></div>   </body>
+</html>

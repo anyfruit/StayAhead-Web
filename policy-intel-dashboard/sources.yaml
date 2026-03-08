@@ -1,0 +1,392 @@
+###############################################################################
+# sources.yaml — 储能政策情报看板 种子数据源配置 v2
+#
+# 字段说明:
+#   id                唯一标识符（英文小写+下划线）
+#   name              显示名称
+#   region            地区（全国 / 省份名）
+#   default_categories 默认类别（见 tags.py CATEGORY_TYPES）
+#   type              抓取类型: html | rss | js_required
+#   url               列表页/RSS 地址
+#   base_url          URL 拼接前缀（相对链接）
+#   list_sel          CSS selector → 条目容器
+#   title_sel         CSS selector → 标题（含 <a>）
+#   date_sel          CSS selector → 日期
+#   encoding          页面编码
+#   fetch_interval_h  建议抓取间隔（小时）: 24=日 | 48=隔日 | 168=周
+#   requires_auth     true = 需登录，目前跳过，仅做 URL 存档
+#   enabled           false 临时关闭
+###############################################################################
+
+sources:
+
+  # ════════════════════════════════════════
+  # 一、国家政策 / 规划层
+  # ════════════════════════════════════════
+
+  - id: ndrc_xxgk
+    name: 国家发改委-政策发布（发改委令/规范性文件）
+    region: 全国
+    default_categories: [政策/规划/指导意见, 通知/办法/细则/实施方案]
+    type: html
+    # 注意：/xxgk/zcfb/ 会用 JS 跳转到 ./fzggwl/，必须直接写真实列表页
+    url: https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/index.html
+    base_url: https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/
+    list_sel: "ul.u-list > li"
+    title_sel: "a"
+    date_sel: "span"
+    # 发改委分页是 JS 生成：index.html, index_1.html, index_2.html...
+    page_base_url: "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl"
+    page_url_template: "{base}/index_{page0}.html"
+    page_index_offset: -1
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "发改委政策发布；能源/电力/储能相关条目会由相关性过滤保留"
+
+  - id: nea_news
+    name: 国家能源局-新闻中心（首页聚合）
+    region: 全国
+    default_categories: [政策/规划/指导意见, 通知/办法/细则/实施方案]
+    type: html
+    # 旧的 /gjnyj/ 是“简介/概况”，不是新闻列表
+    url: https://www.nea.gov.cn/xwzx/
+    base_url: https://www.nea.gov.cn
+    list_sel: "ul.list01 li"
+    title_sel: "a"
+    date_sel: "span.date"
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "能源局新闻中心聚合页（静态 HTML，可抓；非分页，适合增量补充）"
+
+  - id: nea_zfxxgk
+    name: 国家能源局-政府信息公开(zfxxgk)
+    region: 全国
+    default_categories: [政策/规划/指导意见, 通知/办法/细则/实施方案]
+    type: html
+    url: http://zfxxgk.nea.gov.cn/
+    base_url: http://zfxxgk.nea.gov.cn
+    list_sel: "ul.listul li, div.list ul li, table.table-list tr"
+    title_sel: "a"
+    date_sel: "span.date, td:last-child"
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "能源局信息公开专栏；附件文件（PDF）常挂此处；含文号"
+
+  - id: miit_zcjd
+    name: 工业和信息化部-政策文件
+    region: 全国
+    default_categories: [政策/规划/指导意见, 标准规范]
+    type: html
+    url: https://www.miit.gov.cn/zwgk/zcjd/
+    base_url: https://www.miit.gov.cn
+    list_sel: "ul.news-list li"
+    title_sel: "a"
+    date_sel: "span.time"
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "工信部政策解读；含锂电、储能行业规范"
+
+  - id: mof_zcfb
+    name: 财政部-政策发布
+    region: 全国
+    default_categories: [补贴资金/奖补, 政策/规划/指导意见]
+    type: html
+    url: http://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/
+    base_url: http://www.mof.gov.cn
+    # 实测列表节点在多个 ul.xwfb_listbox 下
+    list_sel: "ul.xwfb_listbox li"
+    title_sel: "a"
+    date_sel: "span"
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "财政部政策发布；含新能源补贴/资金政策（相关性过滤会保留储能相关）"
+
+  # ════════════════════════════════════════
+  # 二、标准规范层
+  # ════════════════════════════════════════
+
+  - id: samr_news
+    name: 市场监管总局-要闻
+    region: 全国
+    default_categories: [标准规范, 安全消防]
+    type: html
+    url: https://www.samr.gov.cn/xw/zj/
+    base_url: https://www.samr.gov.cn
+    list_sel: "ul.news_list li"
+    title_sel: "a"
+    date_sel: "span.date"
+    encoding: utf-8
+    fetch_interval_h: 168
+    enabled: true
+    note: "市场监管总局；含强制性国标发布"
+
+  - id: openstd_samr
+    name: 国家标准全文公开系统(openstd)
+    region: 全国
+    default_categories: [标准规范]
+    type: html
+    url: https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=latest
+    base_url: https://openstd.samr.gov.cn
+    list_sel: "table.table-striped tbody tr, div.list-group a"
+    title_sel: "td:nth-child(2) a, a.list-group-item"
+    date_sel: "td:nth-child(4), td:nth-child(3)"
+    encoding: utf-8
+    fetch_interval_h: 168
+    enabled: true
+    note: "国标全文公开；重点搜 GB/T 34131 储能 BMS、GB 36276 等；优先搜索页而非列表"
+    search_url: "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&keyword=%E5%82%A8%E8%83%BD"
+    search_list_sel: "table.table tbody tr"
+
+  - id: ccsn_std
+    name: 工程建设标准化信息网(CCSN)
+    region: 全国
+    default_categories: [标准规范, 安全消防]
+    type: html
+    url: http://www.ccsn.gov.cn/zcfg/gbjgc/
+    base_url: http://www.ccsn.gov.cn
+    list_sel: "ul.zw-list li, div.newslist ul li"
+    title_sel: "a"
+    date_sel: "span, em"
+    encoding: utf-8
+    fetch_interval_h: 168
+    enabled: true
+    note: "工程建设标准（国标/行标/地标）；含储能电站设计规范、消防规范"
+
+  - id: sac_bzhxw
+    name: 国家标准化管理委员会-标准化新闻
+    region: 全国
+    default_categories: [标准规范]
+    type: html
+    url: https://www.sac.gov.cn/xw/bzhxw/
+    base_url: https://www.sac.gov.cn
+    list_sel: "div.list_c ul li"
+    title_sel: "a"
+    date_sel: "span"
+    encoding: utf-8
+    fetch_interval_h: 168
+    enabled: true
+
+  # ════════════════════════════════════════
+  # 三、招采层（设备/EPC/服务）
+  # ════════════════════════════════════════
+
+  - id: ecp_sgcc
+    name: 国网电子商务平台-招标公告(ECP)
+    region: 全国
+    default_categories: [招标公告]
+    type: html
+    url: https://ecp.sgcc.com.cn/ecp2/generalpage/bidding/CgBidNotice.html
+    base_url: https://ecp.sgcc.com.cn
+    list_sel: "table.table tbody tr, ul.notice-list li"
+    title_sel: "td:nth-child(1) a, a"
+    date_sel: "td:nth-child(3), span.date"
+    encoding: utf-8
+    fetch_interval_h: 24
+    requires_auth: false
+    enabled: true
+    note: "国家电网ECP采购平台；储能、PCS、BMS、EMS设备招标重要入口"
+
+  - id: sgcc_bid_result
+    name: 国网电子商务平台-中标候选人
+    region: 全国
+    default_categories: [中标结果/候选人公示]
+    type: html
+    url: https://ecp.sgcc.com.cn/ecp2/generalpage/bidding/CgBidResult.html
+    base_url: https://ecp.sgcc.com.cn
+    list_sel: "table.table tbody tr"
+    title_sel: "td:nth-child(1) a"
+    date_sel: "td:nth-child(3)"
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "国网中标候选人公示"
+
+  - id: csg_bidding
+    name: 南方电网供应链招采平台
+    region: 全国
+    default_categories: [招标公告]
+    type: html
+    url: https://bidding.csg.cn/bidding/projectList.html
+    base_url: https://bidding.csg.cn
+    list_sel: "div.list-item, table.table tbody tr, ul.bid-list li"
+    title_sel: "a.title, td:nth-child(1) a, a"
+    date_sel: "span.date, td:nth-child(4)"
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "南方电网招采；覆盖粤桂云贵琼储能招标"
+
+  - id: ggzy_energy
+    name: 全国公共资源交易平台-能源招标
+    region: 全国
+    default_categories: [招标公告]
+    type: html
+    url: https://www.ggzy.gov.cn/information/html/more_zbgg.html
+    base_url: https://www.ggzy.gov.cn
+    list_sel: "ul.info-list li, table.table-list tbody tr"
+    title_sel: "a"
+    date_sel: "span.date, td:last-child"
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "全国统一公共资源交易；搜索关键词：储能、PCS、EMS、BMS"
+
+  - id: ccgp_energy
+    name: 中国政府采购网(CCGP)-能源类
+    region: 全国
+    default_categories: [招标公告, 中标结果/候选人公示]
+    type: html
+    url: https://www.ccgp.gov.cn/cggg/zygg/
+    base_url: https://www.ccgp.gov.cn
+    list_sel: "ul.vT-srch-result-list-bid li"
+    title_sel: "a"
+    date_sel: "span.publicDate"
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "政府采购网公告；集采储能、充电桩、微电网等"
+    search_url: "https://search.ccgp.gov.cn/bxsearch?searchtype=1&bidSort=0&buyerName=&projectId=&pinMu=0&bidType=0&dbselect=bidx&kw=%E5%82%A8%E8%83%BD&start_time=&end_time=&timeType=6&displayZone=&zoneId=&pppStatus=0&agentName="
+
+  # ════════════════════════════════════════
+  # 四、电力市场交易层
+  # ════════════════════════════════════════
+
+  - id: bj_px
+    name: 北京电力交易中心
+    region: 华北
+    default_categories: [市场规则, 通知/办法/细则/实施方案]
+    type: html
+    url: https://www.bj-px.com.cn/ywdt/scgg/
+    base_url: https://www.bj-px.com.cn
+    list_sel: "ul.list li, div.news-list ul li"
+    title_sel: "a"
+    date_sel: "span.date, em"
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "北京电力交易中心；市场公告、规则文件、成交结果；储能参与中长期/现货关键渠道"
+
+  - id: gzpec
+    name: 广州电力交易中心
+    region: 南方
+    default_categories: [市场规则, 通知/办法/细则/实施方案]
+    type: html
+    url: https://www.gzpec.cn/portal/ywdt/
+    base_url: https://www.gzpec.cn
+    list_sel: "ul.news-list li, div.list ul li"
+    title_sel: "a"
+    date_sel: "span, em"
+    encoding: utf-8
+    fetch_interval_h: 24
+    enabled: true
+    note: "广州电力交易中心（南方区域）；覆盖粤桂云贵琼储能调频/现货市场规则"
+
+  # ════════════════════════════════════════
+  # 五、省级 政策 / 能源局
+  # ════════════════════════════════════════
+
+  - id: gdrc_news
+    name: 广东省发改委-政策文件（暂时关闭：URL 结构变动/海外不稳定）
+    region: 广东
+    default_categories: [政策/规划/指导意见, 补贴资金/奖补]
+    type: html
+    url: https://drc.gd.gov.cn/zwgk/zcwj/
+    base_url: https://drc.gd.gov.cn
+    list_sel: "ul.listUl li"
+    title_sel: "a"
+    date_sel: "span.date"
+    encoding: utf-8
+    fetch_interval_h: 48
+    enabled: false
+    note: "该路径目前返回 404；后续改为站内搜索/正确栏目后再开启"
+
+  - id: zjfgw_news
+    name: 浙江省发改委（暂时关闭：域名解析失败）
+    region: 浙江
+    default_categories: [政策/规划/指导意见, 补贴资金/奖补]
+    type: html
+    url: https://fzggw.zj.gov.cn/
+    base_url: https://fzggw.zj.gov.cn
+    list_sel: "ul li"
+    title_sel: "a"
+    date_sel: "span"
+    encoding: utf-8
+    fetch_interval_h: 48
+    enabled: false
+    note: "原 fgw.zj.gov.cn 海外 DNS 不稳定；后续补齐正确栏目 URL + selector 后开启"
+
+  - id: sdfgw_news
+    name: 山东省发改委（暂时关闭：海外访问不稳定）
+    region: 山东
+    default_categories: [政策/规划/指导意见, 市场规则]
+    type: html
+    url: http://fgw.shandong.gov.cn/col/col8612/index.html
+    base_url: http://fgw.shandong.gov.cn
+    list_sel: "ul.m-list li"
+    title_sel: "a"
+    date_sel: "em"
+    encoding: utf-8
+    fetch_interval_h: 48
+    enabled: false
+    note: "该域名在海外环境易超时/解析失败；后续考虑用可用镜像或站内搜索替代"
+
+  - id: jsnyjj_news
+    name: 江苏省能源局（暂时关闭：海外访问超时）
+    region: 江苏
+    default_categories: [政策/规划/指导意见, 标准规范]
+    type: html
+    url: http://nyj.jiangsu.gov.cn/col/col86362/index.html
+    base_url: http://nyj.jiangsu.gov.cn
+    list_sel: "div.listdata ul li"
+    title_sel: "a"
+    date_sel: "span"
+    encoding: utf-8
+    fetch_interval_h: 48
+    enabled: false
+    note: "海外环境经常 timeout；后续改用可访问的 RSS/镜像/搜索接口"
+
+  # ════════════════════════════════════════
+  # 六、行业协会 / 媒体（辅助）
+  # ════════════════════════════════════════
+
+  - id: cec_news
+    name: 中国电力企业联合会（暂时关闭：海外访问超时）
+    region: 全国
+    default_categories: [标准规范, 市场规则]
+    type: html
+    url: https://www.cec.org.cn/
+    base_url: https://www.cec.org.cn
+    list_sel: "div.container ul.lists li"
+    title_sel: "a"
+    date_sel: "span.date"
+    encoding: utf-8
+    fetch_interval_h: 48
+    enabled: false
+    note: "cec.org.cn 在海外环境常超时；后续用可访问来源替代"
+
+  - id: cnesa_news
+    name: CNESA中关村储能产业技术联盟（严格：只保留政策向）
+    region: 全国
+    default_categories: [政策/规划/指导意见]
+    type: html
+    url: https://www.cnesa.org/news?cat=1
+    base_url: https://www.cnesa.org
+    # 列表真实文章节点（避免抓到导航/栏目）
+    list_sel: "article.et-item"
+    title_sel: ".post-title a"
+    # CNESA 容易出现“市场/企业/用户侧/业绩”类行业资讯；这里强制只保留更像政策/标准/招标/补贴的条目
+    include_keywords: ["政策","通知","办法","细则","实施方案","征求意见","标准","规范","招标","中标","公示","补贴","奖补","试点","示范","管理","监管","并网","调度","市场规则","安全","消防"]
+    exclude_keywords: ["业绩","财报","研报","回调","价格","投融资","融资","上市","市值","用户侧","装机","同比","环比"]
+    # 列表页基本无日期，需要去详情页补日期
+    date_sel: null
+    fetch_detail_date: true
+    detail_date_sel: ".union-time"  # 例如："在 2026-02-02 发布"
+    encoding: utf-8
+    fetch_interval_h: 48
+    enabled: true
+    note: "CNESA 列表页无日期字段；回溯模式会按详情页发布日期做 cutoff。"

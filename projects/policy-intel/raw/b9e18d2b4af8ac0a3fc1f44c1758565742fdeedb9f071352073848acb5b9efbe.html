@@ -1,0 +1,243 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="139066546.13.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11247.139066546"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="2020年3月事故通报" />
+<meta name="PubDate" content="2020-05-18 16:29:06" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+2020年3月事故通报---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2020年3月事故通报
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2020-05-18
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p><strong>　　一、总体情况</strong></p>
+<p>　　2020年3月份，全国没有发生较大以上电力人身伤亡事故，没有发生电力系统水电站大坝垮坝、漫坝以及对社会造成重大影响的事件。</p>
+<p>　　3月份，全国发生电力人身伤亡事故2起、死亡3人，事故起数同比增加2起、死亡人数同比增加3人。其中，未发生电力生产人身伤亡事故，同比持平；发生电力建设人身伤亡事故2起、死亡3人，事故起数同比增加2起、死亡人数同比增加3人。</p>
+<p>　　3月份，发生直接经济损失100万元以上的电力设备事故1起，同比持平。发生电力安全事件2起，同比增加2起。</p>
+<p><strong>　　二、电力人身伤亡事故简况</strong></p>
+<p>　　（一）“3·1”三峡集团云南三峡金沙江云川水电开发有限公司高坠人身死亡事故（工程处）</p>
+<p>　　3月1日，三峡集团云南三峡金沙江云川水电开发有限公司白鹤滩水电站工程发生人身伤亡事故，2人死亡。中国电力建设股份有限公司所属中国水利水电第八工程局有限公司在工程建设施工中，劳务分包单位云南业兴劳务有限公司在右岸大坝施工区实施电焊切除金属结构门框作业时，引起保温材料聚氨酯起火，火势蔓延到坝段上方，将正在拱坝22#-051仓上游面进行混凝土补修作业的2名工作人的安全带烧断，导致高坠死亡。</p>
+<p>　　业主单位及法定代表人：三峡金沙江云川水电开发有限公司，范夏夏</p>
+<p>　　业主单位的上级单位及法定代表人：中国长江三峡集团有限公司，雷鸣山</p>
+<p>　　施工单位及法定代表人：中国水利水电第八工程局有限公司，朱素华</p>
+<p>　　施工单位的上级单位及法定代表人：中国电力建设股份有限公司，晏志勇</p>
+<p>　　劳务分包单位及法定代表人：云南业兴劳务有限公司，齐兴业</p>
+<p>　　（二）“3·24”大唐集团四川大唐国际甘孜水电开发有限公司物体打击人身死亡事故（工程处）</p>
+<p>　　3月24日，大唐集团四川大唐国际甘孜水电开发有限公司长河坝水电站工程发生人身伤亡事故，1人死亡。中国电力建设股份有限公司所属中国水利水电第五工程局有限公司在工程施工建设中，外包单位四川安迅建筑工程有限公司在实施旋挖桩钢筋笼套筒连接施工作业时，从山上滚落的石头进入工地砸倒钢筋笼，倾倒的钢筋笼压中作业人员，导致1人死亡。</p>
+<p>　　业主单位及法定代表人：四川大唐国际甘孜水电开发有限公司，段忠民</p>
+<p>　　业主单位的上级单位及法定代表人：大唐四川发电有限公司，朱利明</p>
+<p>　　施工单位及法定代表人：中国水利水电第五工程局有限公司，贺鹏程</p>
+<p>　　施工单位的上级单位及法定代表人：中国电力建设股份有限公司，晏志勇</p>
+<p>　　外包单位及法定代表人：四川安迅建筑工程有限公司，林世勇</p>
+<p><strong>　　三、电力设备事故简况</strong></p>
+<p>　　（一）“3·27”广东能源集团广东粤电湛江生物质发电有限公司设备事故（发电处）</p>
+<p>　　3月27日，广东能源集团广东电力发展股份有限公司广东粤电湛江生物质发电有限公司发生设备事故。27日20时19分，广东能源集团广东电力发展股份有限公司所属广东粤电湛江生物质发电有限公司1台5万千瓦生物质机组锅炉发生爆燃，造成锅炉水冷壁受损，炉内部分水冷蒸发器、高温过热器变形。</p>
+<p>　　业主单位及法定代表人：广东粤电湛江生物质发电有限公司，何毅</p>
+<p>　　业主单位的上级单位及法定代表人：广东电力发展股份有限公司，王进</p>
+<p><strong>　　四、电力安全事件简况</strong></p>
+<p>　　（一）“3·19”京能集团内蒙古京隆发电有限责任公司全厂对外停电事件（电网处）</p>
+<p>　　3月19日，京能集团北京京能电力股份有限公司内蒙古京隆发电有限责任公司发生全厂对外停电事件。19日8时20分，因厂外电力送出线路下发生的林火引发京隆发电有限责任公司的唯一出线500千伏京大线故障跳闸，造成1、2号机组（装机总容量120万千瓦）被迫停运，损失出力69万千瓦。19日9时50分、10时21分，两台机组分别并网恢复运行。</p>
+<p>　　事件发生单位及法定代表人：内蒙古京隆发电有限责任公司，杜宝忠</p>
+<p>　　事件发生单位的上级单位及法定代表人：北京京能电力股份有限公司，耿养谋</p>
+<p>　　（二）“3·25”中广核广东阳江核电有限公司机组非计划停运事件（发电处）</p>
+<p>　　3月25日，中广核广东阳江核电有限公司发生机组非计划停运事件。25日16时9分，中广核阳江核电有限公司因大量毛虾入侵导致冷却水旋转滤网堵塞，4台机组相继自动停机停堆，2台机组随后主动后撤停机，厂内损失出力630万千瓦，系统频率最低下降至49.912赫兹。</p>
+<p>　　业主单位及法定代表人：阳江核电有限公司，陈伟仲</p>
+<p>　　业主单位的上级单位及法定代表人：中国广核电力股份有限公司，张善明</p>
+<p><strong>　　五、防范措施要求</strong></p>
+<p>　　3月份全国电力人身伤亡事故起数和死亡人数同比和环比均有所增加，特别是发生2起电力建设人身伤亡事故，造成3人死亡，暴露出业主单位对外包队伍管理流于形式，“以包代管”“以罚代管”等问题仍然突出，反映出业主单位安全主体责任不落实、技术培训不到位。结合当前全国安全生产形势和下一阶段电力安全生产工作，提出如下要求。</p>
+<p>　　（一）严格落实电力建设工程安全生产主体责任。各有关电力企业应充分认识工程开复工和疫情防控风险，加强组织领导，强化主体责任落实，健全完善各层级安全生产保障体系和监督体系，加强现场安全生产监督管理，切实把各项安全管控措施落实到工程建设的每个环节、把安全责任落实到岗、到人，坚决遏制电力建设领域重特大事故发生。加强信息报送工作，严格执行事故信息报送制度，严禁迟报、漏报、谎报及瞒报事故信息现象发送。</p>
+<p>　　（二）加强现场安全风险管控及隐患排查治理。各有关电力企业要进一步加强分包队伍管理，强化教育培训，严格进场作业人员管理；合理规划工期，确需调整工期的，必须进行评估和审批，坚决杜绝因疫情影响而导致的赶工期现象发生；加强对重要环节、关键部位、重点区域的安全隐患排查治理，强化施工现场施工安全管控，加强施工作业方案编审批和执行过程管理，加强高处作业、隧洞开挖、起重作业、脚手架使用、高大模板施工等高风险作业管控；强化施工用电管理，严格落实安全防护和安全技术保障措施，强化现场各类施工设备运维管理，确保工作正常。</p>
+<p>　　（三）加强设备检修维护管理。深刻吸取同类事故教训，加强机组设备的风险隐患管理，及时分析设备运行状态，提前掌握倾向性和苗头性的隐患缺陷，提高设备事故事件的应急处置能力。加强运行人员操作规程执行检查，深入查找技术培训的漏洞短板，持续提高操作技能。</p>
+<p>　　（四）切实做好电网山火防控工作。近期，我国部分地区干旱少雨，极易发生森林火灾，加之受疫情影响的基建检修工作在近两月集中开展，电网企业要严格落实消防安全责任和电力设备设施巡视检查制度，与公安、应急、林业等相关部门密切联系，切实编制应急预案，做好特高压、超高压输电线路以及跨区电网山火防控工作，确保隐患提早发现、及时消除。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="131054712.11.1002.0"/><meta name="pageid" content="11200.1157.0.0.1116460.0.0.0.0.0.11251.131054712"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+国家能源局综合司2010年度能源统计信息分析能源预测预警研究课题招标公告---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/static/default/js/public/header.js"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="hr_10"></div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局综合司2010年度能源统计信息分析能源预测预警研究课题招标公告
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2010-06-25
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center; TEXT-INDENT: 30px; MARGIN: 0px 3px 15px" align="center"><strong>国家能源局综合司2010年度能源统计信息分析能源预测预警研究课题招标公告</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">为科学分析和准确判断能源总体形势及发展趋势，加快能源预测预警体系建设，提高能源工作的前瞻性和预见性，国家能源局综合司有针对性地加强能源信息分析和预测预警课题研究工作，决定部分研究课题通过社会公开招标方式选择承担单位。现将2010年度课题招标有关事项公告如下：</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>一、招标组织单位</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">国家能源局综合司。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>二、招标对象</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">国内大专院校，科研单位、院所，大型能源企业和能源行业协会等经审查符合条件的研究机构。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>三、申报内容</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">按照深入实践科学发展观、贯彻落实十七大精神的要求，结合当前能源统计、监测分析和预测预警工作面临的新形势和新要求，国家能源局综合司研究确定了七项招标课题，具体详见《能源统计信息分析与能源预测预警研究课题招标指南》。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">课题投标单位应结合自己的专业领域和研究优势，围绕课题招标指南，在规定的期限内提出书面申请。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>四、具体要求</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">1、为保证课题研究的质量，本次招标的研究课题须以课题组形式完成，课题组负责人须经所在单位同意方可申报，不接受个人名义申报。课题组要优化人员结构，成员要有一定的代表性，鼓励跨单位、跨专业组成联合团队，形成1家牵头、几家配合的研究模式。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">2、课题承担单位应紧扣所研究的课题内容，运用经济社会发展的相关理论模型，密切结合中国国情进行深入研究和系统分析，提出切实可行的政策建议。课题组负责人必须具备较高的专业理论素养和学术研究能力、较强的组织和协调能力；具有副高以上专业职称。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">3、课题负责人必须是该课题实施全过程的真正组织者和实施者，承担实质性研究工作，必须参加课题研究大纲制定、成果的中期评估和最终评审、挂名或不承担实质性研究工作的人不得作为课题负责人申请研究课题。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">4、课题组应提交完整的研究成果，课题成果所有权属于国家能源局综合司，未经同意不得对外发表或出版。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>五、申请工作时间安排</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">1、课题申请单位可登录国家能源局网站：http://nyj.ndrc.gov.cn，从《国家能源局综合司能源统计信息分析与能源预测预警研究课题招标公告》中下载《课题申请书》及相关材料。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">2、申请单位根据自己的研究专长和优势选择课题，认真如实填写《课题申请书》并加盖单位公章后，于2010年7月15日之前报送国家能源局综合司（如邮寄，以当地邮戳时间为准），并将《课题申请书》电子版发给联系人。请在邮件主题处注明“课题申请”字样。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">3、国家能源局综合司将选邀有关方面专家组成评审小组，对申请单位的资质、学术水平进行审查，对课题研究思路、框架方案进行评估，择优确定承担单位，计划于2010年7月下旬前在国家能源局网站上公布中标单位。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>六、课题进度要求</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">1、承担单位于2010年7月底前，与国家能源局综合司签定“委托课题研究协议书”。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">2、承担单位应于2010年10月底前完成研究课题的中期报告，接受国家能源局综合司组织的中期评审。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">3、承担单位根据审查结果，对研究报告进行修改完善，并于2011年3月底前向国家能源局综合司提交正式研究报告。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">4、研究期间，国家能源局综合司可根据工作需要，要求承担单位随时汇报课题进展。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>七、研究经费</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">根据课题内容和难度，国家能源局综合司分阶段对每个课题给予适当数量的经费补助。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">1、评标阶段。对立项资助项目的中标单位，先期给付各自补助总额30%的课题启动经费。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">2、跟踪管理阶段。对通过中期鉴定的课题，另行资助各自补助总额的40%；对研究过程中未按计划完成预定研究内容或工作不认真、不负责任者，将不再给予经费资助，并取消课题项目研究资格。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">3、评审阶段。对鉴定等级为合格的课题，资助各自补助总额的20%；对鉴定等级为良好的课题全额拨付资助余款；对鉴定等级为不合格的课题，将不再资助，并取消其负责人今后五年的课题申请资格。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>八、联系方式</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">通信地址：北京市西城区月坛南街38号 100824，国家能源局综合司</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">联 系 人：杨瑞广、杨巍</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">联系电话：010-88653395</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">电子邮箱：energyb@vip.sina.com</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">附：<a href="../../131054712_15211678806751n.doc" target="_blank">课题招标指南</a></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">    <a href="../../131054712_15211679088601n.doc" target="_blank">课题申请书</a></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"></p>
+<p style="TEXT-ALIGN: right; TEXT-INDENT: 30px; MARGIN: 0px 3px 15px" align="right">综 合 司 </p>
+<p style="TEXT-ALIGN: right; TEXT-INDENT: 30px; MARGIN: 0px 3px 15px" align="right">二〇一〇年六月二十五日</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/static/default/js/public/footer.js"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

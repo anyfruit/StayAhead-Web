@@ -1,0 +1,7 @@
+match_pattern,canonical_value,type
+"(^|[^a-z])(flexibility|flexiblity|flexibilty|flexibily|flexability|flexibiliy|fexibility|adaptability|adaptable|agility|agile|versatility|versatile|nimble|nimbleness|elasticity|pliability|pliable|open-minded|openness|fluid|fluidity)([^a-z]|$)",Flexibility,pattern
+"(^|[^a-z])(respect|respectful|respact|respec|repsect|resepct|respct|dignity|dignified|consideration|considerate|esteem|esteemed|courtesy|courteous|empathy|empathetic|inclusivity|inclusive|appreciation|appreciative|honor|honoring|regard)([^a-z]|$)",Respect,pattern
+"(^|[^a-z])(excellence|excellent|excellance|excellense|excelence|excelance|excellency|quality|high quality|outstanding|exceptional|superior|top-notch|world-class|high performance|high-performing|best practice|first-rate)([^a-z]|$)",Excellence,pattern
+"(^|[^a-z])(safety|saftey|safty|safet|savety|safe|secure|security|protection|protective|wellbeing|well-being|welfare|caution|cautious|prevention|preventive|compliance|compliant|risk management|safeguard)([^a-z]|$)",Safety,pattern
+"(^|[^a-z])(honesty|honasty|honosty|honisty|honety|honestiy|honest|integrity|transparent|transparency|truthful|truthfulness|authentic|authenticity|candid|candor|sincere|sincerity|ethical|ethics|trustworthy|trustworthiness|accountability|accountable)([^a-z]|$)",Honesty,pattern
+"(^|[^a-z])(snark|snarky|cynicism|cynical|sarcasm|sarcastic|condescending|dismissive|mocking|sneering|contemptuous|snide|bitter|jaded|pessimistic|disparaging|derisive|scornful|sardonic)([^a-z]|$)",snark_cynicism_flag,pattern

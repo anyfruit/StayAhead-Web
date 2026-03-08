@@ -1,0 +1,223 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="138116127.11.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11251.138116127"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局市场监管司有关负责人就《油气管网设施公平开放监管办法》有关问题答记者问" />
+<meta name="PubDate" content="2019-06-04 15:45:13" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+国家能源局市场监管司有关负责人就《油气管网设施公平开放监管办法》有关问题答记者问---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局市场监管司有关负责人就《油气管网设施公平开放监管办法》有关问题答记者问
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2019-06-04
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    近日，国家发展改革委、国家能源局、住房城乡建设部、市场监管总局联合印发了《<a href="http://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=16190" target="_blank"><font color="blue">油气管网设施公平开放监管办法</font></a>》（以下简称《办法》），国家能源局市场监管司主要负责人就有关方面关心的问题接受了记者采访。</p>
+<p>   <strong> 问：《办法》出台的背景和意义是什么？</strong></p>
+<p>    答：制定出台《办法》，推动油气管网设施公平开放，改革有要求、市场有需求。</p>
+<p>    2017年5月，党中央、国务院印发了《关于深化石油天然气体制改革的若干意见》，明确提出要“完善油气管网公平接入机制，油气干线管道、省内和省际管网均向第三方市场主体公平开放”。2019年3月19日，习近平总书记亲自主持召开了中央全面深化改革委员会第七次会议，审议通过了《石油天然气管网运营机制改革实施意见》，明确要求组建国有资本控股、投资主体多元化的石油天然气管网公司，推动形成上游油气资源多主体多渠道供应、中间统一管网高效集输、下游销售市场充分竞争的油气市场体系。油气管网设施公平开放作为管网运营机制改革的重要内容，我们务必按照党中央、国务院的要求，不折不扣地落实好、监管好。</p>
+<p>    另一方面，近年来，我国油气行业快速发展，上、下游市场主体多元化正在形成，各方对于深化油气领域市场化改革的意愿日益强烈、对公平开放的诉求越来越多。经过几年探索，油气企业公平开放意识逐步增强、开放服务有所增多，但受管网设施建设和互联互通不充分、油气管网运营机制不完善等多方面因素影响，我国油气管网设施开放数量仍然较少，开放层次相对较低。因此，有必要抓紧出台《办法》，进一步改革机制、强化监管，更大力度地推动油气管网设施公平开放，更好地营造公平开放的制度环境，逐步破解制约公平开放的关键问题和实际困难，不断提高油气管网设施利用效率，加快油气市场多元竞争，提升资源接续保障能力和集约输送能力。</p>
+<p>   <strong> 问：2014年，国家能源局印发过《油气管网设施公平开放监管办法（试行）》。与之相比，新的《办法》有哪些变化和特点？</strong></p>
+<p>    答：2014年印发的《油气管网设施公平开放监管办法（试行）》，初步搭建了监管框架、明确了监管要求，在实践中发挥了较好的探索作用。新版《办法》充分总结前期实施经验，突出针对性、指导性和可操作性，以党中央、国务院油气体制改革文件为依据，进一步细化公平开放的推动措施，进一步完善公平开放的监管要求。一是在章节结构方面，新版《办法》分8个章节，更加强调了规划建设、运销分离、互联互通等与公平开放密切相关的体制机制内容，章节之间逻辑体系更加严谨、条款联系更加紧密。二是在新设条款方面，围绕信息公开、天然气能量计量等实践中影响公平开放的突出问题和关键因素，新设了部分条款内容。例如，第十三条规定了天然气能量计量的要求，第十九条规定了交易服务信息公开的要求。三是在强化监管要求方面，突出强化了对剩余能力信息公开、合同签订及履行的监管。油气管网设施运营企业必须主动提前公开剩余能力，并实现按月度滚动更新，这与2014年《油气管网设施公平开放监管办法（试行）》规定的“剩余能力信息依申请公开”有较大调整，更便于用户了解开放信息，更大程度地推动公平开放。《办法》要求签订的服务合同应按照国家有关规定在“信用中国”网站备案（登记），同时针对管输能力占用、强制平衡措施等问题，对油气管网设施运营企业和用户双方都进行了具体约束。</p>
+<p>  <strong>  问：油气管网设施运营企业应当如何开放管网设施？</strong></p>
+<p>    答：油气管网设施运营企业应当公平无歧视地向所有符合条件的用户提供服务，这是油气管网运营机制改革的重要内容，也是《办法》规定的核心要求。油气管网设施运营企业无正当理由不得拖延、拒绝与符合开放条件的用户签订服务合同，不得提出不合理要求。但考虑到油气管网运营机制改革尚未到位前的现实情况，运销一体化的生产运营模式还将在一定时期、一定范围存在，《办法》同时做出了补充规定。《办法》第十二条明确了两款要求，一款是考虑油气管网公司组建等管网运营机制改革情况，要求油气管网设施的所有能力公平无歧视地向所有用户开放。另一款是兼顾油气企业现行生产运行模式，在油气管网运营机制改革到位前，油气管网设施可在保障现有用户现有服务的前提下，将其剩余能力向用户开放。但无论是何种开放模式，油气管网设施运营企业都应当履行《办法》规定的信息公开等相关责任和义务，都应当接受政府部门对其公平开放服务行为的监管。</p>
+<p>  <strong>  问：《办法》专章规定了油气管网设施运营企业的信息公开内容，是基于怎样的考虑？</strong></p>
+<p>    答：信息公开是用户申请获得油气管网设施开放服务的重要前提，也是消除信息不对称、更好发挥市场作用、激发更多市场主体参与的应有之义。2016年，国家能源局印发了《关于做好油气管网设施开放相关信息公开工作的通知》，油气管网设施公平开放信息公开机制逐步建立。但在监管中也发现一些问题：部分油气企业对信息公开工作重视不够，缺乏主动性和积极性；信息公开制度建设缺失；公开的信息不够完整；信息公开的格式和标准不一、内容差异较大；信息公开没有有效平台，查阅困难；信息公开有关监管要求有待细化和完善等。这些问题反映出我国油气管网设施信息公开工作虽然实现了从无到有的突破，但距离用户能够便捷、高效地了解管网设施信息尚存在不小的差距。</p>
+<p>    针对上述问题，《办法》用专章明确了油气管网设施运营企业信息公开内容，规定了一系列针对性条款：一是全面细化与公平开放相关必要信息的公开力度。油气管网设施运营企业应当公开油气管网设施基础信息、剩余能力、服务条件、技术标准、价格标准、申请和受理流程、用户需提交的书面材料目录、保密要求等。相关信息发生变化时，还应当及时更新。二是重点强化对油气管网设施服务能力的信息公开力度。除了将剩余能力信息纳入主动公开的范围外，还要求油气管网设施运营企业必须定期公布已经产生的交易信息。通过公开油气管网设施基础能力信息、剩余能力信息和已用能力信息，设计了完整的信息公开闭环管理规则，更好地促进信息公开透明，并形成有效的社会监督机制。三是强化对油气管网设施运营企业信息公开的服务力度。《办法》明确国家能源局另行制定油气管网设施开放信息公开相关规定。目前，我们正在按照要求研究编制信息公开范本，以更好地规范信息公开的基本内容和标准格式。同时，我们也正在推动建设统一的信息公开平台，以形成规范有序、公开透明的信息公开机制。</p>
+<p>  <strong>  问：《办法》为什么要规定天然气能量计量计价有关内容？是如何考虑的？</strong></p>
+<p>    答：当前，我国天然气通常是按照体积计量，而国际上采用的能量计量更能体现不同天然气品质差别。管网设施开放后，混输的天然气品质不同，只有采用能量计量方式才能准确计量，体现优质优价和公平公正，减少结算纠纷，这有利于天然气行业的健康发展，也是推动油气管网设施公平开放的重要基础。</p>
+<p>    目前，国内主要长输管道基础设施和各站点的计量设备配置基本齐全，设备的组份分析和物性参数设定基本能满足要求，我国相关基础条件已基本具备，有必要尽快推行。其中，实施能量计价是推行能量计量的关键因素。为推动相关配套政策完善，明确市场预期，《办法》同时规定自施行之日起24个月内建立能量计量计价体系。</p>
+<p> <strong>   问：为什么城镇燃气设施公平开放未纳入《办法》适用范围？</strong></p>
+<p>    答：考虑国内油气行业具有公共服务属性的基础设施情况及市场主体对公平开放的实际需求，《办法》适用范围为原油、成品油、天然气管道，液化天然气接收站，地下储气库等及其附属基础设施。</p>
+<p>    公平开放城镇燃气设施，打通“公平开放的最后一公里”，有利于实现天然气上中下游全产业链条的开放和市场化交易。但目前城镇燃气设施普遍实施特许经营管理，建设运行具有其自身特性，开放的时机和条件有待进一步研究。鉴于此，《办法》明确城镇燃气设施公平开放执行相关法律法规规定，暂不纳入《办法》适用范围。按照职责，国务院建设主管部门负责全国城镇燃气设施公平开放监管，相关工作将由其后续研究推动。</p>
+<p>    <strong><font color="#333399">相关链接：</font></strong><span><a href="http://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=16190" target="_blank"><font color="blue">关于印发《油气管网设施公平开放监管办法》的通知</font></a></span></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

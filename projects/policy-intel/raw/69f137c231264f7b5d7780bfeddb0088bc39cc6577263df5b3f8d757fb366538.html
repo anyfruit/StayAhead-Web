@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="138838975.13.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.115104.138838975"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局综合司关于进一步加强能源企业职工关心关爱工作的通知" />
+<meta name="PubDate" content="2020-03-03 13:37:48" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+国家能源局综合司关于进一步加强能源企业职工关心关爱工作的通知---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局综合司关于进一步加强能源企业职工关心关爱工作的通知
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2020-03-03
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>
+<p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 16pt" size="1"><strong>国家能源局综合司关于进一步加强能源企业职工</strong></font></p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 16pt" size="1"><strong>关心关爱工作的通知</strong></font></p>
+<p>
+<p>各省（自治区、直辖市）和新疆生产建设兵团能源局，有关省（直辖市）发展改革委、经信委（工信委），北京市城管委，各派出机构，有关能源企业：</p>
+<p>　　新冠肺炎疫情发生以来，广大能源企业职工坚守岗位、连续奋战，认真开展疫情防控和人民群众生产生活能源供应保障工作，为疫情防控阻击战提供了坚强的能源保障。为深入贯彻习近平总书记关于疫情防控的重要讲话和指示批示精神，进一步加强能源企业职工保护、关心、爱护工作，现提出如下要求。</p>
+<p>　　一、提高站位，切实把职工关心关爱工作摆在突出位置。各单位要切实提高政治站位，充分认识当前疫情防控的严峻形势，认真学习贯彻习近平总书记关于新冠肺炎疫情防控的重要讲话精神，坚持把人民群众生命安全和身体健康放在第一位，高度重视企业职工健康防护关心关爱工作。要进一步加强组织领导，做好统筹协调，完善企业应急预案，落实“一企一策”“一企一案”，根据疫情变化及时调整工作安排，全力保障企业职工安全、防疫安全、生产安全。</p>
+<p>　　二、突出重点，精准落实健康防护措施。各单位要紧紧围绕党中央国务院关于应对疫情工作的决策部署，明确重点、统筹兼顾、精准施策。要向重点区域倾斜，着力加强武汉市和湖北省等疫情严重地区能源企业职工防护。要向重点场所倾斜，着力加强保障定点医疗机构、发热门诊、集中隔离场所、防护用品生产企业能源企业职工防护。要向重要岗位倾斜，着力加强能源企业运行控制核心岗位、应急处置值班岗位、营业网点一线服务岗位、重大建设项目骨干等岗位职工防护。要向重点方向倾斜，着力加强支援疫情防控一线的企业外派职工防护。</p>
+<p>　　三、细化措施，全力做好复工防疫工作。各单位要认真贯彻落实《企事业单位复工复产疫情防控措施指南》（国发明电〔2020〕4号）要求，推动企业稳步有序复工复产。开复工前加强疫情风险分析评估，科学制定企业开复工方案和疫情防控工作方案，重点防范人员感染、防疫物资短缺等风险。要就近与医疗机构建立联系，按照“早发现、早报告、早隔离、早诊断、早治疗”原则，加强职工健康动态监测，发现病例后及时有效处置。</p>
+<p>　　四、注重关爱，及时解决职工实际困难。各单位要认真梳理各岗位职工配置情况，科学统筹、合理配置，缓解一线人员的工作强度。要关心关爱企业职工及家属身心健康，及时了解掌握身体情况；对出现病患的家庭，及时协助联系医院，并予以慰问和适当补助；对连续加班加点工作的企业职工，要依照有关规定及时给予补休或发放补助。对坚守岗位、加班加点、实绩突出的优秀集体和个人要及时予以表彰奖励，并在技能、职称晋升，各类优秀人员选拔中予以考虑。</p>
+<p>　　各级能源主管部门，各派出机构要加强监督指导，积极协调解决能源企业在复工复产、防护物资、生产要素、医疗救护等方面遇到的实际困难。各能源企业要主动担当作为，加大力度宣传广大职工抗击疫情保障能源供应的先进事迹和精神风貌，使能源企业职工始终保持昂扬斗志和旺盛精力，为早日战胜疫情提供坚强有力的能源保障。</p>
+<p>
+<p>
+<p>
+<p style="TEXT-ALIGN: right" align="right">国家能源局综合司</p>
+<p style="TEXT-ALIGN: right" align="right">2020年2月27日</p>
+<p style="TEXT-ALIGN: right" align="right"> </p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

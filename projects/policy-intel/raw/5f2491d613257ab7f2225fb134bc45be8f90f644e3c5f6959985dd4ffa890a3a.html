@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局关于深刻吸取事故教训进一步加强煤矿瓦斯防治工作的紧急通知 国能煤炭〔2014〕523号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局关于深刻吸取事故教训进一步加强煤矿瓦斯防治工作的紧急通知 国能煤炭〔2014〕523号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2014-00115 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2014-12-05 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p><font style="font-size: 12pt; line-height: 200%"><font style="font-size: 15pt"><strong>　　特 急</strong></font> </font></p><p align="center"><font style="font-size: 18pt"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020141216455735008045.jpg" OLDSRC="W020141216455735008045.jpg" /></font></p><p align="center"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">国能煤炭〔2014〕523号</font></p><p align="center"><font style="font-size: 18pt" face="楷体_GB2312"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020141216455735017481.jpg" OLDSRC="W020141216455735017481.jpg" /></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong>国家能源局关于深刻吸取事故教训 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong>进一步加强煤矿瓦斯防治工作的紧急通知 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">有关省（区、市）煤矿瓦斯防治（集中整治）领导小组办公室、煤炭行业管理部门、发展改革委（能源局），各派出机构： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　今年以来，全国煤矿安全生产形势总体平稳，煤矿瓦斯事故保持下降趋势，但近期相继发生辽宁省阜新矿业集团恒大煤业公司“11?26”、贵州省六盘水市盘县松林煤矿“11?27”两起重大事故，给人民生命财产造成重大损失，煤矿瓦斯防治形势依然严峻，同时暴露出部分煤矿企业瓦斯防治主体责任不落实、瓦斯防治基础薄弱、隐患排查治理不彻底、安全监管监察不力等问题。为深刻吸取事故教训，进一步加强煤矿瓦斯防治工作，坚决遏制和有效防范重特大事故发生，现将有关事项通知如下： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>一、严格落实瓦斯防治主体责任。</strong>各煤矿企业要建立完善瓦斯防治责任制，细化落实企业负责人及相关人员的瓦斯防治责任。要健全以总工程师为首的瓦斯防治技术管理体系，配齐通风、抽采、防突、地质测量等专业机构和人员，完善矿井瓦斯防治系统，强化现场管理，加强职工培训，严格按照法律法规和标准规范组织生产。保障安全投入，按规定提足用好煤炭生产安全费用，不得因为经济效益下滑而减少瓦斯防治投入。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>二、深入开展隐患排查治理。</strong>各产煤省（区、市）煤矿瓦斯防治（集中整治）领导小组办公室要按照国务院安委会办公室印发的《全国集中开展煤矿隐患排查治理行动方案》（安委办〔2014〕20号）要求，集中开展煤矿隐患排查治理行动。要尽快制定工作方案，明确工作要求，督促煤矿企业立即开展自查自纠。要抓紧落实人员编组，按照“一矿一组、一矿一案、一矿一策”的工作要求，逐矿全面、细致、彻底地排查隐患，对重大隐患要跟踪督办。隐患排查治理工作要以矿井通风、瓦斯抽采、监测监控等系统为重点，坚持查大系统、治大隐患、防大事故，督促企业完善隐患排查治理制度，建立健全煤矿隐患排查治理体系和长效机制，做到不留死角、不留后患，坚决防止煤矿瓦斯重特大事故蔓延。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>三、强力推进煤矿瓦斯抽采利用。</strong>各地煤矿瓦斯防治（集中整治）领导小组办公室和煤炭行业管理部门要加强组织协调，强化政策落实和目标考核，督促有关企业加大瓦斯抽采利用力度。各煤矿企业要把瓦斯抽采利用作为消除瓦斯灾害威胁的治本措施，严格执行《煤矿瓦斯抽采达标暂行规定》、《防治煤与瓦斯突出规定》，加强抽采效果评价，做到先抽后采、抽采达标；加快建设瓦斯利用设施，拓展瓦斯利用范围，推广低浓度瓦斯发电，有效提高瓦斯抽采利用率，实现以用促抽、以抽保安。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>四、加快实施煤矿安全改造项目。</strong>各产煤省（区、市）有关部门要尽快将煤矿安全改造和重大灾害治理示范工程中央预算内资金及时拨付到企业，落实地方配套资金，与中央资金同步到位，加强项目监督管理，督促指导煤矿企业按照批复的方案加快项目实施。煤矿企业要进一步健全安全改造项目管理制度，严格执行项目招投标、工程监理等规定，规范资金使用，严禁违规挪用转移中央预算内资金。示范工程具备验收条件的，要及时组织竣工验收，评价示范效果，宣传推广先进理念、技术成果和管理经验。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　<strong>　五、切实加强瓦斯防治基础管理。</strong>煤矿企业要严格按瓦斯鉴定等级进行矿井瓦斯管理，煤与瓦斯突出和高瓦斯矿井必须建立地面固定瓦斯抽采系统，严格执行防突规定，落实区域性防突措施，做到抽掘采平衡。有条件实施地面抽采的要实施瓦斯地面预抽，实现煤与瓦斯共采。矿井通风系统做到独立完整、通风可靠，安全监控系统做到装备齐全、数据准确。煤矿企业要建立瓦斯参数数据库，加强抽采效果检验，建立符合矿井实际的瓦斯抽采参数和防突指标评价体系。强化煤矿地质工作，巷道掘进坚持有掘必探，防止误揭煤层。规范瓦斯抽采钻孔施工过程监督和验收管理，建立施工人员责任倒查制度，严防弄虚作假，确保钻孔施工质量。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>六、有效遏制煤矿超能力生产。</strong>各省级煤炭行业管理部门要严格按照《关于遏制煤矿超能力生产规范企业生产行为的通知》（发改电〔2014〕226号）要求，进一步做好煤矿生产能力登记公告工作，加强企业生产行为监管。煤矿企业要按照登记公告的生产能力组织生产，合理安排生产计划。企业集团不得向所属煤矿下达超过登记公告生产能力的生产计划及相关经济指标，不得向未核准、未取得采矿许可证和安全生产许可证的煤矿下达生产计划。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>七、坚决制止煤矿违法违规建设行为。</strong>省级煤炭投资主管部门、行业管理部门要会同国家能源局派出机构加强煤矿建设项目监管，进一步规范煤矿建设秩序。煤矿建设项目必须符合煤矿基本建设程序，未按规定履行项目核准等手续的新建、改扩建、技术改造煤矿项目，不得开工建设，已开工建设的必须停建整顿。对批小建大的煤矿，以及建设条件发生较大变化未履行相关变更报批程序的煤矿，必须立即停工。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>八、进一步加大瓦斯防治监管力度。</strong>各产煤地区和有关部门要进一步加强监督检查，推进各项瓦斯防治措施落实到位。严格控制高瓦斯和煤与瓦斯突出矿井建设，停止核准新建30万吨/年以下的煤矿和90万吨/年以下的煤与瓦斯突出矿井，加快关闭9万吨及以下煤与瓦斯突出等灾害严重的矿井。严格实施煤矿企业瓦斯防治能力评估制度，加强评估结果执行情况监督检查，经评估不具备瓦斯防治能力的煤矿企业，所属高瓦斯和煤与瓦斯突出矿井必须停产整顿、兼并重组或依法关闭。进一步规范瓦斯等级鉴定工作，加强瓦斯等级鉴定机构监管，严禁弄虚作假和降低矿井瓦斯鉴定等级。强化瓦斯超限监管，发生瓦斯超限要比照事故处理，查明超限原因，落实防范措施。 </font></p><p>&nbsp;</p><p align="right"><font style="font-size: 12pt; line-height: 200%">国家能源局&nbsp;&nbsp;&nbsp; &nbsp;</font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">2014年12月5日&nbsp; &nbsp;</font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

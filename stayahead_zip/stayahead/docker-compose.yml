@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: stayahead
+      POSTGRES_PASSWORD: stayahead
+      POSTGRES_DB: stayahead
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://stayahead:stayahead@db:5432/stayahead
+      JWT_SECRET: dev_secret_change_me
+      CORS_ORIGINS: http://localhost:5173
+      STORAGE_ROOT: /data
+    volumes:
+      - backend_data:/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_BASE: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  backend_data:

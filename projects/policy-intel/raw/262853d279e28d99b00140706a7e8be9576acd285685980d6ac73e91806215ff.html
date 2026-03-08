@@ -1,0 +1,262 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局关于进一步做好承装（修、试）电力设施许可管理简政放权放管结合优化服务有关工作事项的通知</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局关于进一步做好承装（修、试）电力设施许可管理简政放权放管结合优化服务有关工作事项的通知 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2016-00426 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2016-12-08 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center">　　<img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020161221584983847405.jpg" src="./W020161221584983847405.jpg" /></p><p align="center">　　<font style="font-size: 12pt">　　<font style="line-height: 200%; font-size: 12pt">国能资质[2016]352号 </font></font></p><p align="center">　　<img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020161221584983858644.png" src="./W020161221584983858644.png" /></p><p align="center">　　<font style="font-size: 18pt"><strong style="font-size: 18pt">国家能源局关于进一步做好承装（修、试）电力 </strong></font></p><p align="center">　　<font style="font-size: 12pt"><strong><font style="font-size: 18pt">　　<font style="font-size: 18pt">　　设施许可管理简政放权放管结合优化 </font></font></strong></font></p><p align="center">　　<font style="font-size: 12pt"><strong><font style="font-size: 18pt">　　<font style="font-size: 18pt">　　服务有关工作事项的通知 </font></font></strong></font></p><p align="left">　　<font style="font-size: 12pt">　</font><font style="font-size: 12pt">　</font></p><p>　<font style="font-size: 12pt">　各派出能源监管机构： </font></p><p><font style="font-size: 12pt">　　根据《国务院关于印发2016年推进简政放权放管结合优化服务改革工作要点的通知》（国发〔2016〕30号）有关精神以及《国家能源局综合司关于印发国家能源局2016年推进简政放权放管结合优化服务改革工作要点的通知》（国能综法改〔2016〕377号）总体工作部署，为进一步做好承装（修、试）电力设施许可管理“放管服”工作，现结合监管工作实际，将有关事项通知如下： </font></p><p><font style="font-size: 12pt">　　一、调整部分承装（修、试）电力设施许可条件及审查标准，降低市场准入门槛 </font></p><p><font style="font-size: 12pt">　　（一）工程业绩 </font></p><p><font style="font-size: 12pt">　　1.将一至三级承装类电力设施许可证申请条件中要求的工程业绩认定年限由“最近3年内”调整为“最近6年内”。 </font></p><p><font style="font-size: 12pt">　　2.申请一至三级承装（修、试）电力设施许可证所要求的工程业绩，凡不存在下列情形的，均可作为有效业绩予以认定： </font></p><p><font style="font-size: 12pt">　　(1) 无证或超越许可资质等级类别范围承揽的； </font></p><p><font style="font-size: 12pt">　　(2) 以劳务分包形式参与的； </font></p><p><font style="font-size: 12pt">　　(3) 在承（分）包环节存在转包或违法分包行为的； </font></p><p><font style="font-size: 12pt">　　(4) 存在其他违反许可管理制度的行为，且未按要求完成整改的。 </font></p><p><font style="font-size: 12pt">　　3.承装（修、试）电力设施企业（以下简称持证企业）在最近6年内合法承揽的境外承装（修、试）电力设施业务，可以作为有效工程业绩予以认定。 </font></p><p><font style="font-size: 12pt">　　（二）专业人员 </font></p><p><font style="font-size: 12pt">　　1. 对承装类承装（修、试）电力设施许可证申请条件中要求的电力相关专业注册建造师数量进行如下调整： </font></p><p><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020161221584983850442.png" src="./W020161221584983850442.png" /></p><p><font style="font-size: 12pt">　　</font><font style="font-size: 12pt">　　2. 取消许可申请条件中关于预算员、安装工长的人员及数量要求。 </font></p><p><font style="font-size: 12pt">　　3. 许可申请条件中要求的技术负责人可以由专业技术及经济管理人员兼任；安全负责人、安全监督及管理人员、质检人员须专人专岗。 </font></p><p><font style="font-size: 12pt">　　4. 申请企业不再提供承装（修、试）电力设施许可证申请表格式文本（国能综资质〔2015〕398号）附件材料中所要求的有关人员社会保险缴纳证明材料。 </font></p><p><font style="font-size: 12pt">　　二、创新事中事后许可监管措施，不断提升承装（修、试）电力设施许可监管工作成效 </font></p><p><font style="font-size: 12pt">　　（一）强化承装（修、试）电力设施许可管理“黑名单”制度 </font></p><p><font style="font-size: 12pt">　　1.存在下列严重违反许可管理制度行为的持证企业将被列入承装（修、试）电力设施许可管理“黑名单”（以下简称“黑名单”）： </font></p><p><font style="font-size: 12pt">　　（1）涂改许可证的； </font></p><p><font style="font-size: 12pt">　　（2）出租出借或借用挂靠许可资质的； </font></p><p><font style="font-size: 12pt">　　(3) 超越许可范围从事承装（修、试）电力设施活动的； </font></p><p><font style="font-size: 12pt">　　（4）发生重大以上生产安全事故的； </font></p><p><font style="font-size: 12pt">　　（5）在承（分）包环节存在转包或违法分包行为的； </font></p><p><font style="font-size: 12pt">　　（6）提供虚假申请材料的。 </font></p><p><font style="font-size: 12pt">　　2.派出能源监管机构应将辖区内被列入“黑名单”的持证企业作为重点监管对象，加大监督执法力度；对再次违反许可管理制度的，依法从重处罚。 </font></p><p><font style="font-size: 12pt">　　3.被列入“黑名单”的持证企业，自“黑名单”公布之日起满一年的，自动移出“黑名单”，相关违法信息录入其许可信用档案。 </font></p><p><font style="font-size: 12pt">　　（二）规范自查工作制度 </font></p><p><font style="font-size: 12pt">　　1.持证企业自查工作由派出能源监管机构根据辖区监管工作实际自行组织开展。每次企业自查数量原则上不低于辖区内持证企业总数的10%。 持证企业在其许可有效期内应至少开展一次自查工作。 </font></p><p><font style="font-size: 12pt">　　2.持证企业报送的自查材料包括经法定代表人签字确认的自查报告、企业法人营业执照副本复印件以及所持承装（修、试）电力设施许可证副本复印件；针对在自查工作中发现存在问题的持证企业，派出能源监管机构可根据有关规定，要求其另行补充报送相关材料。 </font></p><p><font style="font-size: 12pt">　　（三）简化许可有效期延续申请材料 </font></p><p><font style="font-size: 12pt">　　1.持证企业按规定期限申请许可有效期延续的，可不再提供以下材料： </font></p><p><font style="font-size: 12pt">　　（1）主要设备及机具清单、经营场所证明材料； </font></p><p><font style="font-size: 12pt">　　（2）技术档案管理制度相关材料； </font></p><p><font style="font-size: 12pt">　　（3）工程业绩证明材料（仍需提供工程业绩报告）； </font></p><p><font style="font-size: 12pt">　　（4）专业技术人员任职资格证书或培训合格证书等证明材料。 </font></p><p><font style="font-size: 12pt">　　2.被列入“黑名单”的持证企业，不得简化许可有效期延续申请材料。 </font></p><p><font style="font-size: 12pt">　　（四）停止执行部分事中事后许可监管工作制度 </font></p><p><font style="font-size: 12pt">　　自本通知印发之日起，停止执行承装（修、试）电力设施企业分公司备案制度以及电力建设工程备案制度。 </font></p><p><font style="font-size: 12pt">　　三、多措并举，全面规范、提升承装（修、试）电力设施许可服务质量 </font></p><p><font style="font-size: 12pt">　　（一）积极开展承装（修、试）电力设施许可标准化工作 </font></p><p><font style="font-size: 12pt">　　按照国务院“以标准化促进规范化”的有关要求，对照《行政许可标准化指引（2016版）》，从许可咨询、材料申报、审查受理、许可决定等各环节规范明确相关标准及工作制度，并根据监管工作实际和行政相对人的诉求，不断完善标准体系，持续提升许可服务水平。 </font></p><p><font style="font-size: 12pt">　　（二）持续加强承装（修、试）电力设施许可信息系统建设 </font></p><p><font style="font-size: 12pt">　　深入贯彻落实国务院“互联网+政务服务”理念方针，在已有的许可信息化平台基础上，继续加强完善许可信息系统建设，尽快完成各派出能源监管机构之间许可信息系统的规范完善工作，并实现许可信息平台和信用体系建设工作的有效衔接。 </font></p><p><font style="font-size: 12pt">　　（三）大力构筑承装（修、试）电力设施企业信用体系 </font></p><p><font style="font-size: 12pt">　　以加强行业自律、规范市场秩序为目标，以培育信用意识和信用能力为支撑，大力构筑符合承装（修、试）电力设施市场发展需要的信用体系。同时，以事中事后监管工作为抓手，通过采集整理持证企业在工程质量、合同履约、招投标和社会责任等方面的信用信息，使之标准化、信息化、共享化，并在此基础上进一步探索完善失信惩戒和守信激励许可监管工作机制。&nbsp;</font><font style="font-size: 12pt">&nbsp;&nbsp;</font><p align="right"><font style="font-size: 12pt">　</font></p></p><p align="right">&nbsp;&nbsp;<font style="font-size: 12pt">&nbsp;<font style="font-size: 12pt"> 国家能源局 </font></font></p><p align="right"><font style="font-size: 12pt">&nbsp;&nbsp;&nbsp; 2016年12月8日 </font></p><p><font style="font-size: 12pt">&nbsp;<strong><font color="#0000ff">&nbsp;&nbsp; 相关阅读：</font></strong></font></p><p><font style="font-size: 12pt">&nbsp;&nbsp;&nbsp; <a href="http://www.nea.gov.cn/2017-01/06/c_135961379.htm">解读丨电力设施许可管理放管结合优化服务</a><br style="font-size: 12pt" /></font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div><IFRAME border=0  name=search marginWidth=0 frameSpacing=0 
+                              marginHeight=0 
+                              src="http://www.nea.gov.cn/2017/201708bottom.htm" frameBorder=0 
+                              noResize width=100% height=120 scrolling=no 
+                              vspale="0"></IFRAME>
+
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head><meta name="source" content="新华网"> <meta name="publishdate" content="2025-06-04"> <meta name="contentid" content="202506045c8ba5fcd4524351b998fe71738a7f46"> <meta name="subject" content=""> <meta name="catalogs" content="01009005000"> <meta name="author" content=""> <meta name="publishedtype" content="1"> <meta name="filetype" content="0"> <meta name="pagetype" content="1"> <meta name="templateId" content="b5427b58c834414690d6e6f7dca0826e"> <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> <meta name="SiteName" content="国家能源局"> <meta name="SiteDomain" content="www.nea.gov.cn"> <meta name="SiteIDCode" content="bm62000002号"> <div data="datasource:202506045c8ba5fcd4524351b998fe71738a7f46" datatype="content"><meta name="ArticleTitle" content="专家解读丨央企领航氢能新赛道，打造能源革命新图景"></div> <div data="datasource:202506045c8ba5fcd4524351b998fe71738a7f46" datatype="content"><meta name="PubDate" content="2025-06-04 17:06:58"></div> <div data="datasource:202506045c8ba5fcd4524351b998fe71738a7f46" datatype="content"><meta name="ContentSource" content="国家能源局"></div> <meta name="description" content="国家能源网"> <meta name="keywords" content="国家能源网"> <title data="datasource:202506045c8ba5fcd4524351b998fe71738a7f46" datatype="content">
+            专家解读丨央企领航氢能新赛道，打造能源革命新图景---国家能源局
+        </title> <link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet"> <link href="http://www.nea.gov.cn/detail/css/cb_videoPlayer.css" rel="stylesheet"> <script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script> <script language="javascript">
+        $(document).ready(function () {
+
+            var lefttmp = new Image();
+            lefttmp.src = "http://www.xinhuanet.com/photo/static/arr_left.cur";
+            var righttmp = new Image();
+            righttmp.src = "http://www.xinhuanet.com/photo/static/arr_right.cur";
+            leng = $("a", $("#div_currpage")).length;
+
+            if (leng != 0)
+            //curr里有a标签==稿件不止一页
+            {
+
+                //看一共有多少个a标签
+                leng = leng - 1;
+                var nextLin = $("a", $("#div_currpage"))[leng].href; //对于多页的情况，取得下一页的地址
+                var oneword = location.href + "#";
+                if (nextLin == oneword) {
+                    leng = leng - 1;
+                    nextLin = $("a", $("#div_currpage"))[leng].href;
+                }
+                var currurl = location
+                    .href; //当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+
+                var underpd = currurl.substring(currurl.indexOf("c_") + 2, currurl.indexOf(".htm"));
+                if (underpd.indexOf("_") == -1) {
+
+                    prevLink = location.href; //如果是文章首页，则左键仍是替换到本页面
+                    nextLink = $("a", $("#div_currpage"))[0].href; //下一页的赋值
+                    setTimeout("window.opener=null;window.location.href='" + nextLink + "'", 60000); //30秒跳转到下一页
+                } else
+                //是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+                {
+                    //当前页分页号判断
+                    var currnum = currurl.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlineindex = currurl.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    //下一页的分页号
+                    var nextnum = nextLin.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlinenext = nextLin.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length - 1;
+
+                    var temp = currurl.substring(underlineindex, currnum); //当前页的分页号
+                    var nexttemp = nextLin.substring(underlinenext, nextnum); //最后a标签的分页号
+                    var boolx = parseInt(temp, 10) > parseInt(nexttemp, 10);
+
+                    if ((boolx) || (undernum == 1)) //末页
+
+                    {
+
+                        if ($("img", $("a", $("#content"))).length == 0) //没有带链接的图片
+
+                        {
+                            prevLink = nextLin;
+                            if (undernum == 1) {
+                                nextLink = nextLin;
+                            } else {
+                                nextLink = prevLink.substr(0, (prevLink.lastIndexOf("_"))) + ".htm";
+                            }
+                            setTimeout("window.opener=null;window.location.href='" + nextLink + "'",
+                                60000); //30秒跳转到下一页
+                        } else //末页正文图片有链接
+                        {
+                            prevLink = nextLin;
+                            nextLink = $("a", $("#content"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        }
+
+                    } else //不是末页
+                    {
+
+                        prevLink = $("a", $("#div_currpage"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        nextLink = nextLin; //把正文最后一个带链接的链接地址赋给下一页
+                    }
+
+                }
+            } else
+            //只有一页
+            {
+                prevLink = location.href;
+                nextLink = location.href;
+            }
+
+            document.onkeydown = pageEvent;
+
+            function pageEvent(evt) {
+                evt = evt || window.event;
+                var key = evt.which || evt.keyCode;
+                if (key == 37) location = prevLink;
+                if (key == 39) location = nextLink;
+            };
+
+            var lefturl = prevLink;
+            var righturl = nextLink;
+            var imgurl = righturl;
+
+            $("#content img").each(function () {
+                var width = $(this).width();
+                var thisImage = $(this);
+                //alert("01");
+                $(thisImage)[0].onmousemove = function () {
+
+                    if (event.offsetX < width / 2) {
+
+                        this.style.cursor = 'url(' + lefttmp.src + '),auto';
+                        imgurl = lefturl;
+                    } else {
+
+                        this.style.cursor = 'url(' + righttmp.src + '),auto';
+                        imgurl = righturl;
+                    }
+
+                }
+
+                $(thisImage)[0].onmouseup = function () {
+                    top.location = imgurl;
+
+                }
+            });
+
+        });
+    </script></head> <body><script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script> <div class="main-colum"><div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> &gt; 正文</div> <div class="channel-page"><div class="article-title" data="datasource:202506045c8ba5fcd4524351b998fe71738a7f46" datatype="content"><div class="hr_10"></div> <div class="titles">
+                        专家解读丨央企领航氢能新赛道，打造能源革命新图景
+                    </div> <div class="hr_10"></div> <span class="times">
+                        发布时间：2025-06-04
+                    </span> <span class="author">
+                        来源：国家能源局
+                    </span> <span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span> <div class="arrow"></div></div> <div class="article-box"><div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div id="detail" data="datasource:202506045c8ba5fcd4524351b998fe71738a7f46" datatype="content"><div class="article-content"><span id="detailContent"><p style="text-align: center;"><span style="color: #000080;"><strong>央企领航氢能新赛道，打造能源革命新图景</strong></span></p><p>&emsp;&emsp;作为能源安全新战略的重要践行者，央企在氢能产业从试点探索到有序破局的进程中肩负着“链长”使命。《中国氢能发展报告（2025）》以详实的数据和前瞻的视角，勾勒出氢能产业规模化发展的路线图，也为央企在能源革命中找准定位、引领突破提供了行动指引。</p><p><strong>&emsp;&emsp;一、国家战略：氢能产业进入规模化发展关键期</strong></p><p>&emsp;&emsp;根据报告，全球超60国发布氢能战略，我国将氢能首次纳入《能源法》立法框架，22省将氢能写入政府工作报告，政策顶层设计已从“规划引导”转入“落地实施”阶段。《氢能产业发展中长期规划（2021-2035年）》明确氢能作为“未来国家能源体系的重要组成部分”，提出到2025年可再生能源制氢量达10-20万吨/年的目标。央企作为国家战略的核心载体，深度参与政策落地，国家能源集团在内蒙古、宁夏等地布局“风光制氢+氢基燃料合成”项目；国家电投在吉林布局的百万千瓦级风光制氢项目，直接响应“可再生能源制氢规模化应用”的政策导向。</p><p>&emsp;<strong>&emsp;二、央企担当：全产业链布局破解“卡脖子”难题</strong></p><p>&emsp;&emsp;报告指出，氢能“制储输用”全链条技术突破是产业规模化的关键。央企在核心装备自主化、技术集成创新上展现出强大攻坚能力。制氢环节，航天科技集团研发的5吨/天氢膨胀氢液化系统，实现核心部件100%国产化，能耗指标追赶国际先进水平；国家能源集团的5兆瓦碱性电解水制氢测试平台，推动氢能检测体系与国际接轨。储运环节，中国石化启动的京蒙输氢管道示范工程，为跨区域氢能调配奠定基础。应用环节，搭载一汽集团研发的国内首款2.0升氢内燃机的轻型氢内燃飞机原型机实现首飞；国家能源集团联合中车集团打造的2400千瓦氢动力调车机车，填补了我国重载铁路氢能应用空白；中国广核与中国海油联合研发的百千瓦级高温燃料电池发电系统研制成功。截至2024年底，央企主导的多项技术装备入选国家能源局首台（套）名单，展现出全链条技术创新实力。</p><p><strong>&emsp;&emsp;三、场景落地：从“试点示范”到“复制推广”演进</strong></p><p>&emsp;&emsp;报告显示，2024年氢能在工业、交通、电力领域广泛试点，央企成为场景创新的主力。工业减碳方面，宝武集团的湛江钢铁百万吨级氢基竖炉项目，显著降低冶金环节二氧化碳排放；中国钢研自主化纯氢多稳态竖炉示范工程正式运行；国家能源集团宁东基地的可再生氢耦合煤制合成氨项目，年减排二氧化碳20万吨，为煤化工行业碳转型提供路径参考。交通脱碳方面，中国石化成功探路“京沪氢能交通走廊”，支撑我国首次完成氢能车辆长距离跨区域实际运输测试，有力支持了氢能交通应用推广；国家能源集团开展“氢能质量万里行”行动完成了对12省份32座制氢厂和加氢站氢气质量检测工作，保障交通体系用氢品质。电力调峰方面，国家电网的“氢电耦合”示范项目，实现电氢热多种形式清洁能源的相互转化及供应的全过程零碳；国家电投的兆瓦级纯氢燃气轮机完成试验，形成了相关核心技术储备和自主知识产权。这些项目不仅验证了技术可行性，更通过推动政策创新和市场探索，挖掘可持续商业模式，为后续规模化复制提供了“央企样本”。</p><p><strong>&emsp;&emsp;四、全球视野：引领氢能“双循环”新生态</strong></p><p>&emsp;&emsp;报告显示，在国际合作加速的背景下，中国氢能产业正从“技术引进”转向“装备输出”。项目出海方面，中国海油完成全球最远液态氢海运示范，采用液氢罐箱海运技术，打通跨洋运输链条；中国电建承建的乌兹别克斯坦首个绿氢项目实现电解槽发运；中国中车自主研制的氢能源智轨电车在马来西亚落地。标准共建方面，国家电网牵头编制的IEEE《质子交换膜燃料电池热电联产系统的动静态性能及效率测试方法导则》标准获批立项，持续提升中国氢能领域国际影响力。平台创新方面，国家能源集团参与建设上海氢基绿色能源交易平台，将致力于建成国际化的绿色能源产品的认证中心、定价中心、交易中心、贸易中心。在“双碳”目标驱动下，我国正在通过国际合作项目输出技术和标准，逐步展现出在全球氢能供应链中的布局能力。</p><p>&emsp;&emsp;<strong>五、未来攻坚：以“链长”思维引领氢能高质量发展</strong></p><p>&emsp;&emsp;《中国氢能发展报告（2025）》不仅是产业发展的“成绩单”，更是央企的“任务书”。在国家“双碳”目标与全球能源转型的交汇期，央企正以“国之重器”的担当，全力支撑我国氢能产业迈过经济性拐点，推动我国从“跟跑”技术引进到“领跑”生态构建。下一步，需进一步强化战略定力，聚焦“沙戈荒”“深远海”等战略区域，扩大可再生氢产能布局；提高创新活力，依托国家能源氢储运创新平台、中央企业绿色氢能制储运创新联合体等，攻克电解槽、燃料电池、新型储氢等“硬科技”；发挥生态张力，依托“双循环”战略，将国内实践经验转化为国际合作标准，为“中国氢能方案”输出贡献核心力量。</p><p>&emsp;&emsp;2025年，随着政策红利持续释放、技术瓶颈加速突破，央企必将在氢能规模化发展的征程中，为国家能源安全和全球气候治理交出更亮眼的答卷。</p><p><span style="font-family: 楷体;">&emsp;&emsp;（国家能源集团氢能事业部主任、中国氢能联盟秘书长 刘玮）</span></p></span></div></div> <div class="back-top"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div> <div class="article-other"><div class="hr_10"></div> <div class="hr_10"></div> <div class="clear"></div></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div></div> <script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/detail/js/pager.js"></script> <script src="http://www.nea.gov.cn/detail/js/cb-video.js"></script> <script>
+        $(function () {
+            /* 分页调用 */
+            parsePagingFun({
+                // preText: 'prev',//上一页
+                // nextText: 'next',//下一页
+                id: 'detailContent', //正文分页id
+                num: 8 //显示页码数个数
+            })
+
+        })
+    </script><script src="//imgs.news.cn/webdig/xinhua_webdig.js" language="javascript" type="text/javascript" async></script></body></html>

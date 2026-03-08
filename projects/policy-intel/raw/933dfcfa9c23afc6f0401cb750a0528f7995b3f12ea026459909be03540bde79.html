@@ -1,0 +1,1274 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="131215613.13.200.0"/><meta name="pageid" content="11200.1157.0.0.1116460.0.0.0.0.0.11251.131215613"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>
+近期高耗能、高污染、资源性产品出口政策调整情况---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/static/default/js/public/header.js"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="hr_10"></div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+近期高耗能、高污染、资源性产品出口政策调整情况
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2006-04-14
+</span>
+<span class="author">
+来源：国家发改委网站
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    近年来，我国部分高耗能、高污染、资源性产业投资过热，产品出口大量增加，给经济发展带来巨大的能源、环境和资源压力，影响国民经济健康平稳运行。针对上述问题，有关部门采取一系列措施，在压缩国内过剩产能、控制消费增长的同时，相应调整有关出口政策，不鼓励高耗能、高污染、资源性产品大量出口。目前已出台的调控措施主要是调整部分产品的出口退税率、停止部分产品的加工贸易、对部分产品征收出口暂定关税，共涉及30多个行业、约200个品种。为便于各方面较为直观地了解有关情况，现将近期政策措施调整涉及的产品品种分类列表如下：<br /><br />
+<table style="TABLE-LAYOUT: fixed" height="200" cellspacing="0" cellpadding="0" width="98%">
+<tbody class="trtd">
+<tr>
+<td style="LEFT: 0px; WIDTH: 100%; WORD-WRAP: break-word" valign="top">
+<div class="content" id="text">
+<div align="center">
+<table cellspacing="0" cellpadding="0" width="100%" border="0">
+<tbody>
+<tr>
+<td valign="bottom" width="100%" colspan="5">
+<p align="center"><span></span></p>
+<p></p>
+<p align="center">
+表一：调整出口退税的商品目录
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="10%">
+<p align="center">
+批次
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="26%">
+<p align="center">
+采取的措施
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="7%">
+<p align="center">
+序号
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p align="center">
+商品目录
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="21%">
+<p align="center">
+执行时间
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="10%" rowspan="3">
+<p align="center">
+<span>2004</span>年
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="26%" rowspan="3">
+<p>
+取消出口退税
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="7%">
+<p>
+<span>1</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+未锻轧铝（涉及<span>2</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="21%" rowspan="2">
+<p>
+<span>2005</span>年<span>1</span>月<span>1</span>日起
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>2</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+铁合金（涉及<span>13</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>3</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+钢坯（涉及<span>6</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="21%">
+<p>
+<span>2005</span>年<span>4</span>月<span>1</span>日起
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="10%" rowspan="17">
+<p align="center">
+<span>2005</span>年第一批
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="26%" rowspan="11">
+<p>
+取消出口退税
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="7%">
+<p>
+<span>5</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+木片、木粒
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="21%" rowspan="17">
+<p>
+<span>2005</span>年<span>5</span>月<span>1</span>日起
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>6</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+木丝、木粉
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>7</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+金属硅
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>8</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+钼精矿
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>9</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+轻重烧镁（涉及<span>6</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>10</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+碳化硅（涉及<span>2</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>11</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+稀土金属（涉及<span>5</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>12</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+稀土氧化物（涉及<span>6</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>13</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+稀土盐类（涉及<span>9</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>14</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+氟石（涉及<span>2</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>15</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+滑石（涉及<span>2</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="26%" rowspan="5">
+<p>
+出口退税率下调至<span>8%</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="7%">
+<p>
+<span>16</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+煤炭（涉及<span>7</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>17</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+钨及钨制品（涉及<span>12</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>18</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+锡及锡制品（涉及<span>8</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>19</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+锌及锌合金（涉及<span>3</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>20</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+锑及锑制品（涉及<span>4</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="26%">
+<p>
+出口退税率下调至<span>11%</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="7%">
+<p>
+<span>21</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+钢材（涉及<span>20</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="10%">
+<p>
+<span>2005</span>年第二批
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="26%">
+<p>
+取消出口退税
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="7%">
+<p>
+<span>22</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+未锻轧锰
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="21%">
+<p>
+<span>2005</span>年<span>8</span>月<span>1</span>日起
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="10%" rowspan="14">
+<p>
+<span>2005</span>年第三批
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="26%" rowspan="4">
+<p>
+取消出口退税
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="7%">
+<p>
+<span>23</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+煤焦油
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="21%" rowspan="14">
+<p>
+<span>2006</span>年<span>1</span>月<span>1</span>日起
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>24</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+生皮（涉及<span>3</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>25</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+生毛皮
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>26</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+半成品革（涉及<span>3</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="26%" rowspan="10">
+<p>
+出口退税率下调至<span>5%</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="7%">
+<p>
+<span>27</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+硫酸二钠
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>28</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+石蜡（涉及<span>2</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>29</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+分散染料
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>30</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+汞
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>31</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+金属镁（涉及<span>4</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>32</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+钨及钨制品（涉及<span>13</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>33</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+锡及锡制品（涉及<span>9</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>34</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+锌及锌合金（涉及<span>4</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>35</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+锑及锑制品（涉及<span>5</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+<tr>
+<td width="7%">
+<p>
+<span>36</span>
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+<td width="34%">
+<p>
+农药（涉及<span>29</span>个税则号）
+<span>
+<p></p></span>
+</p>
+<p></p>
+<p></p>
+<p></p>
+</td>
+</tr>
+</tbody>
+</table>
+<div align="left">
+<table cellspacing="0" cellpadding="0" width="100%" align="left" border="0">
+<tbody>
+<tr>
+<td width="100%" colspan="7">
+<p><span>表二：列入加工贸易禁止类目录的商品</span><span></span></p>
+</td>
+</tr>
+<tr>
+<td width="12%" colspan="2">
+<p><span>批次</span><span></span></p>
+</td>
+<td width="10%">
+<p><span>序号</span><span></span></p>
+</td>
+<td width="52%" colspan="3">
+<p><span>商品目录</span><span></span></p>
+</td>
+<td width="24%">
+<p><span>执行时间</span><span></span></p>
+</td>
+</tr>
+<tr>
+<td width="12%" colspan="2" rowspan="7">
+<p><span>2005</span><span>年第一批</span><span></span></p>
+</td>
+<td width="10%">
+<p><span>1</span></p>
+</td>
+<td width="52%" colspan="3">
+<p><span>铁矿砂（涉及</span><span>3</span><span>个税则号）</span><span></span></p>
+</td>
+<td width="24%" rowspan="7">
+<p><span>2005</span><span>年</span><span>5</span><span>月</span><span>19</span><span>日</span><span>起</span><span></span></p>
+</td>
+</tr>
+<tr>
+<td width="10%">
+<p><span>2</span></p>
+</td>
+<td width="52%" colspan="3">
+<p><span>生铁（涉及</span><span>4</span><span>个税则号）</span><span></span></p>
+</td>
+</tr>
+<tr>
+<td width="10%">
+<p><span>3</span></p>
+</td>
+<td width="52%" colspan="3">
+<p><span>废钢（涉及</span><span>7</span><span>个税则号）</span><span></span></p>
+</td>
+</tr>
+<tr>
+<td width="10%">
+<p><span>4</span></p>
+</td>
+<td width="52%" colspan="3">
+<p><span>钢坯（涉及</span><span>6</span><span>个税则号）</span><span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/static/default/js/public/footer.js"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+version: 1
+sources:
+  - id: nea_zwgk_policy
+    name: "国家能源局-政务公开-政策"
+    kind: nea_ds_json
+    enabled: true
+    base_url: "https://www.nea.gov.cn"
+    list_pages:
+      - category: "最新文件"
+        url: "https://www.nea.gov.cn/zwgk/policy/zxwj.htm"
+      - category: "通知"
+        url: "https://www.nea.gov.cn/zwgk/policy/tz.htm"
+      - category: "公告"
+        url: "https://www.nea.gov.cn/zwgk/policy/gg.htm"
+      - category: "项目核准"
+        url: "https://www.nea.gov.cn/policy/xmsp.htm"
+      - category: "解读"
+        url: "https://www.nea.gov.cn/zwgk/policy/jd.htm"
+      - category: "其他"
+        url: "https://www.nea.gov.cn/policy/qt.htm"
+
+  - id: ndrc_xxgk_zcfb
+    name: "国家发改委-政务公开-政策发布"
+    kind: ndrc_paged_list
+    enabled: true
+    base_url: "https://www.ndrc.gov.cn"
+    list_pages:
+      - category: "通知"
+        url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/"
+      - category: "公告"
+        url: "https://www.ndrc.gov.cn/xxgk/zcfb/gg/"
+      - category: "规范性文件"
+        url: "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/"
+      - category: "发改委令"
+        url: "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/"
+
+  - id: mem_gk
+    name: "应急管理部-公开信息-通知/征求意见"
+    kind: mem_paged_list
+    enabled: true
+    base_url: "https://www.mem.gov.cn"
+    list_pages:
+      - category: "通知公告"
+        url: "https://www.mem.gov.cn/gk/tzgg/"
+      - category: "征求意见"
+        url: "https://www.mem.gov.cn/hd/zqyj/"
+
+  - id: shanghai_fgw_policy
+    name: "上海市发改委-政策文件（含补贴/能源/价格等）"
+    kind: sh_fgw_paged_list
+    enabled: true
+    base_url: "https://fgw.sh.gov.cn"
+    list_pages:
+      - category: "政策文件"
+        url: "https://fgw.sh.gov.cn/fgw_zcwjfl/"
+
+  - id: guangdong_drc_energy
+    name: "广东省发改委/能源局-通知公告（含储能/新能源/节能）"
+    kind: generic_paged_html
+    enabled: true
+    base_url: "https://drc.gd.gov.cn"
+    list_pages:
+      - category: "通知公告（能源）"
+        url: "https://drc.gd.gov.cn/snyj/tzgg/"
+        href_must_contain: "/content/post_"
+
+  - id: zhejiang_fgw_policy
+    name: "浙江省发改委-通知公告（含新能源/储能）"
+    kind: single_page_html
+    enabled: true
+    base_url: "https://fzggw.zj.gov.cn"
+    list_pages:
+      - category: "通知公告"
+        url: "https://fzggw.zj.gov.cn/col/col1599521/index.html"
+        href_must_contain: "/art/"
+
+  - id: shandong_fgw_notice
+    name: "山东省发改委-通知公告"
+    kind: cdata_paged_html
+    enabled: true
+    base_url: "http://fgw.shandong.gov.cn"
+    list_pages:
+      - category: "通知公告"
+        url: "http://fgw.shandong.gov.cn/col/col91082/index.html"
+        href_must_contain: "/art/"

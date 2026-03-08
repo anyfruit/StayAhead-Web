@@ -1,0 +1,220 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310219804.11.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11247.1310219804"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="《电网公平开放监管办法》政策解读" />
+<meta name="PubDate" content="2021-09-30 15:57:50" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+《电网公平开放监管办法》政策解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+《电网公平开放监管办法》政策解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2021-09-30
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　为进一步规范电网公平开放行为，加强电网公平开放监管，保护相关各方合法权益和社会公共利益，国家能源局于近日印发了《<a href="http://zfxxgk.nea.gov.cn/2021-09/29/c_1310219800.htm" target="_blank"><font color="blue">电网公平开放监管办法</font></a>》（以下简称《办法》），现从文件出台背景、主要内容等方面进行解读。</p>
+<p><strong>　　一、《办法》出台的背景</strong></p>
+<p>　　电网作为电力系统的“中间环节”，在电力系统运行处于重要地位，具有自然垄断属性。近年来，随着我国电力工业高速发展和电力改革深入推进，电源接入和电网互联等电网公平开放工作越来越受到市场主体关注，制定出台《办法》的必要性日益凸显。</p>
+<p>　　一是深入推进电力市场化改革的需要。自《关于进一步深化电力体制改革的若干意见》（中发〔2015〕9号）印发以来，按照“管住中间、放开两头”的机制架构，发电侧和售电侧市场竞争不断推进，培育了一批新兴市场主体，竞争有序的电力交易格局不断深化，但与之相关的电网公平开放服务难以满足新的发展形势和要求。一些市场主体反映电网企业存在接入门槛较高、审批手续繁琐、周期长等问题，对提升电网公平开放服务水平的意愿较为迫切。</p>
+<p>　　二是进一步提升电网接入服务水平的需要。一方面，近年来我国发电装机容量和电力负荷不断攀升，特别是“双碳”战略目标引领下新能源实现跨越式发展，大量风电、光伏电源要接入电网，对电网公平开放提出了新的要求。另一方面，在国家“放管服”改革和优化营商环境的新形势下，市场主体对电网接入服务的要求也在提高，希望在办理电网相关业务时能享受“一次性告知”、“限时办结”等优质服务。为更好地满足市场主体需求，客观上需要有专门的制度规范来指导电网公平开放服务工作。</p>
+<p>　　三是进一步强化电网公平开放监管的需要。根据《电力监管条例》相关规定，监管电网公平开放是能源局及其派出机构的一项重要职责。在当前监管实践中，监管机构主要依据《电力监管条例》、《供电监管办法》以及能源局制定的有关规范性文件对电网公平开放情况实施监管。监管的内容虽不同程度涉及电网公平开放相关环节，但一些具体监管要求尚不能对电网公平开放予以全流程覆盖，监管中发现的部分问题处理也缺乏针对性依据，亟需制定《办法》为系统开展电网公平开放监管提供指导和遵循。</p>
+<p><strong>　　二、《办法》的主要内容</strong></p>
+<p>　　《办法》明确了七个方面内容。</p>
+<p>　　第一章总则。明确了《办法》的编制依据、适用范围、基本原则、监管主体、监管对象的基本权利与义务，以及国家能源局及其派出机构、地方政府相关部门在电网公平开放监管中的职责。</p>
+<p>　　第二章电源接入电网。明确了电网企业应公平无歧视为电源项目业主提供电网接入服务以及相关禁止性行为；规定了新建电源项目接入电网应满足的条件，以及并网意向书受理、接入系统方案回复、接网协议签订与执行等主要环节的流程与时限等内容。</p>
+<p>　　第三章电网互联。明确了电网企业应公平无歧视提供电网互联服务以及相关禁止性行为；规定了电网联网意向书受理、电网互联系统方案回复、互联协议签订与执行等主要环节的流程与时限等内容。</p>
+<p>　　第四章信息公开。规定了电网企业向电源项目业主、电网互联提出方公布电网公平开放相关信息的内容、时间及实现方式等要求。</p>
+<p>　　第五章监管措施。明确了国家能源局及其派出机构可以采取监管约谈、监管通报、出具警示函、纳入不良信用记录、行政处罚等措施，以保证办法的贯彻执行。</p>
+<p>　　第六章法律责任。明确了国家能源局及其派出机构从事监管工作人员的法律责任，以及电力企业违规情形及对应罚则。</p>
+<p>　　第七章附则。规定了派出机构可依据办法制订辖区实施细则以及办法施行时间等。</p>
+<p></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

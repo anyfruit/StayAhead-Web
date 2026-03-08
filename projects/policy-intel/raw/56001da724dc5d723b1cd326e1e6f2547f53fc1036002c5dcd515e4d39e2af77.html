@@ -1,0 +1,306 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310707328.13.9527.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.1310707328"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局机关服务中心2023年度公开招聘应届毕业生公告" />
+<meta name="PubDate" content="2023-03-31 19:50:24" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局机关服务中心2023年度公开招聘应届毕业生公告---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局机关服务中心2023年度公开招聘应届毕业生公告
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2023-03-31
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　国家能源局机关服务中心（以下简称“中心”）是国家能源局直属事业单位，主要职责是为机关日常工作提供后勤保障服务。根据工作需要，国家能源局机关服务中心面向2023届应届毕业生公开招聘1名正式在编人员。现将有关事项公告如下：</p>
+<p>
+<p><strong>　　一、招聘原则</strong></p>
+<p>
+<p>　　严格按照国家能源局有关规定执行，坚持德才兼备、以德为先的用人标准，贯彻公开、平等、竞争、择优原则。</p>
+<p>
+<p><strong>　　二、招聘岗位及条件</strong></p>
+<p>
+<p>　　（一）招聘岗位及要求</p>
+<p>
+<p>　　综合处主任科员及以下岗位1人（京内生源的硕士应届毕业生）。35周岁以内，中共党员，要求政治素质高，服务意识、团队意识佳，有基础的数据、信息分析能力，同等条件下有相关课题研究或相关行业实习经验者优先，具有较强的文字功底。具体要求详见下表。</p>
+<p style="TEXT-ALIGN: center" align="center"><img id="{59599B89-7F7A-4DB4-8901-83E7DB76E3B1}" title="" style="HEIGHT: 361px; WIDTH: 722px" border="0" src="1310707328_16802617621591n.png" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p>　　备注：专业参考目录为教育部《研究生教育学科专业目录（2022年）》，对于所学专业接近但不在上述参考目录中的，考生可与招聘单位联系，确认报名资格。</p>
+<p>
+<p>　　（二）应聘资格基本条件</p>
+<p>
+<p>　　1.具有中华人民共和国国籍；</p>
+<p>
+<p>　　2.拥护和遵守中华人民共和国宪法，拥护中国共产党的领导和社会主义制度；</p>
+<p>
+<p>　　3.具有良好的政治素质和道德品行；</p>
+<p>
+<p>　　4.具有正常履行职责的身体条件和心理素质；</p>
+<p>
+<p>　　5.具有符合职位要求的工作能力；</p>
+<p>
+<p>　　6.具有北京市常住户口；</p>
+<p>
+<p>　　7.有下列情形之一者不得应聘：</p>
+<p>
+<p>　　（1）受过刑事处罚或被开除公职的；</p>
+<p>
+<p>　　（2）受过党内严重警告或行政记大过以上处分的；</p>
+<p>
+<p>　　（3）正在接受立案审查的；</p>
+<p>
+<p>　　（4）在此前的公开招聘和各级公务员招考中被认定实施了考试作弊行为还在禁考期的；</p>
+<p>
+<p>　　（5）被依法列入失信联合惩戒对象名单的；</p>
+<p>
+<p>　　（6）法律规定不得招聘到事业单位工作的其他情形。</p>
+<p>
+<p>　　<strong>三、招聘程序</strong></p>
+<p>
+<p>　　（一）报名</p>
+<p>
+<p>　　1.报名时间：从公告之日起至2023年4月11日24时截止。</p>
+<p>
+<p>　　2.报名方式：登录招聘报名网址，搜索“国家能源局机关服务中心”选择招聘岗位进行报名。每位应聘人员只能报考一个岗位。报名网址：https://www.iguopin.com。</p>
+<p>
+<p>　　3.报名人员须如实提供有关信息和材料，虚假信息一经查实，取消参加本次公开招聘的资格并报相关部门处理。</p>
+<p>
+<p>　　（二）资格审查</p>
+<p>
+<p>　　服务中心将结合有关规定，对应聘人员资格进行审查。报名结束5个工作日内，将通过国聘校招平台多种方式（微信、短信提示、电话和电子邮件）通知通过资格审查人员参加笔试和面试,具体时间另行通知。未通过资格审查的报名人员不再通知。通过资格审查人数与该岗位计划招聘人数比例原则上达到5:1及以上方可开考，如未达比例服务中心将视情研究确定是否继续招聘。</p>
+<p>
+<p>　　（三）笔试</p>
+<p>
+<p>　　笔试总分为100分。笔试考生凭本人身份证进入考场，同时一并提供本人户籍、学历、学位、工作经历等相关材料原件进行资格复审。笔试具体时间、地点另行通知。</p>
+<p>
+<p>　　（四）面试</p>
+<p>
+<p>　　根据笔试成绩，达到合格线60分以上，按照1:5的比例，由高到低确定面试人员，末位成绩相同的，一并进入面试。如有考生放弃，由高到低依次递补。面试总分为100分。面试具体时间、地点另行通知。</p>
+<p>
+<p>　　（五）体检和考察</p>
+<p>
+<p>　　根据笔试、面试综合成绩（笔试50%、面试50%）从高到低的顺序，按照1:2的比例确定参加体检人选。当总分相同时，按面试成绩高者优先，成绩均相同的，一并进入下一环节。在体检合格人员中1:1确定考察人选。体检或考察过程中如存在影响聘用情形的，按顺次递补原则处理。</p>
+<p>
+<p>　　录用体检标准参照《公务员录用体检通用标准（试行）》执行。</p>
+<p>
+<p>　　（六）公示和聘用</p>
+<p>
+<p>　　根据考试、考察和体检结果，择优确定拟聘用人员，并在中央和国家机关所属事业单位公开招聘服务平台和能源局门户网站上公示7个工作日。公示期满没有影响聘用情形的，按相关规定办理入职聘用手续。</p>
+<p>
+<p>　　（七）试用期</p>
+<p>
+<p>　　公开招聘人员按规定实行试用期制度，新聘用的各类院校毕业生试用期为12个月。试用期包含在聘用合同期限内。试用期满合格的，予以正式聘用；不合格的，取消聘用。</p>
+<p>
+<p>　<strong>　四、待遇</strong></p>
+<p>
+<p>　　聘用人员为中心事业编制人员，相关待遇按国家有关规定政策执行。</p>
+<p>
+<p>　<strong>　五、有关要求</strong></p>
+<p>
+<p>　　（一）报考人员须认真如实填写个人信息。因个人原因造成信息不全、有误的，由报考人员承担责任。通过报名初审后，报名信息将不得修改。</p>
+<p>
+<p>　　（二）报考人员在招聘过程中，凡是存在弄虚作假、舞弊、隐瞒事实或有其他妨碍招聘工作正常进行行为的，取消其报考资格；情节严重的，依法追究相关责任。</p>
+<p>
+<p>　　报名咨询电话：010-81929911 010-81929907</p>
+<p>
+<p>　　报名咨询时间：工作日8:30—11:30 13:30—17:30</p>
+<p>
+<p>
+<p>
+<p>
+<p>
+<p>
+<p>
+<p style="TEXT-ALIGN: right" align="right">国家能源局机关服务中心</p>
+<p style="TEXT-ALIGN: right" align="right">
+<p style="TEXT-ALIGN: right" align="right">2023年3月31日</p>
+<p> </p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310707328</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310707328")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310707328" border="0" /></noscript></div>   </body>
+</html>

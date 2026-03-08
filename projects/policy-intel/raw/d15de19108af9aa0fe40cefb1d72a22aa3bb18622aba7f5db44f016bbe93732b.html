@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310763802.11.102.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.1310763802"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局市场监管司负责同志就《电力市场信息披露基本规则》答记者问" />
+<meta name="PubDate" content="2024-02-07 09:40:56" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局市场监管司负责同志就《电力市场信息披露基本规则》答记者问---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局市场监管司负责同志就《电力市场信息披露基本规则》答记者问
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2024-02-07
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　国家能源局近期印发了<a href="http://zfxxgk.nea.gov.cn/2024-01/31/c_1310763726.htm" target="_blank"><font color="blue">《电力市场信息披露基本规则》</font></a>（以下简称《规则》），国家能源局市场监管司负责同志接受采访，回答记者提问。</p>
+<p>　　<strong>问：《规则》印发的背景是什么？</strong></p>
+<p>　　答：新一轮电力体制改革以来，国家能源局先后出台《电力中长期交易基本规则》《电力现货市场信息披露办法（暂行）》《电力辅助服务管理办法》等有关文件，对电力市场信息披露工作分别提出要求，电力市场信息的公开度和透明度不断提高。随着电力体制改革深入，市场交易品种更加丰富，经营主体迅速增多，信息需求也不断增加，原有信息披露办法已不能满足电力市场化改革发展的需要。</p>
+<p>　　作为全国统一电力市场体系建设的重要组成部分，信息披露工作一直备受各方关注。此前，电力中长期交易、现货交易、辅助服务信息披露分别由电力交易机构、电力调度机构负责，各地在实际工作中也存在平台界面不同、信息格式不一、披露时限差异化等情况，各方意见反映比较普遍。</p>
+<p>　　为此，我们组织编制了《规则》，将信息披露相关工作进行整合，建立全国统一规范的“全市场、全品种、全周期、全主体”电力市场信息披露体系。其中，“全市场”覆盖中长期、现货、辅助服务等市场；“全品种”包含省内交易、省间交易、代理购电、绿电交易等交易品种；“全周期”包括依规开展年、季、月、周、日等时间维度披露；“全成员”涵盖发电、用户、售电公司、新型主体、电网企业及市场运营机构。同时，《规则》明确电力市场信息披露由电力交易机构统一负责实施，规范信息披露内容、格式和时限，建立信息披露平台，确保信息公开透明，进一步促进全国统一电力市场体系建设，着力破除市场分割。</p>
+<p><strong>　　问：《规则》的主要内容有哪些？</strong></p>
+<p>　　答：《规则》共52条，重点对信息披露原则和方式、信息披露内容、披露信息调整、信息保密和封存、监督管理等作出规定，主要内容包括：</p>
+<p>　　（一）明确信息披露原则和方式。明确电力市场信息披露应遵循安全、真实、准确、完整、及时、易于使用的原则。信息披露主体应严格按照规则要求披露信息，并对其披露信息的真实性、准确性、完整性、及时性负责。电力交易机构负责电力市场信息披露实施，设立信息披露平台，做好国家能源局及其派出机构、政府相关部门、市场经营主体信息披露平台登录账号运维管理工作，制定全国统一的信息披露标准数据格式，在保障信息安全的前提下提供数据接口服务。</p>
+<p>　　（二）明确信息披露内容。按照信息公开范围，将电力市场信息分为公众信息、公开信息、特定信息三类。为确保《规则》有效落地，我们在正文中明确披露条目，以附表形式对发电企业、售电公司、电力用户、新型主体、电网企业及市场运营机构等6类信息披露主体分类列出需要披露的共130条信息，增加售电市场、辅助服务市场、代理购电、新型主体（新型储能）等内容，细化披露条目、内容、周期、范围、颗粒度等要求。同时，根据电力信息安全有关要求，对部分敏感信息进行了调整，确保电力市场信息披露安全有序、稳妥实施。</p>
+<p>　　（三）强调信息保密和封存。信息披露主体在披露、查阅之前应签订信息披露承诺书，明确信息安全保密责任与义务等条款。市场成员应建立健全信息保密管理制度，定期开展保密培训，明确保密责任。市场运营机构按要求建立市场干预记录管理机制，对关键信息记录进行封存，明确记录保存方式。存储系统应满足访问、数据处理和安全方面的要求。</p>
+<p>　　（四）强化监督管理。国家能源局及其派出机构对市场成员的信息披露工作进行监管。电力交易机构配合国家能源局及其派出机构开展信息披露监管工作。市场成员按照规则要求做好电力市场信息披露工作。</p>
+<p><strong>　　问：下一步如何推动各地有效落实《规则》？</strong></p>
+<p>　　答：该《规则》是继《电力中长期交易基本规则》《电力现货市场基本规则（试行）》之后，我们正在组织编制的全国统一电力市场“1+N”基础规则体系中第三个全国层面的电力市场基本规则。《规则》正式印发后，国家能源局将组织派出机构督促信息披露主体规范开展信息披露工作，定期对各类主体信息披露情况进行监督检查。</p>
+<p>　　同时，我们也将于今年修订出台《电力市场运行基本规则》，编制印发《电力辅助服务市场基本规则》《电力市场准入注册基本规则》《电力市场计量结算基本规则》，建立形成以《电力市场运行基本规则》为基础，电力中长期、现货、辅助服务规则为主干，信息披露、准入注册、计量结算规则为支撑的全国统一电力市场“1+N”基础规则体系，为全国统一电力市场体系建设奠定制度基础。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310763802</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310763802")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310763802" border="0" /></noscript></div>   </body>
+</html>

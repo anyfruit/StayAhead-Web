@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="139618426.12.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11247.139618426"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="《电力企业应急能力建设评估管理办法》解读" />
+<meta name="PubDate" content="2020-12-25 15:57:26" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+《电力企业应急能力建设评估管理办法》解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+《电力企业应急能力建设评估管理办法》解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2020-12-25
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　为深入贯彻落实习近平总书记关于推进应急管理体系和能力现代化的重要讲话精神，加强电力应急管理制度化、规范化和标准化建设，强化电力企业应急能力建设工作的监督管理，国家能源局印发了《<a href="http://zfxxgk.nea.gov.cn/2020-12/01/c_139618463.htm" target="_blank"><font color="blue">电力企业应急能力建设评估管理办法</font></a>》（以下简称《办法》）。现从三个方面对文件进行政策解读。</p>
+<p><strong>　　一、《办法》出台的必要性</strong></p>
+<p>　　2019年11月，习近平总书记在中共中央政治局第十九次集体学习上发表重要讲话，明确指出要积极推进我国应急管理体系和能力现代化。特别是今年暴发的新冠肺炎疫情，再次验证了应急管理工作的重要性。近年来，国家能源局逐步健全电力应急预案体系，不断加强电力应急能力建设，取得了显著成效，但还存在电力企业应急管理主体责任落实不到位、体系和能力建设不够系统规范等方面的问题。</p>
+<p>　　为强化电力企业应急能力建设，国家能源局2016年印发《关于深入开展电力企业应急能力建设评估工作的通知》，要求电力企业依据有关标准规范积极开展评估，派出机构加强监督指导，实践表明，评估是提升电力企业应急能力的有效抓手。《通知》具有时效性，且对评估工作的要求不够明确、具体，国家能源局经认真研究出台了《办法》，这对推动评估工作常态化、制度化、规范化开展，强化电力企业应急管理，推动电力应急管理体系和能力现代化建设非常必要。</p>
+<p><strong>　　二、《办法》的主要内容</strong></p>
+<p>　　《办法》共分为六章二十三条，对评估工作谁来开展、谁来监督、依据什么评估、评估什么内容、怎样开展评估、评估结果如何应用等评估工作涉及的主要方面逐一进行了规定。</p>
+<p>　　第一章为“总则”，主要说明了《办法》制定的法律法规依据，评估的定义、工作原则、职责分工、开展周期。第二章为“评估内容和方法”，规定了评估内容的依据，即《发电企业应急能力建设评估规范》《电网企业应急能力建设评估规范》《电力建设企业应急能力建设评估规范》（以下简称三个评估规范）。评估内容重点包括预防与应急准备、监测与预警、应急处置与救援、事后恢复与重建四个方面。评估方法为静态评估和动态评估相结合。第三章为“评估组织”，从制定工作方案、组建评估工作组、开展评分、确定结果等次、编制及报送评估报告等方面对如何开展评估进行了明确。第四章为“评估结果应用”，指出可选择评估得分率较高的企业推广交流经验，要求电力企业总结评估经验，与日常工作相结合，不断提升安全生产与应急管理工作。第五章为“监督管理”，规定了如何对评估结果不合格、工作开展不规范的情况进行处理等。最后一章为“附则”。</p>
+<p><strong>　　三、《办法》的主要特点</strong></p>
+<p>　　《办法》吸收借鉴近年来电力企业应急能力建设评估工作经验，从以下四个方面着手，对评估工作提出了更为明确具体的要求，使评估工作更加系统规范。</p>
+<p>　　第一，完善评估管理体系。按照“国家指导协调、地方政府属地指挥、企业具体负责”的电力应急管理体系构建要求，《办法》首次将地方电力管理部门纳入评估工作体系，明确规定地方电力管理部门负责对辖区内应急能力建设评估工作进行监督和指导，并在多处条款进行了细化。</p>
+<p>　　第二，适当调整评估范围。在参照三个评估规范相关规定的基础上，《办法》增加了对省级及以上区域发电集团公司开展评估工作的要求，同时考虑到近年来火电企业装机容量大幅度增加情况，将评估范围提高至300兆瓦及以上。</p>
+<p>　　第三，合理设置评估周期。《办法》要求电力企业滚动开展评估工作，原则上评估周期不超过5年。以5年为周期既考虑了应急能力建设、评估、整改的时间需要，也与电力企业以五年为周期的发展规划相匹配。同时，对电力企业需及时重新开展评估工作的情况进行了规定。</p>
+<p>　　第四，加强评估监督管理。为加强评估工作质量监督，《办法》要求评估组至少包含1名电力应急专家库人员。要求国家能源局派出机构、地方电力管理部门将评估工作开展情况纳入安全生产监管范围，定期抽查复核评估报告；采用约谈、通报等方式督促弄虚作假、评估工作不规范的电力企业及时整改。</p>
+<p></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

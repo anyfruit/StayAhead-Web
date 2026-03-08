@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---2011-2013年全国跨区跨省输电线路损耗情况通报</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2011-2013年全国跨区跨省输电线路损耗情况通报 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2015-00015 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2015-03-16 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">国家能源局</strong></font></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">监管公告</strong></font></p><p align="center"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">2015年第1号</font></p><p align="center"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">（总第18号）</font></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">2011-2013年全国跨区跨省输电线路</strong></font></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">损耗情况通报</strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　为加强对垄断环节的监管，促进跨区跨省电能交易，促进节能减排，国家能源局对2011-2013年全国跨区跨省输电线路损耗情况进行了统计汇总。现将有关情况通报如下： </font></p><p><font style="line-height: 200%; font-size: 12pt"><strong>　　一、跨区输电线路损耗情况 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）输电线路基本情况 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　截至2013年底，全国范围内跨区输电线路共15条，线路长度共12739公里，产权均为国家电网公司所有。其中，1000kV交流输电线路1条，500kV交流输电线路3条，±800kV直流输电线路2条，±660kV直流输电线路1条，±500kV直流输电线路7条，±330kV直流输电线路1条。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　全国15条跨区输电线路中，网对网输电线路13条，点对网输电线路2条。华中与华东电网通过±800kV复奉、锦苏直流以及±500kV龙政、葛南、宜华、林枫直流相联；华中与华北电网通过1000kV长南、500kV辛洹线路相联；华中与西北电网通过±500kV德宝、±330kV灵宝背靠背直流相联；西北与华北电网通过±660kV银东直流相联；东北与华北电网通过±500kV高岭背靠背直流相联；华中与南方电网通过±500kV江城直流相联。阳城、锦界和府谷电厂采用“点对网”方式分别送江苏电网、河北南网。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）输电线路损耗情况 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　2011年全国跨区输电线路总计送端电量1483.6亿千瓦时，受端电量1427.2亿千瓦时，损失电量56.4亿千瓦时，平均输电损耗率3.8%。2012年总计送端电量1785.6亿千瓦时，受端电量1713.8亿千瓦时，损失电量71.8亿千瓦时，平均输电损耗率4.02%。2013年总计送端电量2097.2亿千瓦时，受端电量2006.2亿千瓦时，损失电量91亿千瓦时，平均输电损耗率4.34%（2011-2013年全国跨区输电线路损耗基本情况见附件一）。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　2011-2013年，网对网跨区输电线路中，三峡送华东直流线路损耗率在4.01%～6.20%之间，低于批复损耗率1.3～3.49个百分点；复奉、锦苏特高压直流损耗率在4.38%～7.66%之间，与批复损耗率相差-0.66～2.62个百分点，实际损耗率略高于批复损耗率的原因主要是由于向家坝、锦屏电站机组近年来陆续投产，复奉、锦苏直流输送电量尚未达到设计水平。点对网交流跨区输电线路由于输送功率大、输电距离长，导致相应损耗率水平较高。其中，500kV阳城送江苏输电线路2011-2013年年均输电损耗率为3.47%，500kV锦界府谷送河北输电线路年均输电损耗率为2.39%，略高于批复损耗率。 </font></p><p><font style="line-height: 200%; font-size: 12pt"><strong>　　二、跨省输电线路损耗情况 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）输电线路基本情况 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　截至2013年底，全国范围内跨省输电线路共219条，线路长度共43255公里。其中，153条为国家电网公司所有，66条为南方电网公司所有；网对网输电线路190条，点对网输电线路29条。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　其中，华北区域跨省输电线路共27条（网对网输电线路17条，点对网输电线路10条），线路长度共5188公里，均为500kV交流输电线路；东北区域跨省输电线路共26条（网对网输电线路23条，点对网输电线路3条），线路长度共5873公里，包括：500kV交流输电线路18条，220kV交流输电线路8条；西北区域跨省输电线路共58条（均为网对网输电线路），线路长度共9862公里，包括：750kV交流输电线路28条，330kV交流输电线路30条；华东区域跨省输电线路共23条（均为网对网输电线路），线路长度共2651公里，包括：1000kV交流线路4条，500kV交流线路17条，220kV交流线路2条；华中区域跨省输电线路共19条（均为网对网输电线路），线路长度共3290公里，包括：1000kV交流线路1条，500kV交流线路18条；南方区域跨省输电线路共66条（网对网输电线路50条，点对网输电线路16条），线路长度共16391公里，产权均为南方电网公司所有，包括：500kV交流输电线路52条，220kV交流输电线路8条，±500kV直流输电线路4条，±800kV直流输电线路2条（2011-2013年全国跨省输电线路损耗基本情况见附件二）。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）输电线路损耗情况 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　近年来，随着全国跨省输电线路不断投资建设，输送电量和输电距离持续增加，平均输电损耗率也呈逐年增长趋势。2011年全国跨省输电线路送端电量总计5448.4亿千瓦时，受端电量5380.8亿千瓦时，损失电量67.6亿千瓦时，平均输电损耗率1.24%。2012年送端电量总计8221.4亿千瓦时，受端电量8102.9亿千瓦时，损失电量118.5亿千瓦时，平均输电损耗率1.44%。2013年送端电量总计8530.9亿千瓦时，受端电量8398.5亿千瓦时，损失电量132.4亿千瓦时，平均输电损耗率1.55%。各区域电网跨省输电线路损耗详细情况如下： </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>1．华北区域。</strong>2011年华北电网跨省输电线路总计送端电量1532.4亿千瓦时，受端电量1511.9亿千瓦时，损失电量20.5亿千瓦时，平均输电损耗率1.34%。2012年总计送端电量1691.7亿千瓦时，受端电量1668.3亿千瓦时，损失电量23.4亿千瓦时，平均输电损耗率1.38%。2013年总计送端电量1730.7亿千瓦时，受端电量1706.6亿千瓦时，损失电量24.1亿千瓦时，平均输电损耗率1.39%。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>2．东北区域。</strong>2012年东北电网跨省输电线路总计送端电量749.8亿千瓦时，受端电量735.4亿千瓦时，损失电量14.4亿千瓦时，平均输电损耗率1.92%。2013年总计送端电量852.9亿千瓦时，受端电量838亿千瓦时，损失电量14.9亿千瓦时，平均输电损耗率1.75%（2011年以前东北电网联络线只计量送出电量，联络线损失电量由受端电网承担，无法统计实际输电损耗率）。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>3．西北区域。</strong>2011年西北电网跨省输电线路总计送端电量841.2亿千瓦时，受端电量835亿千瓦时，损失电量6.2亿千瓦时，平均输电损耗率0.74%。2012年总计送端电量895亿千瓦时，受端电量888.5亿千瓦时，损失电量6.5亿千瓦时，平均输电损耗率0.73%。2013年总计送端电量916.9亿千瓦时，受端电量909.3亿千瓦时，损失电量7.6亿千瓦时，平均输电损耗率0.83%。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>4．华东区域。</strong>2011年华东电网跨省输电线路总计送端电量1520亿千瓦时，受端电量1510.7亿千瓦时，损失电量8.8亿千瓦时，平均输电损耗率0.58%。2012年总计送端电量1628.5亿千瓦时，受端电量1618.1亿千瓦时，损失电量10.4亿千瓦时，平均输电损耗率0.64%。2013年总计送端电量1871.4亿千瓦时，受端电量1858.7亿千瓦时，损失电量12.7亿千瓦时，平均输电损耗率0.68%。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>5．华中区域。</strong>2011年华中电网跨省输电线路总计送端电量531.8亿千瓦时，受端电量527.8亿千瓦时，损失电量4亿千瓦时，平均输电损耗率0.74%。2012年总计送端电量734.8亿千瓦时，受端电量729.6亿千瓦时，损失电量5.2亿千瓦时，平均输电损耗率0.7%。2013年总计送端电量638.9亿千瓦时，受端电量633.8亿千瓦时，损失电量5.1亿千瓦时，平均输电损耗率0.8%。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>6．南方区域。</strong>2011年南方电网跨省输电线路总计送端电量1023亿千瓦时，受端电量995.4亿千瓦时，损失电量27.6亿千瓦时，平均输电损耗率2.7%。2012年总计送端电量2521.6亿千瓦时，受端电量2463亿千瓦时，损失电量58.6亿千瓦时，平均输电损耗率2.33%。2013年总计送端电量2520.1亿千瓦时，受端电量2452.1亿千瓦时，损失电量68亿千瓦时，平均输电损耗率2.7%。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　2011-2013年，南方区域跨省输电线路中，天广直流线路损耗率在5.29%～6.64%之间，与批复损耗率相差-0.34～1.01个百分点；安肇直流线路损耗率在4.35%～5.61%之间，低于批复损耗率1.44～2.7个百分点；兴安直流线路损耗率在5.72%～6.43%之间，高于批复损耗率0.09～0.8个百分点；天广直流线路损耗率在4.23%～5.02%之间，低于批复损耗率1.55～2.34个百分点。</font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+<li id="id_appendix1"><a href="./P020150330597149712631.doc">附件一 2011-2013年全国跨区输电线路损耗基本情况</a></li>
+<li><a href="./P020150330597149812644.doc">附件二 2011-2013年全国跨省输电线路损耗基本情况</a></li>
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局综合司关于开展油气管道保护信息报送工作的通知</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局综合司关于开展油气管道保护信息报送工作的通知 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2017-00019 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2017-02-15 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center">　　<img style="border-left-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-top-width: 0px" alt="" src="./W020170301542097543184.png" OLDSRC="W020170301542097543184.png" /></p><p align="center">　　<font style="font-size: 12pt; line-height: 200%">国能综字[2017]130号 </font></p><p align="center"><img style="border-left-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-top-width: 0px" alt="" src="./W020170301542097540448.png" OLDSRC="W020170301542097540448.png" /></p><p align="center"><font style="font-size: 12pt; line-height: 200%">　　</font><font style="font-size: 12pt; line-height: 200%"><font style="font-size: 18pt"><strong>国家能源局综合司关于 </strong></font></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong>　　开展油气管道保护信息报送工作的通知 </strong></font></p><p align="center">&nbsp;</p><p><font style="font-size: 12pt; line-height: 200%">各省（区、市）人民政府、新疆生产建设兵团油气管道保护主管部门，中国石油天然气集团公司、中国石油化工集团公司、中国海洋石油总公司等有关企业： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　为全面、及时掌握油气管道运营管理情况，进一步提高油气管道保护水平，依据《石油天然气管道保护法》、《突发事件应对法》、《生产安全事故报告和调查处理条例》以及《国务院安全生产委员会成员单位安全生产工作职责分工》（安委[2015]5号）等法规文件，现就开展油气管道保护信息报送工作通知如下： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　一、适用范围 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　《石油天然气管道保护法》所述陆上石油（原油、成品油）、天然气（天然气、煤层气、煤制气）管道及附属设施（不含城镇燃气管道以及炼油、化工等企业厂区内管道）。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二、报送内容及时限 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（一）隐患和事故信息 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　1、隐患排查整改信息。各地区、各企业依据《国家安监总局关于油气管道安全隐患分级参考标准》，定期统计新增隐患情况，于每季度5日前报送上一季度油气管道隐患排查整改统计表及基本情况表。对于地企联动协调难、整改落实难度大的重大安全隐患可另填报重大安全隐患情况说明表（详见附件1）。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　2、生产安全事故（事件）信息。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（1）即时报送信息。发生下列突发事故（事件）后，事故（事件）发生单位应立即向上级主管单位及属地管道保护部门报告。各地区、各企业应于接到报告2小时内向国家石油储备中心（以下简称油储中心）报送初报，同时报国家能源局值班室（详见附件2）；于每日17:00前报送最新进展；于事故（事件）处置结束60日内报送总结报告，主要内容包括：基本情况、事故（事件）经过及应急处置情况、原因分析、防范措施及建议等。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　即时报送范围：①较大及以上人身伤亡事故 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　②较大及以上设备设施损坏事故 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　③造成河流、湖泊、海域污染事故 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　④造成较大社会影响的停供停输事件 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（2）统计报送信息。各地区、各企业应全面、如实统计人身伤亡、设备设施损坏、环境污染以及停供停输等事故（事件）信息，于每季度5日前报送上一季度油气管道生产安全事故（事件）统计表及基本情况表（详见附件3）。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　统计报送范围：①造成一般及以上人身伤亡事故 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　②造成100万元以上直接经济损失设备事故 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　③造成河流、湖泊、海域污染事故 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　④造成石油干线管道停输12小时以上事件 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　⑤造成天然气干线管道停输6小时以上事件 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（二）专题信息 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　1、油气管道基本信息。各地区、各企业于每年1月31日前报送上一年度油气管道基本信息统计表（详见附件4），包括油气管道里程、途径省市、途径站场、投产时间、设计能力及输送介质等内容。首次报送包括省内、中央企业所属全部支干线管道信息。后续报送仅包括新、改、扩建及废弃管道信息。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　2、油气管道保护形势分析报告。各企业应认真贯彻落实国家及有关部门关于油气管道保护工作的决策部署，进一步强化主体责任落实，于每年1月31日前报送本年度油气管道保护形势分析报告，全面总结工作落实情况，主要内容包括：全年油气管道安全生产、专项工作、完整性管理等落实情况和形势分析以及存在的问题和建议等内容。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　3、地质灾害防范信息。各企业应建立起周期性地质灾害评估机制，落实高风险区域防范措施。结合管道实际情况，提高汛期管道安全保障水平，于每年5月31日前报送汛期油气管道地质灾害防范工作方案，主要内容包括：高风险管段、监测预警、拟采取的防范措施、应急管理等情况。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　4、其他信息。各地区、各企业应积极总结油气管道保护工作的成功做法、有效机制和突出成就，尤其是在推动行业标准化建设、促进技术转型升级、提高安全管理水平等方面，挖掘典型经验，力争形成可复制、可推广的经验做法。报送材料不限时间、不限形式。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三、有关要求 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（一）加强信息报送组织领导。各地区、各企业应高度重视油气管道保护信息报送工作，加强组织领导，建立健全工作机制，明确信息报送对口部门、人员和联系方式，于2017年3月1日前报油储中心备案，如发生变动，需及时通报。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（二）严格信息报送质量。各地区、各企业应加强油气管道保护信息报送和统计能力建设，提高报送信息真实性、准确性和客观性，不得故意拖报、迟报，附件表格可采用excel制作。对确无法按时报送信息，及时告知，延后补报。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（三）规范信息报送程序。生产安全事故（事件）即时报送信息报送至油储中心，同时报国家能源局总值班室， 事故总结报告报送至油储中心；隐患排查整治及专题信息报送电子版并交换至油储中心；涉密信息交换至油储中心。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（四）信息报送监督管理。油储中心组织、指导油气管道保护信息报送工作并进行监督管理，对未按规定报送有关信息或报送虚假信息的有关单位，责令改正，并视情节通报批评。健全信息报告工作考评机制，以定期通报、年终总结等形式，对各单位整体工作等情况进行综合考评。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　四、信息报送联系方式 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　国家能源局总值班室：电话：010-68501818 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　传真：010-68501800 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　油储中心：电话：010-88653089&lt;带传真&gt;、010-88653057 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　010-88653063 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　邮箱：<a href="mailto:fuql@nea.gov.cn">fuql@nea.gov.cn</a> </font></p><p align="left"><font style="font-size: 12pt">&nbsp;&nbsp;&nbsp; <a href="./W020170301542097556065.docx" OLDSRC="W020170301542097556065.docx">附件1：__年第__季度油气管道隐患排查整改统计、基本信息表</a></font><font style="font-size: 12pt; line-height: 200%">　　</font></p><p align="left"><font style="font-size: 12pt; line-height: 200%">&nbsp;&nbsp;&nbsp; <a href="./W020170301542097569370.docx" OLDSRC="W020170301542097569370.docx">重大安全隐患情况说明表</a></font></p><p align="left"><font style="font-size: 12pt; line-height: 200%">&nbsp;&nbsp;&nbsp; <a href="./W020170301542097563659.docx" OLDSRC="W020170301542097563659.docx">附件2：油气管道突发事故（事件）报告表</a></font></p><p align="left"><font style="font-size: 12pt; line-height: 200%">&nbsp;&nbsp;&nbsp; <a href="./W020170301542097574055.docx" OLDSRC="W020170301542097574055.docx">附件3_年第__季度油气管道生产安全事故（事件）统计、基本信息表</a></font></p><p align="left"><font style="font-size: 12pt; line-height: 200%">&nbsp;&nbsp;&nbsp;<a href="./W020170301542097572371.docx" OLDSRC="W020170301542097572371.docx">附件4____年油气管道基本信息统计表</a></font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">国家能源局综合司 </font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">　　2017年2月15日</font></p><p align="center">　　</p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div><IFRAME border=0  name=search marginWidth=0 frameSpacing=0 
+                              marginHeight=0 
+                              src="http://www.nea.gov.cn/2017/201708bottom.htm" frameBorder=0 
+                              noResize width=100% height=120 scrolling=no 
+                              vspale="0"></IFRAME>
+
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

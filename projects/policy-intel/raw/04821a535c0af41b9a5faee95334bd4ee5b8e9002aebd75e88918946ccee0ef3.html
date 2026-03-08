@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局关于实行可再生能源发电项目信息化管理的通知 国能新能[2015]358号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局关于实行可再生能源发电项目信息化管理的通知 国能新能[2015]358号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2015-00090 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2015-09-28 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020151016595401189839.jpg" OLDSRC="W020151016595401189839.jpg" /></font></p><p align="center"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">国能新能[2015]358号 </font></p><p align="center"><font style="font-size: 18pt" face="楷体_GB2312"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020151016595401509379.png" OLDSRC="W020151016595401509379.png" /></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">国家能源局关于实行可再生能源</strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">发电项目信息化管理的通知 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">各省（区、市）、新疆兵团发展改革委（能源局），各派出机构，国家电网公司、南方电网公司、内蒙古电力（集团）有限责任公司，各地方独立电网企业，中国华能集团公司、中国大唐集团公司、中国华电集团公司、中国国电集团公司、国家电力投资集团公司、中国神华集团公司、中国长江三峡集团公司、华润集团公司、中国节能环保集团公司、中国广核集团公司，水电水利规划设计总院（国家可再生能源信息管理中心）： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　为贯彻落实《国务院办公厅关于创新投资管理方式建立协同监管机制的若干意见》(国办发〔2015〕12号)、《国务院办公厅关于运用大数据加强对市场主体服务和监管的若干意见》（国办发〔2015〕51号）、《国家能源局关于推进简政放权放管结合优化服务的实施意见》(国能法改〔2015〕199号)等文件要求，提升新能源行业管理水平，建立健全事中事后管理机制，规范可再生能源电价附加补助资金管理，现就实行可再生能源发电项目信息化管理工作的有关要求通知如下： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　一、享受国家可再生能源电价附加资金补贴政策的新能源发电项目及其配套送出工程均纳入国家能源局可再生能源发电项目信息管理平台（登录国家能源局官方网站，以下简称“信息平台”）管理，包括风电、光伏发电、太阳能热发电、生物质发电、海洋能发电等已建成、在建和新建项目及其配套送出工程。信息平台是国家能源局信息管理系统的重要组成部分，由国家能源局委托国家可再生能源信息管理中心负责日常运行维护，信息平台相关数据版权和解释权归国家能源局所有。原“可再生能源电价附加信息管理平台”自2015年11月1日起停运。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二、各省级能源主管部门负责组织本省（区、市）内各级地方能源主管部门申请或复核信息平台工作账号，及时组织辖区内相关项目单位通过信息平台上报项目信息，并通过信息平台对风电、太阳能发电等新能源发电项目实行年度规模管理。对实行年度规模管理的新能源发电项目，各省级能源主管部门当年累计安排的项目新增规模不得超过国家能源局下达的年度规模，否则信息平台将不予接受。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三、对于申请办理核准（备案）的新能源发电项目，由具有核准（备案）权限的地方能源主管部门在受理核准（备案）申请时，登录信息平台生成该项目整个建设周期身份标识的唯一项目代码（以下简称“项目代码”），并在项目核准（备案）文件予以明确。项目代码作为政府监管项目建设及项目申报电价附加补助信息识别的依据。地方能源主管部门可利用信息平台跟踪和管理本地区新能源发电项目建设运行情况。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　四、国家能源局各派出机构可通过信息平台查询新能源发电项目前期工作、核准（备案）、建设、并网及运营等项目全生命周期的相关信息、年度规模管理信息和配套接网工程衔接及建设进展情况，对电网企业公平无歧视接入新能源发电项目以及并网后的优先上网情况进行监管。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　五、新能源发电项目单位应及时通过信息平台如实填报项目前期工作、核准（备案）、建设、并网及运营等项目全生命周期相关信息，并按照有关规定申报电价附加补助目录。对于因信息填报错误、填报不及时导致不能及时接入电网、纳入补贴目录及获得电价附加补贴的，由项目单位自行承担相关责任。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　六、各电网企业应及时填报由电网企业投资建设的可再生能源发电项目接网工程建设进度，并在受理发电项目单位并网申请后登录信息平台对相关信息进行复核。对于由发电企业投资建设、需申报补助目录的接网工程，发电企业应及时填报接网工程核准及投产信息并申报补助目录。个人分布式光伏发电项目原则上由受理项目申请的电网企业将相关信息打包后，通过信息平台报送，个人可登录信息平台进行复核。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　七、国家能源局组织国家可再生能源信息管理中心对可再生能源发电项目各阶段信息进行统计汇总，并按时将行业发展情况对社会进行公开，引导产业持续健康发展。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　信息平台自发文之日起上线试运行，试运行满一年后将自动转入正式运行。请各有关单位高度重视本项工作，按照职责分工加强协作，落实相关要求，加快推进可再生能源发电项目信息管理工作，促进新能源产业健康、稳定、快速发展。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　附件：可再生能源发电项目信息填报说明 </font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">2015年9月28日&nbsp;&nbsp;&nbsp;&nbsp; </font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">国家能源局&nbsp;&nbsp;&nbsp; &nbsp;</font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+<li id="id_appendix1"><a href="./P020151016595431376907.doc">可再生能源发电项目信息填报说明</a></li>
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

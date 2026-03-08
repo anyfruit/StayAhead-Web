@@ -1,0 +1,7 @@
+# Railway will typically deploy services per folder.
+# Recommended setup: create two Railway services in the same project:
+# 1) backend (Dockerfile in ./backend)
+# 2) frontend (Dockerfile in ./frontend)
+
+[build]
+# not used by multi-service setup; kept for reference

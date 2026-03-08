@@ -1,0 +1,16 @@
+=== Sun Mar  1 22:15:18 EST 2026 ===
+Gateway stopped
+{"ok":true,"result":true,"description":"Webhook is already deleted"}
+Flush result:
+{"ok":true,"result":[]}
+No pending updates
+
+Sending test message to group...
+{"ok":true,"result":{"message_id":41,"from":{"id":8517789226,"is_bot":true,"first_name":"\u8ff7\u4f60\u732a","username":"mininipiggbot"},"chat":{"id":-1003740642459,"title":"\u732a\u4e4b\u5bb6","is_forum":true,"type":"supergroup"},"date":1772421324,"text":"\ud83d\udc37 \u8bf7\u7acb\u5373\u56de\u590d\u8fd9\u6761\u6d88\u606f\uff01\u6211\u5728\u6d4b\u8bd5\u80fd\u5426\u6536\u5230\u7fa4\u6d88\u606f"}}
+Waiting 30s for reply...
+Checking getUpdates...
+ok=False count=0
+ERROR: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+
+=== Done Sun Mar  1 22:16:00 EST 2026 ===
+Gateway restarted

@@ -1,0 +1,245 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="134856367.11.1002.0"/><meta name="pageid" content="11200.1157.0.0.1117575.0.0.0.0.0.11247.134856367"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家发展改革委 国家能源局关于做好电力项目核准权限下放后规划建设有关工作的通知" />
+<meta name="PubDate" content="2015-11-26 09:01:25" />
+<meta name="ContentSource" content="国家发改委网站" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+国家发展改革委 国家能源局关于做好电力项目核准权限下放后规划建设有关工作的通知---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家发展改革委 国家能源局关于做好电力项目核准权限下放后规划建设有关工作的通知
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2015-11-26
+</span>
+<span class="author">
+来源：国家发改委网站
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="center"><strong style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px"><font style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; FONT-SIZE: 18pt; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-BREAK: normal; PADDING-TOP: 0px">国家发展改革委 国家能源局关于做好电力项目</font></strong></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="center"><strong style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px"><font style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; FONT-SIZE: 18pt; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-BREAK: normal; PADDING-TOP: 0px">核准权限下放后规划建设有关工作的通知</font></strong></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="center">发改能源[2015]2236号</p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"> </p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify">各省、自治区、直辖市、新疆生产建设兵团发展改革委（能源局），国家电网公司、南方电网公司，华能、大唐、华电、国电、国电投集团公司，神华集团、中煤集团、国投公司、华润集团，中国国际工程咨询公司、电力规划设计总院：</p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify">　　为贯彻落实国务院关于转变职能、简政放权的工作部署，构建“规划、政策、规则、监管”协调一体的电力项目规划建设管理新机制，确保电力项目（本通知指火电、电网项目，下同）核准权限下放后“权力与责任同步下放、调控与监管同步强化”，保障电力安全稳定供应，根据国务院有关文件精神，现将有关事项通知如下：</p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify">　　<strong style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px">一、强化电力规划指导作用</strong></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font><font>　　（一）统筹国家和地方电力发展规划。国家五年电力发展的相关规划确定各地区规划期内电力需求预测水平、非化石能源开发目标、省（区）间电力送受能力、火电（含自备电站）建设规模及布局、电网发展总体方针</font>及重点建设任务等。其中，燃煤电站明确分年度总量控制目标和结构调整目标，电网发展明确跨区输电通道和配套外送电力规模、区域电网主网架、500千伏及以上电网建设任务。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　省级五年电力发展的相关规划要在国家五年电力发展的相关规划指导下制定。电源方面重点明确本地区规划期内燃气电站、燃煤背压电站（含自备电站）的建设规模，以及燃煤、燃气、非化石能源电站的重点布局。电网方面重点提出330/220千伏及以下城乡电网建设任务，并对本地区750/500千伏电网建设任务进行补充完善。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　省级电力发展规划要统筹地市级（县级）政府能源主管部门编制的城市热电联产规划、计划单列市编制的电力发展规划。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（二）各地区优选确定燃煤电站项目。省级发展改革委（能源局）按总量控制目标、《关于推进大型煤电外送基地科学开发的指导意见》（国能电力〔2014〕243号）分别开展自用燃煤电站规划项目（含自备电站）和外送燃煤电站规划项目优选工作。国家能源局及其派出机构对优选工作实施事中事后监管，监管意见通报有关方面或实施公告。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（三）及时修订燃煤电站总量控制目标。国家发展改革委、国家能源局结合电力需求变化、电源项目与输电通道建设进度、落后产能淘汰工作进度，加强分地区电力电量供需平衡衔接，保障电力安全稳定供应。出现重大变化时，及时组织衔接修订各地区燃煤电站总量控制目标。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（四）滚动调整燃煤电站规划项目。为保障电力规划有效实施，确保电力电量平衡和电力供应安全，燃煤电站项目纳入规划后，长期不具备开工条件的，省级发展改革委（能源局）应及时补选替代项目或滚入次年该地区总量控制目标。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（五）适时调整电网规划项目。500千伏及以上交流、±400千伏及以上直流电网项目，经评估或其他原因需要调整的，国家发展改革委、国家能源局组织相关单位滚动调整规划。330/220千伏及以下城乡电网建设项目，由省级发展改革委（能源局）组织调整。接入电网管理办法另行制定。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（六）优化调整规划项目内容。将已纳入国家规划的电力项目形成各省项目库，对项目库进行定期跟踪，以方便宏观管理。已纳入国家规划的电力项目，规划建设内容拟作优化调整，且不涉及总量控制目标、规划布局等重要事项的，省级发展改革委（能源局）自行组织调整，并报国家发展改革委、国家能源局。在燃煤电站建成投产前，不允许控股投资方以牟利为目的进行项目转让。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　<strong style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px">二、做好项目优选工作</strong></font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（七）高度重视优选工作。有关单位要高度重视燃煤电站项目（含外送燃煤电站项目）优选工作，严格按照“公平、公开、公正”原则，按程序推进项目决策的科学化、透明化、民主化，未经优选的燃煤电站项目不得纳入规划。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（八）公开制定优选办法。省级发展改革委（能源局）应结合当地实际情况，广泛征求有关方面意见，平等对待各类投资主体，综合考虑规划布局、对系统安全稳定影响、煤源及运输、机组选型、机组可用率、机组调峰能力、环境保护和资源利用、技术创新等因素，制定印发和公开本地区燃煤电站项目优选办法（含优选流程、评选标准等，下同），并抄送国家能源局相关派出机构。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（九）严格开展优选工作。省级发展改革委（能源局）要依据制定的优选办法组织开展项目优选工作，优选前及时将优选办法、时间和要求告知相关单位，优选时组织专家组进行评选并主动邀请国家能源局相关派出机构等单位进行监督，优选后及时将评选结果（含项目排序、采用评分制的项目得分等）告知项目单位。备选项目所提材料内容深度应达到《火力发电厂初步可行性研究报告内容深度规定》等行业标准要求。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（十）履行社会公示程序。省级发展改革委（能源局）要将优选后的项目进行社会公示（公示内容包括项目规模、建设地点、控股投资方等基本信息）。对社会公示中出现重大争议的项目，要组织开展深入论证，必要时进行调整。公示后拟纳入电力建设规划的项目报送国家发展改革委、国家能源局，抄送国家能源局相关派出机构。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　<strong style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px">三、依法依规承接核准工作</strong></font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（十一）贯彻执行新的核准制度。省级发展改革委（能源局）要按照国务院办公厅《关于印发精简审批事项规范中介服务实行企业投资项目网上并联核准制度工作方案的通知》（国办发〔2014〕59号）、《关于创新投资管理方式建立协同监管机制的若干意见》（国办发〔2015〕12号）、以及国家发展改革委中央编办《关于一律不得将企业经营自主权事项作为企业投资项目核准前置条件的通知》（发改投资〔2014〕2999号）等有关要求对纳入电力建设规划的项目进行核准。核准工作应遵循“公开、透明、高效”的原则，简化电力项目核准前置条件，优化审批程序，制定并公开电力项目核准工作规则、审批流程、办事指南，实行并联审批、在线审批，并公开审批进度和审批结果，主动接受社会监督。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（十二）按权限履行核准工作。由地方政府核准的电力项目，省级政府可根据本地实际情况具体划分地方各级政府的核准权限。燃气电站（分布式除外）、500千伏及以上交流、±400千伏及以上直流电网项目宜由省级政府履行核准，对确需下放到省级以下地方政府核准的，省级发展改革委（能源局）要加强规划指导及后续监管工作，确保“放而不乱”。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（十三）及时上报核准信息。省级发展改革委（能源局）要将燃煤电站、燃气电站、500千伏及以上交流和±400千伏及以上直流电网项目核准文件抄报国家发展改革委、国家能源局，抄送国家能源局相关派出机构。地市级及以下政府核准的电力项目，由省级发展改革委（能源局）每月汇总后报送。同时，应充分利用发改系统项目信息联动机制，切实做到核准信息的在线、及时、准确、共享。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　<strong style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px">四、加强项目规划建设管理，深化全过程监管</strong></font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（十四）建立健全电力规划体系。国家发展改革委、国家能源局加快构建科学合理、权责清晰的电力规划体系。全国电力规划指导省级电力规划，省级电力规划服从全国电力规划，全国电力规划和省级电力规划应做到上下衔接，协调统一。国家能源局另行制定电力规划管理办法，明确国家五年电力发展规划的编制、实施、评估、调整、监管等相关要求。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（十五）确保优选工作科学公正。省级发展改革委（能源局）要确保优选工作科学公正。国家能源局派出机构监督优选过程，不参与项目优选决策。国家能源局加强事中事后监管，对超出总量控制目标的，要求省级发展改革委（能源局）原则上按优选排序进行削减。对不符合产业政策或规划布局、建设条件等有重大缺陷的，由省级发展改革委（能源局）进行规划调整。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（十六）做好项目前期论证设计。电网项目业主须优化工程方案，控制建设成本，工作深度要达到《输变电工程可行性研究报告内容深度规定》。火电项目在纳入规划后，项目业主要进一步加强科学论证，工作深度要达到《火力发电厂可行性研究报告内容深度规定》，项目用能、用地、用水、用材、环保排放等指标要达到国家产业政策和行业技术标准规定。相关项目业主可根据需要对项目前期论证设计工作自行委托评审。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　国家能源局将按照国务院关于深化投资体制改革的有关要求组织修订有关行业标准和规范。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（十七）落实好外部建设条件。项目业主应及时落实项目用地、用煤、用水、铁路接轨、电网接入等外部建设条件。电网企业要积极主动为火电规划项目提供公平无歧视的接入电网服务，抓紧组织开展配套送出工程相关工作，保证电源送出工程同步建设，不影响项目正常建设进度。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（十八）依法开工建设。项目核准后，项目单位取齐法律法规规定的审批文件后开工建设，并将项目建设信息及时上报有关部门。重点地区燃煤火电项目开工前，要落实国家关于煤炭等量（减量）替代有关要求。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（十九）加强项目建设管理。项目单位要严格执行《招投标法》等相关法律法规，高度重视工程质量、环境保护、拆迁安置等工作。省级发展改革委（能源局）要做好项目建设过程中的指导和协调，确保项目顺利建设，项目建成后，按规定开展工程验收和后评价工作，对项目单位超规划和核准要求擅自增容行为加强监管。国家能源局派出机构依据省级发展改革委（能源局）的核准意见确定电力业务许可证的许可容量。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（二十）加强政府协调服务。省级发展改革委（能源局）要做好项目建设指导工作，提高协调和服务水平。对纳入规划的项目，前期工作和建设进度明显迟缓时，要分析原因并采取有效解决措施，做好项目服务工作。督促协调电网企业和发电企业同步建设，满足电源送出要求。按月将已纳入规划、核准在建电力项目的前期、投资与建设进度等上报国家发展改革委、国家能源局。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（二十一）严厉查处违规建设行为。省级发展改革委（能源局）要会同国家能源局派出机构加强电力项目建设事中、事后监管，充分依托投资项目在线审批监督平台，实现纵横协同监管，全程跟踪、及时预警、严肃问责。按照“谁核准、谁负责、谁处理”的原则，对未按核准要求建设及未核先建行为，及时发现并责令整改。对未达开工条件建设的，要会同有关部门严厉查处。对于违规建设的火电项目，国家能源局派出机构不予办理电力业务许可证，电网企业不予并网。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（二十二）建立异常信用记录和“黑名单”制度。对违规开工建设的、不按审批内容建设的、以及前期工作及建设进度严重滞后的行为，记入项目异常信用记录，情节严重的要将项目单位纳入“黑名单”并向金融机构和社会公布。省级发展改革委（能源局）要对发生异常项目信用记录的项目单位及时予以警告，对列入“黑名单”的项目单位实行项目限批，并将有关情况上报国家发展改革委、国家能源局。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（二十三）加强规划政策执行情况监管。国家发展改革委、国家能源局重点从总量控制目标、产业政策和规划布局方面加强规划执行情况监管。国家能源局派出机构会同省级发展改革委（能源局）监管国家相关电力规划、政策、标准和其它建设要求的落实情况，及时上报监管中发现的问题和处理措施建议。对于问题严重的，国家能源局及其派出机构约谈责任方，必要时予以通报。</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font>　　（二十四）总结深化简政放权工作。省级发展改革委（能源局）定期对电力项目核准权限下放后的承接情况、存在问题和实施效果进行总结并结合电力体制改革有关精神，进一步探索创新市场化的火电项目开发和投资管理机制。国家发展改革委国家能源局</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="justify"><font> </font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="center"><font>国家发展改革委</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="center"><font>国家能源局</font></p>
+<p style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; WORD-SPACING: 0px; FONT: 16px/32px 宋体, Verdana, Arial, Helvetica, sans-serif; TEXT-TRANSFORM: none; COLOR: rgb(51,51,51); WORD-BREAK: normal; TEXT-INDENT: 0px; PADDING-TOP: 0px; WHITE-SPACE: normal; LETTER-SPACING: normal; orphans: auto; widows: auto; webkit-text-stroke-width: 0px" align="center">2015年10月8日</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

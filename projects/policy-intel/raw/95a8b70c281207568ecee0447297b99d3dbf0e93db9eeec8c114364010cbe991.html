@@ -1,0 +1,242 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1212408329.11.3.0"/><meta name="pageid" content="11200.11179.0.0.1117575.0.0.0.0.0.116011.1212408329"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局有关负责同志就《中华人民共和国能源法》答记者问（下）" />
+<meta name="PubDate" content="2024-12-03 10:31:22" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局有关负责同志就《中华人民共和国能源法》答记者问（下）---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局有关负责同志就《中华人民共和国能源法》答记者问（下）
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2024-12-03
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p></p>
+<p>　　2024年11月8日，十四届全国人民代表大会常务委员会第十二次会议表决通过了《中华人民共和国能源法》，自2025年1月1日起施行。能源法确立了能源领域哪些重要制度？记者专访了国家能源局有关负责同志。</p>
+<p>　　<font color="blue">问：能源法在加强能源可靠供应方面设立了哪些基础性制度？对提高我国能源安全保障能力以及应对各种风险挑战将发挥什么作用？</font></p>
+<p>　　答：习近平总书记高度重视能源安全工作，多次指出和强调能源安全的极端重要性。当前，国际能源安全形势复杂严峻，国内能源发展转型各类问题叠加演变，在迈向社会主义现代化强国新征程中，我国能源安全面临一系列风险挑战。能源法把能源安全作为重中之重，在总则第一条中将“保障国家能源安全”确立为立法目的之一，通过确立能源开发利用、储备调节、供应服务、应急管理等制度，在法律层面建立了保障能源持续稳定供应的制度体系。</p>
+<p>　　<strong>一是健全能源开发利用制度，构建多元可靠的能源供应体系。</strong>能源法把握经济社会高质量发展对能源需求持续增长的趋势，统筹当前和长远、传统能源和新能源，对各能源品种开发利用和生产供应消费各环节作出整体性制度安排。在大力推进非化石能源发展的同时，促进煤炭清洁高效利用，优化煤炭开发布局和产业结构，发挥煤炭在能源供应体系中的基础保障和系统调节作用；加大石油、天然气资源勘探开发力度，合理开发可替代燃料，积极促进能源国际合作，多措并举保障能源供应安全。</p>
+<p>　　<strong>二是完善储备调节制度，增强能源系统灵活调节能力。</strong>储备调节是调控价格异常波动、稳定市场、引导预期的重要手段，是保障能源安全的重要举措。能源法设立了能源储备制度，科学合理确定能源储备的种类、规模和方式，推动构建产品产能产地储备各有侧重、共同发力的能源安全储备体系。围绕提升电力系统灵活调节能力，能源法支持推进抽水蓄能、新型储能、煤电灵活性改造等各类储能建设，健全需求侧管理制度，供需协同发力保障电力可靠稳定供应。</p>
+<p>　　<strong>三是确立能源供应服务责任制度，优先保障人民群众用能需求。</strong>民生用能事关经济社会发展全局和社会稳定大局。能源法坚持以人民为中心的发展理念，规定电力、燃气、热力等能源供应企业负有保障用户获得安全、持续、可靠能源供应服务的义务，不得擅自提高能源价格、减少供应数量或者限制购买数量并设立罚则，为人民群众提供可靠的用能保障。能源法特别强调，农村地区发生临时性能源供应短缺时，要优先保障农村生活用能和农业生产用能。</p>
+<p>　　<strong>四是完善应急管理制度，切实增强风险预防和应急响应能力。</strong>针对能源供应不稳定、不确定、难预料因素增加以及极端天气、自然灾害多发频发等带来的挑战，能源法确立了应急管理制度，着力提升安全风险防范能力。应急管理一般包括预测预警、应急预案、应急演练、应急响应和处置等方面工作。在总结我国电力供需监测预警等制度经验基础上，能源法规定建立完善能源预测预警体系，要求对能源生产供应和消费的情况开展常态化监测。规定国家、省、市、县四级以及有关企业、用能单位分级制定应急预案，明确出现能源供应严重短缺、供应中断等能源应急状态时，应当按照权限及时启动应急响应和处置，有效应对各类突发事件。</p>
+<p></p>
+<p>　　<font color="blue">问：能源法设立了能源科技创新专章，重点明确了哪些制度？对加快能源领域新质生产力发展将起到什么作用？</font></p>
+<p></p>
+<p>　　答：习近平总书记强调，要把能源技术及其关联产业培育成带动我国产业升级的新增长点，促进新质生产力发展。随着全球新一轮科技革命和产业变革深入推进，能源技术创新进入前所未有的密集活跃期。能源法在第六章对能源科技创新作出专章规定，从完善科技创新机制、明确重点支持方向、强化创新要素供给等方面确立相关制度，推动建立以国家战略科技力量为引领、企业为主体、市场为导向、产学研深度融合的能源科技创新体系，为进一步提升我国能源科技创新能力、加快能源领域新质生产力发展奠定制度基础。</p>
+<p></p>
+<p>　　<strong>一是完善能源科技创新机制。</strong>能源法将我国能源科技创新领域已经过实践证明、行之有效的重要举措上升为法律制度。发挥国家战略科技力量引领作用是我国独特的优势，能源法规定国家建立重大能源科技创新平台，凝聚一批多学科、多领域科研人员联合开展攻关，加快关键核心技术突破。重大能源工程为开展集成创新、推进科技成果转化提供了广阔空间，能源法规定依托重大能源工程集中开展科技攻关和集成应用示范，将推动能源重大科技成果加快转化为现实生产力，打通产业化的最后一公里。</p>
+<p></p>
+<p>　　<strong>二是明确重点支持方向。</strong>围绕能源高质量发展需要，能源法提出，鼓励和支持能源资源勘探开发、化石能源、可再生能源、核能、氢能、储能、能源节约等领域重大技术装备和新材料创新和产业化，并强调以先进信息技术融合应用推动能源数字化智能化转型和多能互补，为以科技创新开辟能源发展新领域新赛道、打造能源产业新增长引擎提供了法律支撑。</p>
+<p></p>
+<p>　　<strong>三是强化创新要素供给。</strong>企业是创新的主体，是推动创新创造的生力军。能源法明确加强政策、平台、人才支持，推动各类创新要素向企业集聚。在政策支持方面，规定国家完善产业、金融、政府采购等政策，鼓励、引导社会资本投入。能源法明确支持公共服务平台建设，提高能源科技创新能力和服务支撑能力。人才是第一资源。能源法规定加大人才培养力度，创新合作培养模式，一体推进教育、科技、人才发展，充分激发创新活力。</p>
+<p></p>
+<p>　　下一步，能源行业将全面贯彻落实能源法确立的各项科技创新制度，建立健全科技创新机制，激发创新主体活力，聚焦能源关键领域和重大需求加强科技攻关，大力发展新型能源技术及产业，为能源高质量发展贡献蓬勃的科技力量。</p>
+<p></p>
+<p>　　<font color="blue">问：推动能源高质量发展必须健全与之相适应的市场体系和市场机制，能源法在这方面设立了哪些基本制度？将发挥什么作用？</font></p>
+<p></p>
+<p>　　答：拥有超大规模且极具增长潜力的市场，是我国发展的巨大优势和应对变局的坚实依托。近年来，随着能源市场化改革的不断深化，多元主体竞争格局初步形成，需要不断完善能源市场基础制度设计，充分发挥市场在资源配置中的决定性作用，更好发挥政府作用，为能源绿色低碳转型营造良好的发展环境。具体来看，能源法主要作出了三方面制度设计：<strong>一是建设全国统一的能源交易市场。</strong>作为全国统一大市场的重要组成部分，全国统一的能源交易市场有利于实现能源资源在更大范围内畅通流动。能源法要求加快建立统一的能源市场基础制度，完善能源交易平台功能，规范能源市场监管制度，更好发挥市场的资源优化配置作用。<strong>二是加强自然垄断环节监管和竞争性环节市场化改革。</strong>能源法要求区分自然垄断环节和竞争性环节，构建科学有效、协同联动的能源监管体制机制。规定对自然垄断环节要充分发挥政府监管作用，体现落实国家战略、履行社会责任等政策导向，防止自然垄断环节经营企业利用垄断优势向上下游竞争性环节延伸，扎紧监管制度的“铁篱笆”。规定竞争性环节要坚持市场化改革方向，防止不当行政干预和经营主体操纵市场，为各类经营主体创造更加公平的市场环境。<strong>三是完善能源市场化价格形成机制。</strong>能源法规定能源定价机制要基于能源资源状况、产品和服务成本、市场供求关系、可持续发展等因素综合确定。在市场化定价的基础上，还要充分发挥政府的价格调控作用，做好能源价格监测分析和风险防控，在市场失灵时，政府要及时制定科学合理的调控措施，维护群众和各类经营主体的合法权益。</p>
+<p></p>
+<p>　　习近平总书记强调“要围绕构建高水平社会主义市场经济体制，深化要素市场化改革，建设高标准市场体系”。下一步，能源行业将以习近平法治思想为指引，认真贯彻落实能源法关于建立主体多元、统一开放、竞争有序、监管有效的能源市场体系的要求，持续深化能源市场化改革，加快构建与新型能源体系相适应的能源体制机制，为能源高质量发展提供坚强制度保障。</p>
+<p></p>
+<p>　　<font color="blue">问：能源法对能源监管作出哪些基本规定？将如何指导能源监管工作、更好地适应新型能源体系建设需要？</font></p>
+<p></p>
+<p>　　答：党的二十届三中全会提出，构建高水平社会主义市场经济体制，关键是实现有效市场和有为政府的有机统一。能源行业健康发展离不开政府“有形之手”的有为善为，以高质量监管保障法律制度、战略规划、重大项目、市场建设各项任务落实落地。在总结过去行之有效的监管制度和经验做法的基础上，能源法对监管职责、重点和方式作出规定，推动构建统一高效、规范有序的能源监管制度体系。</p>
+<p></p>
+<p>　　<strong>一是明确监管职责。</strong>能源法规定国务院能源主管部门负责全国能源监管工作，各相关部门在职责范围内协同负责能源开发、利用、市场运行等方面监管。县级以上地方人民政府能源主管部门和其他有关部门负责区域内的能源监管，形成了中央和地方分级负责、职责明确的监管体系。</p>
+<p></p>
+<p>　　<strong>二是突出监管重点。</strong>保障国家能源安全是能源监管的重要职责，能源法在加强能源开发利用、健全能源储备体系、落实能源保供责任、安全生产等方面明确了监管要求，压实企业和相关部门的能源服务和保供等责任。电网、油气管网具有自然垄断属性，是能源监管的重点。能源法规定健全自然垄断环节监管制度，依法加强对能源领域自然垄断业务的监管和调控，强化对自然垄断企业落实国家重大战略和规划任务、履行国家安全责任、履行社会责任、市场交易等方面监管。能源法还重点要求加强管网公平开放监管，在保障安全的前提下，确保各类经营主体公平接入。</p>
+<p></p>
+<p>　　<strong>三是创新监管方式。</strong>协同监管是整合监管资源、提升监管效能的现实需要，能源法要求县级以上人民政府能源主管部门和其他有关部门加强监管协同，明确跨部门协同监管的法定义务，切实增强监管合力。能源法明确要求建立能源监管信息系统，加强能源行业信用体系建设，通过信用等级评价，督促各类市场经营主体依法依规经营、履行保供稳价义务。</p>
+<p></p>
+<p>　　下一步，我们将以能源法确立的能源监管基本制度为基础，加快能源监管法规制度制修订，进一步完善能源监管制度体系；严格落实监管职责，深入推进依法行政，严格规范公正执法，着力提升监管质量效能；聚焦能源市场、自然垄断环节等领域加大监管力度，全力保障能源安全稳定供应，着力维护公平竞争市场秩序，为新时代能源高质量发展提供有力支撑。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001212408329</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001212408329")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001212408329" border="0" /></noscript></div>   </body>
+</html>

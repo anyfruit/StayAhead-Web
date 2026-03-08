@@ -1,0 +1,332 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="137496071.11.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11247.137496071"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局关于召开2018年国际能源变革论坛的通知" />
+<meta name="PubDate" content="2018-09-27 10:18:31" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+国家能源局关于召开2018年国际能源变革论坛的通知---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局关于召开2018年国际能源变革论坛的通知
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2018-09-27
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p> </p>
+<p></p>
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 16pt" size="1"><strong>国家能源局关于召开2018年国际能源变革</strong></font></p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 16pt" size="1"><strong>论坛的通知</strong></font></p>
+<p></p>
+<p>各有关单位：</p>
+<p>    为全面贯彻党的十九大精神，加快推进能源生产和消费革命，壮大清洁能源产业，建设清洁低碳、安全高效的能源体系，经国务院批准，定于2018年10月18-19日在江苏省苏州市召开2018年国际能源变革论坛。现将有关事项通知如下：</p>
+<p>    一、论坛主题</p>
+<p>    以习近平新时代中国特色社会主义思想为指导，全面贯彻落实党的十九大精神，遵循能源安全新战略，以全球能源变革为主题，重点围绕终端能源消费转型、全球电力转型发展、产融合作、可再生能源产业发展及国际合作等，探讨全球能源变革的路径和机制，打造凝聚国际共识和推动协同合作的国际高端能源交流平台。</p>
+<p>    二、论坛组织</p>
+<p>    2018年国际能源变革论坛由国家能源局、江苏省人民政府和国际可再生能源署联合主办，苏州市人民政府、中国循环经济协会、国家可再生能源中心等承办。</p>
+<p>    三、论坛安排</p>
+<p>    10月18日上午举行“一带一路”能源部长会议和国际能源变革论坛联合开幕式，随后举行能源转型成果发布会。</p>
+<p>    10月18日下午为主论坛，论坛主题为“能源—为美好生活”，包括国际能源变革联盟成立仪式、主题演讲、创新驱动能源转型主题对话等。</p>
+<p>    10月19日全天并行4个主题分论坛，分别为：城市和区域能源转型、电力系统转型、绿色金融推动能源转型和可再生能源产业国际合作论坛。</p>
+<p>    本次论坛不收取注册费，参会人员交通、食宿费用自理。</p>
+<p>    四、有关要求</p>
+<p>    请各单位负责同志或能源领域相关专家（1-2人）出席会议并于10月10日前通过论坛官方网站完成在线注册。受规模限制，联合开幕式、未来能源午餐会及联合晚宴以会务组确认为准。具体报到时间和地点等安排请参阅论坛网站信息。论坛报道、交通和食宿等相关安排参见论坛网站。论坛网址：http://www.ifet.suzhou.gov.cn。</p>
+<p>    拟邀参会行业相关国际机构、外资企业由承办单位中国循环经济协会可再生能源专委会代为邀请。</p>
+<p>    五、联系人</p>
+<p>    袁潇洋 中国循环经济协会可再生能源专委会，手机13339019930</p>
+<p>    王 俊 苏州市发展改革委，手机13776152777</p>
+<p></p>
+<p>    附件：参会单位名单</p>
+<p></p>
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: right" align="right">国家能源局    </p>
+<p style="TEXT-ALIGN: right" align="right">2018年9月26日   </p>
+<p></p>
+<p>附件</p>
+<p style="TEXT-ALIGN: center" align="center"><strong>参会单位名单</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>一、国务院相关部门</strong></p>
+<p>    外交部</p>
+<p>    国家发展改革委</p>
+<p>    科学技术部</p>
+<p>    工业和信息化部</p>
+<p>    财政部</p>
+<p>    住房和城乡建设部</p>
+<p>    中国人民银行</p>
+<p>    中国银行保险监督管理委员会</p>
+<p style="TEXT-ALIGN: center" align="center"><strong>二、地方政府及能源主管部门</strong></p>
+<p>    北京市</p>
+<p>    上海市</p>
+<p>    青海省</p>
+<p>    浙江省</p>
+<p>    江苏省</p>
+<p>    苏州市</p>
+<p>    嘉兴市</p>
+<p>    张家口市</p>
+<p>    盐城市</p>
+<p>    广州市花都区</p>
+<p>    各省（区、市）发展改革委（能源局）</p>
+<p>    新疆生产建设兵团发展改革委</p>
+<p>    国家能源局各派出能源监管机构</p>
+<p style="TEXT-ALIGN: center" align="center"><strong> 三、相关机构和协会、学会</strong></p>
+<p>    中国科学院</p>
+<p>    中国工程院</p>
+<p>    水电水利规划设计总院</p>
+<p>    电力规划设计总院</p>
+<p>    国家电网能源研究院</p>
+<p>    国家发展改革委能源研究所</p>
+<p>    国家可再生能源中心</p>
+<p>    中国循环经济协会</p>
+<p>    中国能源研究会</p>
+<p>    中国光伏行业协会</p>
+<p>    全国工商联新能源商会</p>
+<p>    中国产业海外发展协会</p>
+<p>    科技部二十一世纪议程管理中心</p>
+<p>    中国建设科学研究院</p>
+<p>    清华大学</p>
+<p>    清华大学能源互联网研究院</p>
+<p>    华北电力大学</p>
+<p style="TEXT-ALIGN: center" align="center"><strong> 四、能源企业</strong></p>
+<p>    国家电网有限公司</p>
+<p>    中国南方电网有限公司</p>
+<p>    内蒙古电力集团有限公司</p>
+<p>    中国华能集团有限公司</p>
+<p>    中国大唐集团公司</p>
+<p>    中国华电集团有限公司</p>
+<p>    国家能源投资集团有限责任公司</p>
+<p>    国家电力投资集团有限公司</p>
+<p>    中国长江三峡集团有限公司</p>
+<p>    中国电力建设集团有限公司</p>
+<p>    中国能源建设股份有限公司</p>
+<p>    中国核工业集团有限公司</p>
+<p>    中国石油天然气集团公司</p>
+<p>    中国石油化工集团公司</p>
+<p>    中国海洋石油集团有限公司</p>
+<p>    中国广核集团有限公司</p>
+<p>    中国东方电气集团有限公司</p>
+<p>    中国中化集团有限公司</p>
+<p>    中国节能环保集团公司</p>
+<p>    中国中煤能源集团有限公司</p>
+<p>    中国煤炭科工集团有限公司</p>
+<p>    中国保利集团公司</p>
+<p>    振华石油控股有限公司</p>
+<p>    中国机械工业集团有限公司</p>
+<p>    中国船舶重工集团海装风电股份有限公司</p>
+<p>    上海电气集团股份有限公司</p>
+<p>    通威集团有限公司</p>
+<p>    明阳智慧能源集团股份公司</p>
+<p>    华为技术有限公司</p>
+<p>    特变电工股份有限公司</p>
+<p>    协鑫集团控股有限公司</p>
+<p>    英利绿色能源控股有限公司</p>
+<p>    金风科技股份有限公司</p>
+<p>    隆基绿能科技股份有限公司</p>
+<p>    天合光能股份有限公司</p>
+<p>    晶澳太阳能有限公司</p>
+<p>    阿特斯阳光电力集团</p>
+<p>    远景科技集团</p>
+<p>    阳光电源股份有限公司</p>
+<p>    晶科能源控股集团有限公司</p>
+<p>    新奥能源控股有限公司</p>
+<p>    汉能控股集团有限公司</p>
+<p>    广东省粤电集团有限公司</p>
+<p>    广东省电力开发有限公司</p>
+<p style="TEXT-ALIGN: center" align="center"><strong>五、金融机构</strong></p>
+<p>    国家开发银行</p>
+<p>    中国进出口银行</p>
+<p>    招商银行</p>
+<p>    中国工商银行</p>
+<p>    平安银行</p>
+<p>    中国泰康人寿</p>
+<p></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+{
+  "range": "Summary!A1:K120",
+  "values": [
+    [],
+    [
+      "Metric (Current State)",
+      "Including Blanks (All Employees)",
+      "Excluding Blanks (Respondents Only)"
+    ],
+    [
+      "Total Survey Participants",
+      "399",
+      "250"
+    ],
+    [
+      "Blank Rate (Non-Response Rate)",
+      "37.3%"
+    ],
+    [
+      "Avg Values Named",
+      "1.45",
+      "2.32"
+    ],
+    [
+      "Values Fluency % (Respondents Only / All Employees)",
+      "36.3%",
+      "57.9%"
+    ],
+    [
+      "Cynicism Index (Org Level) / Snark Rate (Respondents Only)",
+      "1.8%",
+      "2.8%"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "value",
+      "count_incl_blanks (respondents)",
+      "rate_incl_blanks",
+      "count_excl_blanks (respondents)",
+      "rate_excl_blanks",
+      "rank",
+      "vs_fluency (pp)"
+    ],
+    [
+      "Excellence",
+      "143",
+      "35.8%",
+      "143",
+      "57.2%",
+      "3",
+      "-0.7%"
+    ],
+    [
+      "Professionalism",
+      "168",
+      "42.1%",
+      "168",
+      "67.2%",
+      "1",
+      "9.3%"
+    ],
+    [
+      "Inclusion",
+      "149",
+      "37.3%",
+      "149",
+      "59.6%",
+      "2",
+      "1.7%"
+    ],
+    [
+      "Innovation",
+      "119",
+      "29.8%",
+      "119",
+      "47.6%",
+      "4",
+      "-10.3%"
+    ],
+    [
+      "",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "DISTRIBUTION"
+    ],
+    [
+      "# Values Named",
+      "Count (excl blanks)",
+      "% of Non-Blank Respondents"
+    ],
+    [
+      "0 values",
+      "38",
+      "0.152"
+    ],
+    [
+      "1 value",
+      "42",
+      "0.168"
+    ],
+    [
+      "2 values",
+      "37",
+      "0.148"
+    ],
+    [
+      "3 values",
+      "69",
+      "0.276"
+    ],
+    [
+      "4 values",
+      "64",
+      "0.256"
+    ],
+    [
+      "5+ values",
+      "0",
+      "0"
+    ],
+    [],
+    [
+      "ADDITIONAL METRICS"
+    ],
+    [
+      "Metric",
+      "Value"
+    ],
+    [
+      "Total Client Values",
+      "4"
+    ],
+    [
+      "Perfect Recall Count (all values named)",
+      "64"
+    ],
+    [
+      "Perfect Recall Rate",
+      "2763.4%"
+    ],
+    [
+      "Any Recall Count (named >=1 value)",
+      "212"
+    ],
+    [
+      "Any Recall Rate",
+      "9153.7%"
+    ],
+    [
+      "Median Values Named",
+      "3"
+    ],
+    [
+      "Most Recognized Value",
+      "Professionalism"
+    ],
+    [
+      "Least Recognized Value",
+      "Innovation"
+    ],
+    [],
+    [],
+    [
+      "RESPONSE QUALITY BREAKDOWN"
+    ],
+    [
+      "Alignment Level",
+      "Count (excl blank)",
+      "% of Non-Blank",
+      "% of All Respondents"
+    ],
+    [
+      "Full Alignment (named all values)",
+      "64",
+      "27.63385147",
+      "44.10362694"
+    ],
+    [
+      "Partial Alignment (named 1 to N-1 values)",
+      "148",
+      "63.90328152",
+      "101.9896373"
+    ],
+    [
+      "No Alignment (0 values named, not blank)",
+      "38",
+      "16.40759931",
+      "26.1865285"
+    ],
+    [],
+    [
+      "ENGAGEMENT DEPTH"
+    ],
+    [
+      "Metric",
+      "Value"
+    ],
+    [
+      "Single-Value Rate (named exactly 1)",
+      "1813.5%"
+    ],
+    [
+      "Multi-Value Rate (named 2+ values)",
+      "7340.2%"
+    ],
+    [
+      "High Alignment Rate (named 3+ values)",
+      "5742.7%"
+    ],
+    [
+      "Value Concentration Index (top recall / bottom recall)",
+      "1.4"
+    ],
+    [
+      "Unmatched Token Rate (% of tokens not in dictionary)",
+      "10.50%"
+    ],
+    [
+      "Avg Words per Response (excl blanks)",
+      "6.964"
+    ],
+    [],
+    [],
+    [],
+    [
+      "CURRENT STATE METRICS"
+    ],
+    [
+      "Measurement",
+      "Value",
+      "Formula Reference"
+    ],
+    [
+      "Total Survey Participants",
+      "399",
+      "Count of unique survey respondents"
+    ],
+    [
+      "Value Question Response Rate",
+      "62.7%",
+      "Responded / Total Survey Participants"
+    ],
+    [
+      "Blank Rate (Non-Response Rate)",
+      "37.3%",
+      "Blank Responses / Total Survey Participants"
+    ],
+    [
+      "Values Fluency % (Respondents Only)",
+      "57.9%",
+      "Total Correct Value Mentions / (Responded × 4)"
+    ],
+    [
+      "Values Fluency % (All Employees / Org Penetration)",
+      "36.3%",
+      "Total Correct Value Mentions / (Total Participants × 4)"
+    ],
+    [
+      "% High Recall (3–4 values named)",
+      "53.2%",
+      "Employees with >=3 Matches / Responded"
+    ],
+    [
+      "% Partial Recall (1–2 values named)",
+      "31.6%",
+      "Employees with 1–2 Matches / Responded"
+    ],
+    [
+      "% Zero Recall (0 values named)",
+      "9.5%",
+      "Employees with 0 Matches / Total Survey Participants"
+    ],
+    [
+      "Value-Level Recall Rate (All Employees) — Excellence",
+      "35.8%",
+      "Employees Naming Excellence / Total"
+    ],
+    [
+      "Value-Level Recall Rate (All Employees) — Professionalism",
+      "42.1%"
+    ],
+    [
+      "Value-Level Recall Rate (All Employees) — Inclusion",
+      "37.3%"
+    ],
+    [
+      "Value-Level Recall Rate (All Employees) — Innovation",
+      "29.8%"
+    ],
+    [
+      "Value-Level Recall Rate (Respondents Only) — Excellence",
+      "57.2%",
+      "Employees Naming Specific Value / Responded"
+    ],
+    [
+      "Value-Level Recall Rate (Respondents Only) — Professionalism",
+      "67.2%"
+    ],
+    [
+      "Value-Level Recall Rate (Respondents Only) — Inclusion",
+      "59.6%"
+    ],
+    [
+      "Value-Level Recall Rate (Respondents Only) — Innovation",
+      "47.6%"
+    ],
+    [
+      "Snark / Cynicism Rate (Respondents Only)",
+      "2.8%",
+      "Cynical Responses / Responded"
+    ],
+    [
+      "Snark / Cynicism Rate (All Employees)",
+      "1.8%",
+      "Cynical Responses / Total Survey Participants"
+    ],
+    [],
+    [
+      "PROPOSED MACRO-LEVEL BENCHMARKING METRICS"
+    ],
+    [
+      "Measurement",
+      "Value",
+      "Formula Reference"
+    ],
+    [
+      "Values Fluency Index (VFI)",
+      "36.3%",
+      "Response Rate × Fluency % (Respondents Only)"
+    ],
+    [
+      "Organizational Penetration Rate",
+      "36.3%",
+      "Total Correct Value Mentions / (Total × 4)"
+    ],
+    [
+      "Value Activation Rate (>=3 Values)",
+      "33.3%",
+      "Employees with >=3 Matches / Total Survey Participants"
+    ],
+    [
+      "Silent Majority Index",
+      "37.3%",
+      "Blank Responses / Total Survey Participants"
+    ],
+    [
+      "Value Stickiness Differential",
+      "19.6%",
+      "Max(Value Recall Rate) - Min(Value Recall Rate)"
+    ],
+    [
+      "Recall Inequality Score (StdDev)",
+      "8.1%",
+      "Standard Deviation of Value-Level Recall Rates"
+    ],
+    [
+      "Cultural Coherence Score (Top 2 Values)",
+      "50.8%",
+      "Employees Naming Same Top 2 Values / Responded"
+    ],
+    [
+      "Cynicism Index (Org Level)",
+      "1.8%",
+      "Cynical Responses / Total Survey Participants"
+    ],
+    [],
+    [
+      "NOT SURE — MORE DIVING DEEP (Calculable)"
+    ],
+    [
+      "Measurement",
+      "Value",
+      "Formula / Note"
+    ],
+    [
+      "Value Awareness Rate",
+      "53.1%",
+      "Employees Naming >=1 Value / Total Employees"
+    ],
+    [
+      "Deep Fluency Rate",
+      "33.3%",
+      "Employees Naming >=3 Values / Total Employees"
+    ],
+    [
+      "Surface Familiarity Rate",
+      "10.5%",
+      "Employees Naming Exactly 1 Value / Total Employees"
+    ],
+    [
+      "Value Imbalance Ratio",
+      "1.412",
+      "Max(Value Recall Rate) / Min(Value Recall Rate)"
+    ],
+    [
+      "Cultural Silence Rate",
+      "37.3%",
+      "Blank Responses / Total Employees [= Blank Rate]"
+    ],
+    [
+      "Cultural Rejection Rate",
+      "1.8%",
+      "Cynical Responses / Total Employees [= Cynicism Index]"
+    ],
+    [
+      "Organizational Value Density",
+      "1.451",
+      "Total Correct Value Mentions / Total Employees [= Avg Matches incl blanks]"
+    ],
+    [],
+    [
+      "Values Penetration Score (VPS)",
+      "36.3%",
+      "Total Value Mentions / (Total Employees × Total Values) [= Org Penetration Rate]"
+    ],
+    [
+      "Cultural Activation Score (CAS)",
+      "33.3%",
+      "Response Rate × Deep Fluency Rate"
+    ],
+    [
+      "Alignment Consistency Index (ACI)",
+      "50.8%",
+      "Employees Naming Same Top 2 Values / Responded [= Cultural Coherence Score]"
+    ],
+    [
+      "Cultural Concentration Coefficient",
+      "1.361",
+      "Sum of (Value Recall Rate²) — concentration of recall around dominant values"
+    ],
+    [
+      "Value Hierarchy Stability",
+      "19.6%",
+      "Max - Min Recall Rate [= Value Stickiness Differential]"
+    ],
+    [
+      "Organizational Value Density Index",
+      "1.451",
+      "Avg Matches per Employee (total denominator)"
+    ],
+    [
+      "Psychological Alignment Proxy",
+      "60.9%",
+      "1 - Cultural Silence Rate - Cultural Rejection Rate"
+    ],
+    [],
+    [
+      "--- NOT CALCULABLE (need external data) ---"
+    ],
+    [
+      "Concept Drift Rate",
+      "N/A",
+      "Responses Describing Concepts Without Official Terms / Total — requires NLP unmatched token analysis"
+    ],
+    [
+      "Value Salience Gap / Value Salience Ratio",
+      "N/A",
+      "Requires overall survey participation rate (total employees invited)"
+    ],
+    [
+      "Year-over-Year Fluency Delta",
+      "N/A",
+      "Requires prior year VFI data"
+    ]
+  ]
+}

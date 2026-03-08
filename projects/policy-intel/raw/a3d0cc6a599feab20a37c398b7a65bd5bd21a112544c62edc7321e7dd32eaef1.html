@@ -1,0 +1,737 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="133180947.13.200.0"/><meta name="pageid" content="11200.1157.0.0.1116451.0.0.0.0.0.11250.133180947"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>
+“十三五”能源规划前期重大问题研究招标评选结果公告---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+“十三五”能源规划前期重大问题研究招标评选结果公告
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2014-03-12
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center" align="center"><strong>国家能源局发展规划司</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>“十三五”能源规划前期重大问题研究招标评选结果公告</strong></p>
+<p>    “十三五”能源规划前期重大问题研究招标工作自2014年1月下旬启动，到2月25日截止日期止，共收到申报材料167份。我司根据评审工作总体安排，本着公平、公正的原则，于3月初在京组织召开了专家评审会，经初评打分筛选、终评打分排序等评审程序，确定了入选研究单位（见附件）。下一步，我们将按相关工作进度安排，组织有关单位开展课题研究工作。</p>
+<p style="TEXT-ALIGN: left" align="left"><strong>    附件</strong>：“十三五”能源规划前期重大问题研究入选单位名单</p>
+<p style="TEXT-ALIGN: left" align="left"> </p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 16pt" size="1"><strong>“十三五”能源规划前期重大问题研究入选单位名单</strong></font></p>
+<p style="TEXT-ALIGN: center">
+<table style="WIDTH: 867px; BORDER-COLLAPSE: collapse; HEIGHT: 2187px" border="1" cellspacing="0" cellpadding="0" width="867">
+<tbody>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: black 1pt solid; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="46">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">序号<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: black 1pt solid; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="215">
+<p><b><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">课题名称<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: black 1pt solid; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">独立承担单位<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: black 1pt solid; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">协作单位<span></span></span></b></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">1</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">世界石油、天然气供需形势及价格走势分析<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国石化经济技术研究院、中国石油经济技术研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">2</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”能源需求总量及结构变化趋势分析<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国能源研究会<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">武汉大学<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">环境保护部环境规划院、武汉理工大学<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="3" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">3</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="3" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">城镇化发展对“十三五”及中长期能源消费和供应影响研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">北京大学<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家发改委国土开发与地区经济研究所<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国科学院城市环境研究所<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家信息中心经济预测部<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">4</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">东、中、西部能源需求及“西电东送”需求变化趋势研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国网能源研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国务院发展研究中心发展战略和区域经济研究部、华北电力大学<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国煤炭工业发展研究中心<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国矿业大学（北京）<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">5</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">水资源约束对能源开发利用的影响研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国水利水电科学研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">神华集团有限责任公司<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">北京师范大学绿色发展协同创新中心<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">6</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">大气污染防治对能源布局和结构的影响研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家发展和改革委员会能源研究所<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">清华大学环境学院<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 34.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国环境科学研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 34.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国科学院大气物理研究所<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 44.25pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 44.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="3" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">7</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 44.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="3" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">应对气候变化对能源开发利用的影响研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 44.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国工程院咨询服务中心<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 44.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">清华大学核能与新能源技术研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家应对气候变化战略研究和国际合作中心<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: medium none; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="3" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">8</span></p>
+</td>
+<td style="BORDER-BOTTOM: medium none; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="3" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"><span> </span></span><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”及中长期能源和煤炭消费总量控制目标及对策措施研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家发展和改革委员会能源研究所<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">环境保护部环境规划院<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">复旦大学<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国煤炭运销协会、北京建筑技术发展有限公司<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">煤炭工业规划设计研究院有限公司<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国能源研究会<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 42.75pt">
+<td style="BORDER-BOTTOM: medium none; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 42.75pt; BORDER-TOP: black 1pt solid; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">9</span></p>
+</td>
+<td style="BORDER-BOTTOM: medium none; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 42.75pt; BORDER-TOP: black 1pt solid; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”大幅提高天然气比重的途径及对策措施研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 42.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国务院发展研究中心资源与环境政策研究所<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 42.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国能源研究会、华北电力大学、北京中能网讯咨询有限公司<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 42.75pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 42.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国石油天然气股份有限公司规划总院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 42.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: black 1pt solid; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="3" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">10</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: black 1pt solid; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="3" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”及中长期核电安全高效发展问题研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国核工业集团公司<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国国际工程咨询公司<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 43.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 43.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国广核集团有限公司<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 43.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家发改委能源研究所、中国核能行业协会<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">11</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"><span> </span></span><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”完成<span>15%</span>非化石能源发展目标重大举措研究</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家发展和改革委员会能源研究所<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国可再生能源学会风能专委会、中国可再生能源学会光电专委会<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国网能源研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">12</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”能源产业转型升级的目标与重点任务研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家发展和改革委员会经济体制与管理研究所<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家行政学院经济学部<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">13</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”推进能源消费革命和节能减排的主要目标及对策措施研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国社会科学院工业经济研究所<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">神华集团有限责任公司<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家发展和改革委员会能源研究所<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">14</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”能源国际合作对策及措施研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国石油集团经济技术研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国科学院科技政策与管理科学研究所<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">15</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”煤炭清洁高效发展若干重大问题研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">神华集团有限责任公司<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">煤炭科学研究总院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 50.25pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 50.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="3" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">16</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 50.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="3" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”及中长期页岩气开发问题研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 50.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国务院发展研究中心资源与环境政策研究所<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 50.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国石油规划总院油气管道工程规划研究所、北京中能网讯咨询有限公司、中国石油大学中国油气产业发展研究中心、中国地质大学（北京）能源实验中心<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 47.25pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 47.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国石化石油勘探开发研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 47.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">延长石油集团研究院、国土部油气资源战略研究中心、中国社科院工业经济研究所、中国地质大学（北京）、中国石化石油工程技术研究院<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 47.25pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 47.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中石油集团经济技术研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 47.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国海油能源经济研究院、国务院发展研究中心产业经济研究部、中国石油大学（北京）非常规天然气研究院、中石油勘探开发研究院全球资源战略所 <span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 38.25pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 38.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">17</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 38.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”及中长期海洋油气开发问题研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 38.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国海洋石油总公司能源经济研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 38.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国石油集团经济技术研究院、中国石油大学（北京）中国能源战略研究院<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">18</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">风电、光伏发电成本价格竞争力及财税价格政策研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">北京大学经济学院国家资源经济研究中心<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">财政部财政科学研究所、中国华能集团公司技术经济研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 42.75pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 42.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">19</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 42.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”及中长期分布式能源发展问题研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 42.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">水电水利规划设计总院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 42.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国电建集团装备研究院有限公司，国家可再生能源信息管理中心，可再生能源定额站，上海电力设计院有限公司，北京木联能软件技术有限公司<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">华电电力科学研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 24.75pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 24.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">20</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 24.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="2" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”能源产业组织结构、能源市场体系及价格机制研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 24.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">华北电力大学<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 24.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国价格协会能源供水价格专委会<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 31.5pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 31.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">国家发展和改革委员会经济体制与管理研究所<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 31.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 1pt solid; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 34.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" rowspan="5" width="46">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">21</span><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">（自选课题）<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">“十三五”及中长期非常规天然气资源开发战略研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国国际工程咨询公司<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国石油大学（北京）非常规天然气研究院<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 57pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 57pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">促进我国“十三五”能源规划中大规模可再生能源并网消纳的需求侧响应作用及实施路径研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 57pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">华北电力大学<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 57pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">北京市电力管理办公室<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 27.75pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 27.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国石油消费峰值研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 27.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国石化经济技术研究院<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 27.75pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt"> </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">提高居民生活电气化水平对改善环境的影响及对策研究<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国神华能源股份有限公司国华电力分公司<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国环境科学研究院、华北电力大学<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 161.25pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="215">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">西部缺水地区能源开发利用前景与规划<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 190.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="254">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">华中科技大学<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0.75pt; PADDING-LEFT: 0.75pt; WIDTH: 352.5pt; PADDING-RIGHT: 0.75pt; HEIGHT: 33pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0.75pt" width="470">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">中国科学院武汉岩土力学研究所、西南电力设计院、中国科学院武汉文献情报中心<span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

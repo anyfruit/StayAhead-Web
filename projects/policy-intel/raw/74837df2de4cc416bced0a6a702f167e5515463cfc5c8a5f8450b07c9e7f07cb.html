@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---保障天然气稳定供应驻点京津冀专项监管报告</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">保障天然气稳定供应驻点京津冀专项监管报告 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2015-00052 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2015-05-18 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="font-size: 12pt; line-height: 200%"><font style="font-size: 18pt; line-height: 175%"><strong style="font-size: 18pt; line-height: 175%">国家能源局 </strong></font></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="font-size: 18pt; line-height: 175%">监管公告 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="font-size: 18pt; line-height: 175%">2015年第13号 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="font-size: 18pt; line-height: 175%">（总第30号） </strong></font></p><p align="center"><font style="font-size: 12pt; line-height: 200%"><font style="font-size: 18pt; line-height: 175%"><strong style="font-size: 18pt; line-height: 175%">保障天然气稳定供应驻点京津冀 </strong></font></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="font-size: 18pt; line-height: 175%">专项监管报告 </strong></font></p><p align="center"><font style="line-height: 200%"><font style="font-size: 12pt"><strong><font style="font-size: 18pt; line-height: 175%">二〇一五年五月 </font></strong></font></font></p><p><font style="font-size: 12pt; line-height: 200%">　　</font><font style="font-size: 12pt; line-height: 200%"><font style="font-size: 12pt; line-height: 200%">根据《国家能源局关于印发2014年下半年重点专项监管工作计划的通知》（国能监管〔2014〕346号）要求，国家能源局有关司和华北能源监管局会同地方能源、城镇燃气主管部门，驻点京津冀地区开展了保障天然气稳定供应专项监管。根据驻点监管情况，形成本报告。 </font></font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　一、基本情况 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　（一）天然气供应基本情况 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　京津冀地区主要通过陕京一、二、三线，永唐秦线、港清线、冀宁线、大唐煤制气专用线等管线供应管道气，气源主要来自陕北长庆气田、新疆塔里木油田、大港油田、中亚和西亚进口管道气、渤西海上气、进口LNG、内蒙古克什克腾大唐煤制气等。京津冀地区现有天然气用户约1276万户，主要包括居民用户、燃气电厂及其他工业用户等。2014年京津冀地区天然气用气量约为201.5亿方，同比增长9.2%，增量气主要用于新建燃气电厂和锅炉“煤改气”项目。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（二）“煤改气”项目实施情况 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　北京市2014年完成6595蒸吨规模的锅炉“煤改气”，采暖季增量气约4亿方，已纳入采暖季供气量进行统一平衡。天津市在过去三年中累计完成95座燃煤锅炉“煤改气”，2014年新增“煤改气”用气2.7亿方，已纳入天然气供需平衡计划。河北省“煤改气”项目包括居民供热锅炉和工业锅炉（窑炉），2014年完成锅炉“煤改气”773台、6734蒸吨，石家庄市新增气量约1.4亿方，全部为采暖用气，已落实气源；其他地级市新增“煤改气”气量约有一半已落实，另一半正在积极落实之中。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（三）保障天然气稳定供应工作情况 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　京津冀地区政府能源主管部门、城市燃气主管部门高度重视保障天然气稳定供应工作，认真做好天然气利用项目规划计划的制定、落实和日常供气保障管理，积极与相关部门和天然气供应企业沟通对接，扎实开展供暖季天然气供需衔接工作。完善需求侧管理，加强天然气突发事件应急管理，建立健全天然气供需信息报送、分析和协调联动机制，促进天然气合理有序利用。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　相关天然气企业能够积极配合政府主管部门工作，不断加强基础设施建设和运行维护，努力增加天然气供应，认真执行《天然气利用政策》和有序供气用气相关规定，落实年度天然气平衡计划，加强应急管理，保障天然气稳定供应。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　为缓解供暖季天然气供应紧张局面，各地在采取错峰用气、压减工业用气等措施基础上，分别制定了采购LNG计划。总体上看，基本能够保障今冬天然气供应。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　二、存在问题 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　（一）采暖季供气紧张，压工保民难度加大 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　京津冀地区天然气供应总体呈现非采暖季供应充足、采暖季供应紧张的特点。三省市前三季度天然气消费增速远低于预期，但进入采暖季后，供应缺口明显增加，资源平衡较为紧张。随着新建燃气电厂陆续投入使用以及锅炉“煤改气”项目相继投产，京津冀地区用气结构随之发生改变，民生用气比例大幅增加，工业用气比例不断下降，天然气需求峰谷差进一步加大，可压缩工业用气调峰空间缩小。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　特别是北京市2015年计划关停全部燃煤电厂，将导致天然气需求峰谷差进一步加大。北京市现有管网设施的天然气接收（下载）能力已接近极限，虽然已核准建设陕京四线和配套地下储气库群，但工程预计2016年10月才能投产。同时，在气源落实方面也存在一定的不确定性。综合考虑天然气供需两方面因素，北京市2015-2016年供暖季天然气供应将面临较大压力。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（二）储气设施建设滞后，调峰能力不足 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　目前陕京线平均峰谷差为3:1，北京市最大峰谷差已达10:1，石家庄市最大峰谷差也达7:1，急需利用储气设施进行调峰。目前京津冀地区主要靠天津大港和华北永清地下储气库调峰，但该储气库调峰能力只有23亿方，无法满足京津冀地区冬季高峰时期调峰需求。一方面，因天然气供应高峰期短，储气设施利用率低，运行维护成本高，一些城镇燃气经营企业自建储气设施积极性不高，已规划建设的储气项目工程进展缓慢。另一方面，由于企业间管网互不联通，一些已建成的储气设施没有得到充分利用。此外，地方出台相关政策不及时，也是天然气储气设施滞后的原因之一。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（三）“煤改气”气源落实工作有待进一步规范 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　随着京津冀地区大气污染治理行动的实施，各地“煤改气”任务较重，气源落实压力较大。总体上看，京津冀地区“煤改气”工作由政府主管部门按资源情况有序推进，未出现明显的“一哄而上”和供需失衡现象，但天津市、河北省“煤改气”气源落实工作仍略显粗放，主要是落实“煤改气”气源工作程序不完善，国家下达的“煤改气”指标未能层层分解落实，未与天然气企业针对“煤改气”气量进行系统平衡和对接。天然气销售企业和城镇燃气经营企业均未单独制定“煤改气”增量气供气计划，也未与地方政府签订增供气协议，致使部分“煤改气”项目气源至今尚未落实。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（四）天然气市场管理和运作体系尚不完善 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　为解决北方地区采暖季用气紧张问题，进入冬季前，天然气销售企业会与下游燃气企业对接确认采暖季（跨年度）供气量。由于市场管理和运作体系尚不完善，冬季气量确认工作还存在一些问题。一是用气量受冬季气温变化影响较大，但准确预测冬季气温难度大，因此燃气企业精确预测天然气需求量存在一定困难；二是上游企业的天然气供应信息不够公开、透明，上下游企业信息不对称，对气量供需互不摸底、相互试探，衔接不够顺畅，往往已进入冬季仍不能明确气量。同时，由于在结算周期等方面存在异议，北京市部分新建燃气电厂与供气企业之间未签订天然气购销合同，企业供应、使用天然气行为得不到有效约束。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（五）应急管理有待进一步加强和规范 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　部分燃气企业对天然气突发事件应急管理工作不够重视。一是天津市、河北省部分燃气企业相关专项应急预案内容不完善、更新不及时，如预案中风险分析仅考虑了油气开采企业供气减少、管道安全事故等风险因素，未对发生极端气象条件或储气设施、调峰能力不足引发的“缺气”风险进行分析；二是天津市个别燃气企业应急预案缺少向地方政府部门的报告程序甚至未列出相关联系方式；三是河北省个别燃气企业应急预案与上、下游企业预案的衔接性差，可操作性不强；四是天津市、河北省部分燃气企业开展应急演练不及时，演练脚本、演练记录等过程文件不完整，对应急演练的总结分析不到位等。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（六）天然气价格机制有待进一步理顺 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　一是目前天然气价格实行分级管理，门站价格由国家管理，销售价格由地方政府管理，多数地方没有建立上下游价格联动机制，上游门站价格调整后下游销售价格存在疏导不及时现象，城镇燃气企业经营压力大。二是我国尚未系统建立起天然气季节性差价、可中断价格等差别价格政策，价格杠杆作用不能充分发挥。三是居民与非居民用气交叉补贴。工业用气较稳定，且冬季用气高峰需承担调峰责任，但价格与居民用气严重倒挂，不合理。另外，由于居民、工业用气价差的存在，部分城镇燃气经营企业民用气和工业用气比例等信息不透明，导致综合气价难以准确核定，一定程度上影响了销售企业或上游企业经济效益。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　三、监管意见 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　（一）充分发挥市场机制作用，促进天然气资源开发利用，稳定市场供应 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　逐步放开上游油气资源开发市场，引入市场竞争机制，从源头上增加天然气供应，建立天然气供应市场竞争格局。推进管网设施公平开放，依靠管网互联互通，增加市场活力，挖掘天然气增供潜力。建立、完善天然气资源交易平台，运用天然气短期、长期交易等市场化手段，提升天然气保障能力。利用国际油气价格持续走低有利时机，明确进口LNG接收站存储、气化价格政策，制定公开透明的管输价格形成机制，鼓励各类资本进入天然气供应环节。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（二）加快天然气储备体系建设，增加调峰能力 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　按照京津冀一体化协调发展思路，统筹考虑加快储气设施建设，逐步提高储气容量占供应总量比重。出台企业建设储气设施的经济补偿办法或鼓励措施，引导生产企业、管输企业、城镇燃气经营企业建设运营不同层级的储气设施。多措并举，提高京津冀地区天然气储气调峰能力，更好地适应区域经济社会协调健康发展需要。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（三）规范开展“煤改气”项目气源落实工作 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　建立完善地方政府“煤改气”项目气源落实工作机制，明确职责部门，落实管理责任，有计划、有步骤开展气源对接和落实工作。有关部门应积极协调配合，对国家下达的辖区内年度天然气商品量平衡计划中“煤改气”指标进行统一分配；合理确定年度“煤改气”项目需求气量，提高工作科学性和严肃性。对没有落实气源的“煤改气”项目，应暂缓其核准或实施；已落实气源的项目应签订供气合同。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（四）加强应急管理，提高天然气突发事件时的保障供应能力 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　加强天然气突发事件应急体系建设，进一步加强政府部门、天然气供应企业与城镇燃气经营企业、大用户的应急管理。完善应急预案体系，增强各级预案的有效衔接和可操作性。规范开展应急演练，适时组织开展多级联动的应急处置演练，完善应急演练过程记录及档案管理，规范应急演练总结分析工作，全面提升应急处置能力。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（五）进一步推进天然气价格改革 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　进一步理顺天然气价格机制，在终端消费环节推行季节性差价、可中断气价等差别性气价政策。建立健全居民生活用气阶梯价格制度，在保障居民生活用气的前提下，利用价格杠杆，平抑峰谷差过大的问题。 </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

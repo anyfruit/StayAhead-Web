@@ -1,0 +1,238 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="134251464.13.200.0"/><meta name="pageid" content="11200.1157.0.0.1116451.0.0.0.0.0.11247.134251464"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>
+抽蓄电站效用未充分发挥---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+抽蓄电站效用未充分发挥
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2015-05-19
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-INDENT: 28pt; LINE-HEIGHT: 29.4pt; TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"><font face="宋体"><strong>国家能源局发布《华北华东区域抽水蓄能电站运营情况监管报告》显示<span></span></strong></font></font></span></p>
+<p style="LINE-HEIGHT: 29.4pt; TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"><strong>抽蓄电站效用未充分发挥<span></span></strong></font></span></p>
+<p style="TEXT-INDENT: 21pt; LINE-HEIGHT: 29.4pt; TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"><font face="宋体"><strong>受困于建设滞后、调度规则缺失、电价机制不合理、投资主体单一</strong></font></font></span></p>
+<p style="TEXT-INDENT: 21pt; LINE-HEIGHT: 29.4pt; TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"><font face="宋体"><strong><span><img id="{BB51EFB6-31EF-4728-A44B-80FD0D77DB18}" title="" style="WIDTH: 600px; HEIGHT: 1006px" src="134251464_14320073329061n.jpg" align="center" border="0" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></span></strong></font></font></span></p>
+<p><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">华北、华东两大区域抽水蓄能电站效用未充分发挥，电站建设滞后、调度规则缺失、电价机制不合理、投资主体单一等问题是主要制约因素。国家能源局近日发布的《华北华东区域抽水蓄能电站运营情况监管报告》（以下简称《报告》），披露了两大区域抽水蓄能电站运营现状。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">对于上述问题，《报告》分层分类提出了监管意见，旨在以点带面，促进我国抽水蓄能电站（以下简称抽蓄电站）科学合理发挥效用。<span><span><ins cite="mailto:Administrator" datetime="2015-05-15T08:21"></ins></span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"></font></span></p>
+<p style="LINE-HEIGHT: 29.4pt; TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"><font face="宋体"><strong>电力系统安全性、经济性要求提升<span></span></strong></font></font></span></p>
+<p style="LINE-HEIGHT: 29.4pt; TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"><font face="宋体"><strong>抽蓄电站发展滞后令人担忧<span></span></strong></font></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">截至</span><span style="FONT-SIZE: 12pt">2014</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">年</span><span style="FONT-SIZE: 12pt">9</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月底，我国已建成抽蓄电站</span><span>23</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">家，装机容量</span><span>2151</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">万千瓦。本次监管选取的华北、华东区域，抽蓄电站共</span><span style="FONT-SIZE: 12pt">14</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">家，占全国</span><span>60.8%</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">；装机容量</span><span>1133</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">万千瓦，占全国</span><span>52.7%</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">。<span></span></span></font></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">“总体来看，华北、华东区域抽蓄电站基本满足电网安全运行需要，一定程度上减少弃风、弃水，促进了节能减排，对电力系统的整体优化起到了积极作用。”《报告》对两区域抽蓄电站整体效用的发挥给予了肯定评价。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">例如，在顶峰填谷及调频调相方面，华东区域抽蓄电站能够提供高峰发电能力</span><span>706</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">万千瓦，低谷抽水能力</span><span>733</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">万千瓦，理论上最大调峰能力可达</span><span>1439</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">万千瓦，占</span><span>2013</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">年华东区域平均用电峰谷差（</span><span>3838</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">万千瓦）的</span><span>37%</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，对电网峰谷差压力起到缓解作用。<span></span></span></font></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">随着我国经济社会快速发展，电力系统规模将不断扩大，电力系统运行的安全性、经济性、灵活性要求日益提高，加之风电、光伏发电等可再生能源快速发展，亟需大力发展抽水蓄能电站作为电网安全和系统调峰的有力支撑。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">根据《国家发展改革委关于促进抽水蓄能电站健康有序发展有关问题的意见》，到</span><span>2025</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">年，全国抽蓄电站总装机容量达到</span><span>1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">亿千瓦，占全国电力总装机的比重达到</span><span style="FONT-SIZE: 12pt">4%</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">左右。但目前，全国抽蓄电站总装机容量仅为</span><span style="FONT-SIZE: 12pt">2151</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">万千瓦，占全国电力总装机比重不到</span><span style="FONT-SIZE: 12pt">2%</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，离发展目标仍有较大差距。<span></span></span></font></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">《报告》分析指出，目前，抽蓄电站发展缓慢，部分项目建设不及时，建设周期长，增加了不必要的建设成本，推高了抽蓄电站的运营费用。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">例如，内蒙古呼和浩特抽蓄电站于</span><span style="FONT-SIZE: 12pt">2006</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">年</span><span style="FONT-SIZE: 12pt">8</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月</span><span style="FONT-SIZE: 12pt">26</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">日</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">获得项目核准，设计工期</span><span>51</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">个月。由于资金不到位，项目于</span><span>2007</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">年</span><span>11</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月停工，直至</span><span>2009</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">年</span><span>11</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月项目才恢复建设。目前仅有</span><span>2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">台机组并网试运，建成时间落后</span><span>4</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">年，项目建设成本由</span><span>49.34</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">亿元增加至</span><span>56.43</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">亿元。<span></span></span></font></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">对此，《报告》建议，完善规划、实施政策后评估，引导抽蓄电站健康发展。建议在规划、核准新建抽蓄电站时，引入效果评价机制，并对现有抽蓄电站实际利用效果进行综合评估；统筹协调电网与抽蓄电站配套建设，减少网络约束；落实投资主体责任，强化电网、电站批复刚性约束，对长期不落实、整改不到位的企业实施项目进行限批。</font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt; TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"><font face="宋体"><strong>网源不协调、调度规则缺失</strong></font></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt; TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" face="宋体" size="1"><strong>抽蓄电站调用合理性难以保障</strong></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">据《报告》，</span><span style="FONT-SIZE: 12pt">2014</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">年</span><span style="FONT-SIZE: 12pt">1-9</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月，华北、华东区域抽水蓄能电站发电利用小时数为</span><span style="FONT-SIZE: 12pt">518.8</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">小时，抽水利用小时数为</span><span>642.5</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">小时。<span><span>     </span></span></span></font></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">总体而言，“现有抽蓄电站作用未得到充分发挥”。<span></span></font></span></p>
+<p style="TEXT-INDENT: 22.5pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">《报告》指出，部分地区由于电力系统网源情况变化较大，以及电网与抽蓄电站发展不协调、建设不配套等原因，导致抽蓄电站投运后，运行需求不足，未能充分发挥顶峰填谷等相应作用。<span><span>   </span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">例如，山西西龙池电站所在的晋北地区由于风电快速增长、网源发展不协调，存在窝电问题，</span><span style="FONT-SIZE: 12pt">4</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">台机组中有</span><span>2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">台在高峰时段不能全启顶峰发电，低谷时段不能全启抽水蓄能，难以充分发挥作用。<span></span></span></font></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">《报告》认为，抽蓄电站与其他类型机组在调峰、事故备用的调用先后顺序上没有明确规定，对抽蓄电站的调用合理性难以进行精确评价。此外，抽蓄电站的水库运用也有待进一步优化，警戒水位的设定需要更加科学地统筹调峰与备用间关系，以充分挖掘抽蓄电站的调峰能力。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">《报告》还提及了抽蓄电站调度运行规程制定和定期评价工作未得到落实的问题。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">据介绍，《国家能源局关于印发抽水蓄能电站调度运行导则的通知》要求，调度机构应制定抽蓄电站调度运行规程和年度调度方案并报备。从现场检查情况来看，部分调度机构已起草完成调度运行规程，但未按要求印发执行和报备。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">针对上述问题，《报告》建议，制定标准规程，进一步发挥抽蓄电站作用。国家能源局派出机构会同电力调度机构根据抽蓄电站运行要求和特点，综合考虑系统顶峰需求、低谷深度调峰、电网事故备用和可再生能源全额保障性收购等因素制定调度标准，防止“建而不用”或“过度使用”。电力调度机构要根据有关规定，抓紧制定具体调度运行规程，报国家能源局及所在地派出机构备案。抽蓄电站要严格执行调度指令，规范运行行为，确保随调随用。<span></span></font></span></p>
+<p style="LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" face="宋体" size="1"></font></span></p>
+<p style="LINE-HEIGHT: 29.4pt; TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"><font face="宋体"><strong>电价不完善致“建而不用”“过度使用”并存<span></span></strong></font></font></span></p>
+<p style="LINE-HEIGHT: 29.4pt; TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1"><font face="宋体"><strong>投资主体单一化严重<span></span></strong></font></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">单一容量电价缺乏激励，电站发电积极性不高；单一电量电价致抽蓄电站调用频繁、多发超发；两部制电价机制仍需细化落实。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">《报告》客观分析了华北、华东区域现存抽蓄电站电价机制的弊端，并列举实例加以剖析。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">据悉，在两大区域内，</span><span style="FONT-SIZE: 12pt">9</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">家执行单一容量电价的抽蓄电站，</span><span style="FONT-SIZE: 12pt">2014</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">年</span><span style="FONT-SIZE: 12pt">1-9</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月平均发电利用小时仅为</span><span>439</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">小时，与执行其他两种电价机制的抽蓄电站差距明显。其中，山西西龙池电站、河北张河湾电站发电利用小时数甚至低于</span><span style="FONT-SIZE: 12pt">300</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">小时。<span></span></span></font></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">然而，目前全国实行单一电量电价的</span><span style="FONT-SIZE: 12pt">4</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">家抽蓄电站，年平均发电利用小时数高达</span><span style="FONT-SIZE: 12pt">1600</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">小时左右，远超国内抽蓄电站平均水平，个别电站甚至违背了抽蓄电站调度运行导则规定的年度发电利用小时不超过设计值的原则。<span></span></span></font></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">按照《国家发展改革委关于完善抽水蓄能电站价格形成机制有关问题的通知》要求，在具备条件的地区，鼓励采用招标、市场竞价等方式确定抽水蓄能电站项目业主、电量、容量电价、抽水电价和上网电价，同时已核定电价的抽蓄电站应逐步实行两部制上网电价。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">但此次监管发现，相关招标竞价方式、电价测算方法、工作时间节点、各方职责等尚未明确，两部制电价推进工作并无实质性进展。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">对此，《报告》建议，加快实施两部制电价，利用市场机制挖掘功能潜力。建议价格主管部门会同有关部门根据《国家发展改革委关于完善抽水蓄能电站价格形成机制有关问题的通知》制定具体实施方案，推动两部制电价尽快实施。积极探索市场化机制，通过投资主体竞争，降低建设成本，形成市场化的容量电价；通过辅助服务补偿及调峰交易手段，形成市场化的电量电价，实现常规电源与抽蓄电站的互利共赢；通过市场交易方式，招标用电低谷时期抽水电量，适当降低抽水电价，进一步消纳负荷低谷时段的风电、水电等可再生能源。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1">需要特别关注的是，《报告》还指出了当前抽蓄电站投资主体单一的问题。<span></span></font></span></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">据《报告》，目前，全国已建成抽蓄电站</span><span style="FONT-SIZE: 12pt">23</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">家，其中电网企业控股</span><span style="FONT-SIZE: 12pt">21</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">家。由于历史政策原因，华北、华东区域</span><span style="FONT-SIZE: 12pt">14</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">家抽蓄电站中仅</span><span style="FONT-SIZE: 12pt">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">家由非电网企业控股，投资运营主体大多为电网企业，其他投资主体难以进入。同时，电力调度机构并未完全按照发电厂的管理方式对抽蓄电站进行调度管理，抽蓄电站依据电网企业每年下达的年度发电计划制定生产计划，调用方式受体制影响较大。<span></span></span></font></p>
+<p style="TEXT-INDENT: 30pt; LINE-HEIGHT: 29.4pt"><span style="FONT-SIZE: 15pt; FONT-FAMILY: 仿宋"><font style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体" size="1">对此《报告》建议，鼓励社会资本投资，促进抽蓄电站投资建设市场化，研究推行抽蓄电站和核电、风电等项目协调配套投资及运营管理模式，实现项目联合优化运行。</font></span></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---华中华东区域节能减排发电调度专项监管报告</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">华中华东区域节能减排发电调度专项监管报告 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2015-00056 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2015-05-08 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><style type="text/css">
+
+P.MsoNormal {
+
+TEXT-JUSTIFY: inter-ideograph; FONT-SIZE: 10.5pt; MARGIN: 0cm 0cm 0pt; FONT-FAMILY: "Times New Roman"; TEXT-ALIGN: justify
+
+}
+
+LI.MsoNormal {
+
+TEXT-JUSTIFY: inter-ideograph; FONT-SIZE: 10.5pt; MARGIN: 0cm 0cm 0pt; FONT-FAMILY: "Times New Roman"; TEXT-ALIGN: justify
+
+}
+
+DIV.MsoNormal {
+
+TEXT-JUSTIFY: inter-ideograph; FONT-SIZE: 10.5pt; MARGIN: 0cm 0cm 0pt; FONT-FAMILY: "Times New Roman"; TEXT-ALIGN: justify
+
+}
+
+P.p0 {
+
+TEXT-JUSTIFY: inter-ideograph; FONT-SIZE: 16pt; MARGIN: 0cm 0cm 0pt 0.05pt; TEXT-INDENT: 20.95pt; LINE-HEIGHT: 142%; FONT-FAMILY: "Times New Roman"; TEXT-ALIGN: justify
+
+}
+
+LI.p0 {
+
+TEXT-JUSTIFY: inter-ideograph; FONT-SIZE: 16pt; MARGIN: 0cm 0cm 0pt 0.05pt; TEXT-INDENT: 20.95pt; LINE-HEIGHT: 142%; FONT-FAMILY: "Times New Roman"; TEXT-ALIGN: justify
+
+}
+
+DIV.p0 {
+
+TEXT-JUSTIFY: inter-ideograph; FONT-SIZE: 16pt; MARGIN: 0cm 0cm 0pt 0.05pt; TEXT-INDENT: 20.95pt; LINE-HEIGHT: 142%; FONT-FAMILY: "Times New Roman"; TEXT-ALIGN: justify
+
+}
+
+.TRS_PreAppend DIV.Section1 {
+
+page: Section1
+
+}</style><div class="TRS_PreAppend" style="overflow-x: hidden; word-break: break-all"><span style="font-family: 仿宋_GB2312; font-size: 12pt"><p align="center"><font style="line-height: 200%; font-size: 12pt"><font face="宋体" style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">国家能源局 </strong></font></font></p><p align="center"><font face="宋体" style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">监管公告 </strong></font></p><p align="center"><font face="宋体" style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">2015年第12号 </strong></font></p><p align="center"><font face="宋体" style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">（总第29号） </strong></font></p><p align="center"><font style="line-height: 200%; font-size: 12pt"><font face="宋体" style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">华中华东区域节能减排发电调度 </strong></font></font></p><p align="center"><font face="宋体" style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">专项监管报告 </strong></font></p><p align="center"><font style="line-height: 200%"><font style="font-size: 12pt"><font face="宋体" style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">二〇一五年五月 </strong></font></font></font></p><p align="left"><font style="line-height: 200%; font-size: 12pt">　　</font><font face="宋体" style="line-height: 200%; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">为贯彻落实国家节能减排政策，促进可再生能源消纳，提高燃煤发电机组负荷率，实现资源优化利用，2014年9-11月，国家能源局组织华中和华东区域各派出机构，开展了节能减排发电调度专项监管工作。根据监管情况，形成本报告。 </font></font></p><p align="left"><font style="line-height: 200%; font-size: 12pt">　<font face="宋体">　<strong>一、基本情况 </strong></font></font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="宋体">　　截至2014年9月底，华中和华东区域发电装机容量分别为26901万千瓦和 23986万千瓦，分别约占全国装机总量的21%和19%。2014年1-9月，华中和华东区域最大负荷分别为15052万千瓦和 21296.7万千瓦。华中电网是全国电力联网枢纽，分别与华东、华北、西北、南方电网相联，其中与华东电网联系最为紧密，目前双方最大送受电能力达到3180万千瓦。华中区域水电装机比重大，丰枯季节性矛盾突出，丰水期大量富余水<font style="line-height: 200%">电需要跨区送出。华东电网是全国用电量最大的区域电网，火电装机比重大，用电负荷峰谷差较大。近年来，华东区域用电量增速放缓，华东区域火电企业降低发电利用小时，压低机组负荷率，减少本地发电空间，为消纳四川水电等区外来电作出了较大贡献。2014年1-9月，上海、浙江电网受进电量占当地统调用电量的比例均超过30%。 </font></font></font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="宋体"><font style="line-height: 200%">　　从此次专项监管情况看，华中和华东两大区域基本能</font>够按照节能减排政策要求，通过发挥互联电网作用，积极采取措施，实现水电等清洁能源较好利用，减少了煤炭消耗，促进了电力行业节能减排。 </font></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　<strong>（一）通过优先调度和优化调度提高清洁能源利用效率</strong> </font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　各省（市）通过优先调度水、核、风、光等清洁能源发电和加强优化调度工作，进一步提高了清洁能源利用效率。2014年1-9月，华中区域实现了除四川水电以外的清洁能源发电全额上网；华东区域核电机组基本能够满发，没有发生弃风弃光情况。 </font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　专栏1：华中区域积极开展流域梯级水电站优化调度工作 </font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　在监管机构、调度机构、发电企业的多方努力下，华中区域建立了乌江、嘉陵江重庆段、清江、沅水、资水、澧水等流域梯级水电站优化调度机制，在调度机构、上下游水电站之间实现了水情、发电计划安排、实际发电量等信息交互和共享，有效提高了水能利用效率。2014年1-9月，通过梯级水电站联合优化调度，重庆乌江流域两座水电站增发电量9.2亿千瓦时；湖南沅水、资水、澧水流域实现节水增发电量31亿千瓦时。 </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="宋体">　　<strong>（二）通过跨省跨区交易促进水电大范围消纳利用 </strong></font></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　近几年来，四川水电快速发展，但四川用电负荷增长有限，弃水压力逐年加大，迫切需要更大范围消纳利用水电。2014年1-9月，华中区域通过跨省交易消纳四川水电116.6亿千瓦时，同比增加2.6％。华东区域上海、江苏、浙江等省（市）通过跨区交易消纳华中区域水电明显增加，2014年1-9月分别受入电量294.3、307.0和269.4亿千瓦时，同比增加20.8％、40.0％和276.8％。 </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="宋体">　　<strong>（三）采取有效措施提升高效环保火电机组利用效率 </strong></font></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　各省（市）基本按照火电机组容量大小制定差别发电量计划，通过开展发电权交易、机组轮停、优化组合和省间备用容量共享等措施促进节能发电调度工作，一定程度上提高了高效环保大机组的利用率。2014年1-9月，华中区域100万千瓦级火电机组发电利用小时数比60万千瓦级机组多40-450小时，发电负荷率平均高5.74%；60万千瓦级机组比30万千瓦级机组多26-919小时，发电负荷率平均高1.12%。华东区域100万千瓦级火电机组发电利用小时数比60万千瓦级机组多166-478小时，发电负荷率平均高3.17%；60万千瓦级机组比30万千瓦级机组多55-676小时，发电负荷率平均高2.46%。 </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt">　　<font face="楷体,楷体_GB2312">专栏2：各省（市）采取有效措施推进节能发电调度 </font></font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　2014年3月华东区域调度机构修订了《华东电网运行备用调度管理规定》，实现备用共享、全网分摊，优化全网运行方式。浙江、福建省调研究出台燃煤发电机组有序调停管理办法，提高发电企业综合效益。河南省调制定月度火电机组轮停备用方案，实时调度中按照节能减排原则优化和调整机组运行。 </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt">　　</font><font face="宋体" style="line-height: 200%; font-size: 12pt"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">专栏3：不断推进发电权交易引领节能减排工作深入开展 </font></font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="楷体,楷体_GB2312">　　各省（市）在小火电关停任务基本完成后，继续不断推进高效率低排放大机组替代低效率高排放小机组发电工作，进一步促进了节能减排工作深入开展。2011-2013年发电权交易电量，华中区域分别为146.09、201.36和226.57亿千瓦时，华东区域分别为457.54、322.29和367.43亿千瓦时。2014年1-9月，江苏省发电权交易电量达到116.69亿千瓦时，100万千瓦与30万千瓦火电机组发电利用小时数级差进一步扩大到885小时。</font> </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="宋体">　　<strong>（四）通过加大无功管理、改善潮流分布等工作有效控制电网损耗 </strong></font></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　近年来，国家电网公司通过加强无功分层管理、推进容性无功补偿装置配置、加强系统潮流考核等方式，有效控制了电网损耗，提高了电能质量。华中区域有关电网企业根据自身特点，开展小负荷方式下的潮流实测与线损理论计算，合理测算和分解线损率指标计划，近几年华中区域500kV以上输电线路线损率保持在0.75%左右，华东区域500kV以上输电线路线损率保持在0.80%左右。 </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt">　<strong>　<font face="宋体">二、存在问题 </font></strong></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　此次专项监管发现，有关省（市）还存在节能发电调度试点政策落实不到位、部分电力项目建设不协调、部分计划方式配置资源不合理、电力调度运行管理水平有待提高、机组发电负荷率偏低等主要问题，影响了节能减排效果发挥。 </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="宋体">　　<strong>（一）节能发电调度试点政策落实不到位 </strong></font></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　节能发电调度要求按照节能、经济的原则，优先调用可再生和清洁能源，不同类型的火电机组按照能耗和排放的次序安排发电。江苏、河南、四川三个节能调度试点省份一直未配套出台相应经济补偿办法，又缺乏相应的市场机制，使得开展节能发电调度引起的利益调整得不到有效补偿。试点后不久，江苏、河南两省即以差别电量计划和发电权交易的形式实施节能发电调度，四川省也在试点四年后重新回到政府下达指令性计划方式，节能减排效果大打折扣。四川省节能发电调度政策调整后，火电机组按照发电量计划进度一致的原则调度，丰水期火电机组未真正实现最小开机方式运行，挤占了水电消纳空间，2014年丰水期由此增加弃水损失电量10.5亿千瓦时。 </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="宋体">　　<strong>（二）部分电力项目建设不协调、个别项目规划未落实 </strong></font></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　一是电网与电源规划建设不协调。部分电源项目因送出工程滞后无法及时上网发电，“缺电”和“窝电”并存，弃水、资源错置、配置效率低下时常发生。二是跨区输电线路与受电区域电网项目建设不同步。大功率跨区输电线路需要配套建设或改造受电区域的潮流疏散通道，但目前华东电网建设仍存在“送得进、疏散难”的现象，直接影响了华东电网部分机组运行经济性。三是个别电力项目一直未按国家要求纳入建设计划。如川渝电网500kV第三联络通道至今未开工建设。四是部分电网建设重输电轻配电和农网，存在单线单变供电、供电半径过长问题；部分电网无功补偿配置不均衡，无功流动和穿越较大，加上缺乏网损标准和系统潮流优化力度不大，网损难以进一步下降。 </font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　专栏4：四川水电外送通道建设严重滞后水电装机发展 </font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　近几年四川水电装机快速发展，年均增长超过1000万千瓦，而外送通道建设滞后，输送容量不足，造成大量弃水（2014年调峰弃水损失电量超过97亿千瓦时）。 </font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　</font><font style="line-height: 200%; font-size: 12pt"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">专栏5：湖南电网网架结构不能很好适应节能发电调度新要求 </font></font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　湖南电网60万千瓦火电机组大多接入500kV电网，30万千瓦火电机组大多接入220kV电网且处于负荷中心，由于500kV下网变电能力不足和部分输电断面卡口，大机组发电出力经常受限，大小机组发电利用小时倒挂现象时有发生。 </font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　</font><font face="宋体" style="line-height: 200%; font-size: 12pt"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">专栏6：电网建设不协调影响了浙江省火电机组发电负荷率 </font></font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　宾金直流跨区线路与浙福跨省线路建设不协调，宾金直流比浙福跨省线路早半年时间投产，为满足线路输送功率不超稳定限额，浙江电网实际分三片运行并分片预留备用，分区之间旋转备用不能互相支援，2014年7、8月份额外增加备用容量200万千瓦以上，降低浙江火电机组负荷率6.67%。 </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt">　　<strong><font face="宋体">（三）部分计划方式配置资源不合理 </font></strong></font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="宋体">　　一是目前各省年度计划方式分配上网电量，计划制定存在不透明、不公平等问题，没有充分体现高效环保机组年计划利用小时数明显高于其他机组的要求，与节能发电调度要求差距较大。二是国家电网公司以年度计划形式下达跨省跨区电能交易任务，且经常刚性执行，不随供需形势变化，往往造成受电地区火电机组深度调峰或水电弃水。三是市场交易过程中政府干预过多。部分省在发电权交易对象、电量方面存在行政审批，部分省为了保护本省火电企业而限制消纳省外水电。四是现有计划电量体制下, 发电企业从经营策略考虑，为获得潜在增发电量，宁愿机组低负荷挂网运行，也不愿停机备用以提高发电负荷率。</font> </font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　专栏7：部分计划、行政方式影响节能减排 </font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　1. 2014年，湖南省在年度发电计划制定与执行过程中，加入发电计划指标与地方煤挂钩等条件；湖北省对个别发电企业执行差别政策，个别60万千瓦机组年计划发电利用小时高出同类型机组300小时，接近100万千瓦机组年发电利用小时；河南省近三年年度计划电量制定与实际发电偏差大，计划调整频繁（2013年调整9次），对供热机组不能按照“以热定电”原则安排发电计划。 </font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　2.河南省、湖北省发电权交易需要政府有关部门审批后才能实施，特别是河南省发电权交易需要地市级、省级政府有关部门层层审批同意才能执行。 </font></p><p align="left"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">　　3.2014年，四川省政府有关部门要求按照替代方上网电价结算，违反发电权交易相关规定。 </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><strong>　　<font face="宋体">（四）电力调度运行管理有待进一步加强 </font></strong></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　一是电网旋转备用容量安排普遍较大。按照《电力系统技术导则》，旋转备用容量应控制在最大发电负荷的2%—5%。旋转备用率的高低是火电机组负荷率高低的主要决定因素。目前，华中和华东区域各省市的旋转备用率大部分时段超过5%的最高标准。2014年1-9月华中和华东区域最小平均旋转备用率情况见附表一、附表二。二是调度管理机制不完善。调度机构主要关注发电进度平衡，对科学调度、经济调度缺乏足够重视，调度计划编制方式粗放，机组难以按最优方式组合运行。另外，目前大部分调度机构采用“按机组调度”模式，不利于提高机组运行经济性。三是调度机构缺乏经济调度的内在动力和外在压力。厂网分开后，调度机构更关注电网安全稳定运行，加上缺少量化考核机制，调度机构对节能减排和经济运行推动力不足。 </font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt"><strong>　　（五）燃煤机组发电负荷率普遍偏低 </strong></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　2014年以来华东区域用电需求增长趋缓，大量基本不参与调峰的跨区电力送入，为应对调峰压力和保障受电通道失去后的系统安全而大幅增加备用容量，导致燃煤机组发电负荷率较低。2014年1-9月，华东区域各省（市）燃煤机组发电负荷率基本在67.05%-74.92%之间，上海、江苏、浙江和华东直调的公用燃煤机组发电负荷率均较上年同期明显下降，分别下降了8.78％、6.94％、5.29％和5.15％，特别是上海百万级机组的负荷率下降了7.22％。华中区域近几年受旋转备用容量安排过大影响，燃煤机组发电负荷率普遍偏低。2014年1-9月，华中区域各省（市）燃煤机组发电负荷率基本在63.21%-73.24%之间。2014年华中和华东区域公用燃煤电厂发电负荷率情况见附表三、附表四。 </font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt"><strong>　　三、监管意见 </strong></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt"><strong>　　（一）有关电力企业和电力调度机构应认真贯彻执行国家能源政策，充分挖掘节能减排潜力，完善相关规章制度 </strong></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　一是有关电网企业要严格落实国家规划，按要求推进川渝电网500kV第三通道建设。二是电网企业要积极改善电网结构，重点增加500kV下网变电容量，减少下网卡口，为大机组多发电、水电消纳创造条件。同时加大配电网、农网建设投入，降低电网损耗。三是调度机构要进一步加强电网稳定控制措施，优化运行方式，充分利用现有输变电设施，提高重要断面输送能力，合理控制旋转备用容量，探索“按厂调度”的可行性。四是调度机构要充分发挥大电网优势，加强电网调度的协调，促进备用容量省间共享、资源（特别是可再生能源）大范围配置和优化利用。五是调度机构应推进经济优化调度量化考核机制的建立、完善，完善相关评价指标，如负荷预测准确率、旋转备用率、发电负荷率、网损考核等指标，落实考核责任。六是有关发电企业要转变观念，从服务于国家政策的角度做好企业内部管理工作，鼓励下属发电企业跨集团开展发电权交易和配合做好优化调度工作。 </font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt"><strong>　　（二）完善节能发电调度配套措施，进一步发挥市场配置资源作用 </strong></font></p><p align="left"><font face="宋体" style="line-height: 200%; font-size: 12pt">　　节能发电调度试点省份应落实试点相关工作要求，抓紧出台经济补偿办法，减少行政对节能发电调度的干预，保障试点工作正常开展。非试点地区应进一步发挥市场在资源配置中的作用，在确保电力系统安全稳定运行和可靠供电的前提下，鼓励发电企业、电网企业和电力用户协商确定年度合同电量，推动发电企业之间按照市场原则开展发电权交易。 </font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="宋体">　<strong>　（三）优化跨省区电力分配，完善跨省区辅助服务补偿 </strong></font></font></p><p align="left"><font style="line-height: 200%; font-size: 12pt"><font face="宋体">　　建议根据受电省市经济社会发展、电网规模和电力供需形势的新变化，建立有关各方之间协调协商机制，优化调整大型水电站跨省区电力分配方案和调度方式，提高跨省区送电计划制定和执行的灵活性、适应性，实现水资源利用最大化。结合区外来电规划，合理控制区内火电项目核准节奏。加快推进跨省区送电辅助服务补偿机制建立和辅助服务市场建设，鼓励通过市场机制促进清洁能源消纳，减少水火、送受双方矛盾。放开跨省区交易上网电价限制，试点跨省区电力交易峰谷电价改革，推进跨省区交易市场化运作。</font> </font></p></span><p align="left" class="MsoNormal" style="layout-grid-mode: char"><font style="line-height: 200%"><font style="font-size: 12pt">　　<b style="line-height: 200%; font-size: 12pt"><span style="line-height: 200%; font-family: 仿宋_GB2312; font-size: 12pt">&nbsp;&nbsp;&nbsp; 附表一：<span lang="EN-US" style="line-height: 200%; font-size: 12pt">2014</span>年<span lang="EN-US" style="line-height: 200%; font-size: 12pt">1-9</span>月华中区域最小平均旋转备用率情况（单位：<span lang="EN-US" style="line-height: 200%; font-size: 12pt">%</span>）</span></b></font></font></p><p align="left" class="MsoNormal" style="layout-grid-mode: char"><font style="line-height: 200%"><font style="font-size: 12pt"><b style="line-height: 200%; font-size: 12pt"><span style="line-height: 200%; font-family: 仿宋_GB2312; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></b></font></font></p><p align="left" class="MsoNormal" style="layout-grid-mode: char"><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020150612324840880291.png" src="./W020150612324840880291.png" /></p><p align="left" class="MsoNormal" style="layout-grid-mode: char"><font style="line-height: 200%; font-size: 12pt"><b>&nbsp;</b></font></p><p align="left" class="MsoNormal" style="layout-grid-mode: char">&nbsp;</p><p align="left">&nbsp;</p><p align="left" class="MsoNormal" style="layout-grid-mode: char"><b>&nbsp;</b></p><p align="left" class="MsoNormal" style="layout-grid-mode: char"><b><span style="font-family: 仿宋_GB2312; font-size: 12pt">&nbsp;&nbsp;&nbsp; 附表二：<span lang="EN-US">2014</span>年<span lang="EN-US">1-9</span>月华东区域最小平均旋转备用率情况（单位：<span lang="EN-US">%</span>）</span></b></p><p align="left" class="MsoNormal" style="text-indent: 18.65pt; layout-grid-mode: char"><b>&nbsp;</b></p><div align="left"><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020150612323055826224.png" src="./W020150612323055826224.png" /></div><div align="left">&nbsp;</div><p align="left" class="MsoNormal">&nbsp;</p><p align="left" class="MsoNormal"><span style="font-family: 仿宋_GB2312; font-size: 12pt"><font face="宋体">&nbsp;&nbsp; </font><strong>附表三：<span lang="EN-US">2014</span>年<span lang="EN-US">1-9</span>月华中区域公用燃煤电厂发电负荷率情况（单位：<span lang="EN-US">%</span>）</strong></span></p><p align="left" class="MsoNormal" style="text-indent: 32.25pt"><b>&nbsp;</b></p><div align="left"><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020150612323055835878.png" src="./W020150612323055835878.png" /></div><p align="left" class="MsoNormal" style="text-indent: 17.7pt; layout-grid-mode: char">&nbsp;</p><p align="left" class="MsoNormal"><span style="font-family: 仿宋_GB2312; font-size: 12pt"><font face="宋体">&nbsp;&nbsp;&nbsp; </font><strong>附表四：<span lang="EN-US">2014</span>年<span lang="EN-US">1-9</span>月华东区域公用燃煤电厂发电负荷率情况（单位：<span lang="EN-US">%</span>）</strong></span></p><p align="left" class="MsoNormal">&nbsp;</p><div align="left"><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020150612323055838795.png" src="./W020150612323055838795.png" /></div><p class="MsoNormal" style="layout-grid-mode: char">&nbsp;</p><p>&nbsp;</p><p align="justify" class="MsoNormal" style="layout-grid-mode: char">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p></div></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

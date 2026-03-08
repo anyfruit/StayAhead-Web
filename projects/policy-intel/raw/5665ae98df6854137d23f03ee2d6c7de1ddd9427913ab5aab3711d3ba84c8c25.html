@@ -1,0 +1,264 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310675867.13.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.1310675867"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局关于进一步加强海上风电项目安全风险防控相关工作的通知" />
+<meta name="PubDate" content="2022-11-11 21:13:33" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局关于进一步加强海上风电项目安全风险防控相关工作的通知---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局关于进一步加强海上风电项目安全风险防控相关工作的通知
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2022-11-11
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center" align="center"><strong><font style="FONT-SIZE: 16pt" size="1">国家能源局关于进一步加强海上风电项目</font></strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong><font style="FONT-SIZE: 16pt" size="1">安全风险防控相关工作的通知</font></strong></p>
+<p style="TEXT-ALIGN: center" align="center"></p>
+<p style="TEXT-ALIGN: center" align="center">　　<font face="楷体">国能发安全〔2022〕97号</font></p>
+<p></p>
+<p><span>　　天津市、河北省、辽宁省、上海市、江苏省、浙江省、福建省、山东省、广东省、广西壮族自治区、海南省发展改革委、能源局，华北、东北、华东、南方能源监管局，山东、浙江、江苏、福建能源监管办，全国电力安委会有关企业成员单位：</span></p>
+<p>　  为贯彻落实《国务院安委会办公室 自然资源部 交通运输部 国务院国资委 国家能源局关于加强海上风电项目安全风险防控工作的意见》（安委办〔2022〕9号，以下简称《意见》），促进海上风电安全可持续发展，现就电力行业加强海上风电项目安全风险防控有关事项通知如下。</p>
+<p>　　<strong>一、严格落实企业主体责任</strong></p>
+<p>　　（一）海上风电项目的业主单位是安全生产责任主体，应履行以下责任：</p>
+<p>　　1. 依法依规办理项目核准、许可等相关手续。</p>
+<p>　　2. 建立健全安全生产组织管理、投入保障、风险管控、隐患排查治理、应急处置等机制。</p>
+<p>　　3. 加强对海上风电项目参建及运维单位的组织、协调和监督，并加强与海事、应急、能源等有关部门以及国家能源局有关派出机构的衔接。</p>
+<p>　　4. 对勘察、设计、施工、安装调试、监理、运维、船舶运营等单位的资质进行审核，与相关单位签订安全生产协议，督促其落实各项安全保障措施。</p>
+<p>　　5. 主要负责人和安全生产管理人员应具备与海上风电建设施工、运行维护相适应的安全生产知识和管理能力。</p>
+<p>　　6. 法律法规规定的其他安全生产责任。</p>
+<p>　　（二）海上风电项目的勘察、设计、设备制造、施工、安装调试、监理、监造、运维、船舶运营等单位，依法依规承担相应的安全生产责任。</p>
+<p>　　（三）电网企业应落实电网安全生产主体责任，加强海上风电项目的接入、运行监测等涉网安全管理，保障电网运行安全。</p>
+<p>　　<strong>二、加强施工安全管理</strong></p>
+<p>　　（四）海上风电项目的施工单位，应当在作业前取得施工所在地海事机构的许可，并按要求做好安全保障。</p>
+<p>　　（五）海上风电作业人员，应按规定持有《海上设施工作人员海上交通安全技能培训合格证明》或相应等效的培训合格证，参加内部安全教育及培训，确保出海前熟悉作业区域的气象海况、工况条件和安全要求等。</p>
+<p>　　（六）海上风电项目的各参建单位，应建立出海人员动态管理台账，业主单位应当建立总台账，对出海作业各类人员（船员、海上风电作业人员、临时性出海人员）进行动态管理。</p>
+<p>　　（七）海上风电项目的安全设施，必须与主体工程同时设计、同时施工、同时投入生产和使用。</p>
+<p>　　（八）海上风电项目的参建单位，应加强地质勘测工作，重点防范因地质勘测不准确造成溜桩、穿刺等导致作业船舶或海上设施失稳。</p>
+<p>　　（九）海上风电项目的施工单位，应科学制定施工方案，根据作业需要应开展船舶稳性、系泊、强度、压载作业、插拔桩、船舶载荷工况、风浪载荷等相关计算。</p>
+<p>　　（十）海上风电项目的施工单位，应加强重点作业管理，沉桩作业应落实防溜桩工作措施，吊装作业应明确吊装系数，确保起重机、起吊点、吊梁、索具合格，海缆敷设作业应落实警戒及防止走锚措施。</p>
+<p>　　（十一）海上风电项目的施工单位，应明确船机设备管理的责任部门或责任人，建立相应的管理制度，保证船机设备的适用性。</p>
+<p>　　（十二）海上风电项目的施工、运输单位，应建立船舶值守制度，施工过程中船机抛锚期间，应当安排船员值守瞭望，避免船机走锚发生安全事故。</p>
+<p>　　（十三）海上风电项目施工单位，应加强天气和海浪预报管理，根据气象、海浪预报信息，合理安排海上作业窗口期，保障施工安全风险可控。加强与政府相关部门的衔接，按照政府部门发布的各类海上气象预警，及时启动相应的应急预案。</p>
+<p>　　（十四）海上风电项目的业主单位，应按照国家和行业有关规定，科学确定项目合理工期并严格组织实施，严禁擅自压缩合同约定的工期。</p>
+<p>　　（十五）海上风电项目的业主单位，应加强工程质量管控，按规定办理电力建设工程质量监督注册手续。相关电力建设工程质量监督机构应按照国家能源局发布的质量监督检查大纲的要求，认真开展质量监督工作。</p>
+<p>　　<strong>三、加强运维安全管理</strong></p>
+<p>　　（十六）海上风电项目的业主单位和运维单位，应根据场站规模、海洋水文气象特点，编制综合安全管理、人员安全管理、设备设施安全管理、船舶安全管理等各类安全规章制度。</p>
+<p>　　（十七）海上风电运维人员，应当参加海上交通安全技能培训，取得相关培训证明，确保掌握海上救生消防基本知识，熟悉作业区域的气象海况、工况条件和安全要求。</p>
+<p>　　（十八）海上风电项目的业主单位和运维单位，应加强海上运维交通工具的管理，严格船舶调度，明确允许出海和必须返航的气象、水文条件。</p>
+<p>　　（十九）海上风电机组、海缆、升压站等相关一次设备、二次设备经验收合格后方可投运，并定期进行巡视和维护。发现安全隐患，应及时整改，问题严重的应当停产整顿。</p>
+<p>　　（二十）海上风电项目的业主单位和运维单位，应在海上风机基础、升压站、海缆等设备、区域处设置符合国家及行业要求的安全监测仪器，监测不均匀沉降、倾斜、应力应变、腐蚀老化等参数，发现异常情况及时处理。</p>
+<p>　　（二十一）海上风电项目的业主单位和运维单位，应加强动火作业管理，严格执行动火作业审批制度；应按照国家、行业有关规定在海上升压站、风电机组机舱和塔架等海上设备设施内配备消防设备、设施。</p>
+<p>　　（二十二）海上风电项目的业主单位和运维单位，应在海上升压站、风电机组、船舶内配备符合国家、行业相关标准规范要求的逃生与救生设备，定期进行检验检测，并组织培训和演练。</p>
+<p>　　（二十三）海上风电项目的业主单位和运维单位，应依法依规明确电力设施保护范围，采取有效措施确保电力设施安全，必要时应利用信息化手段进行自动监视监测。</p>
+<p>　　（二十四）海上风电项目的业主单位，应与地方政府以及渔业、海事等主管部门建立协调联动机制，做好海上风电场区渔船、运输船只的安全管理，有效防范设备和人身伤亡事故的发生。</p>
+<p>　　<strong>四、加强涉网安全管理</strong></p>
+<p>　　（二十五）海上风电场设备的参数选择、涉网保护和自动装置的配置和整定等，应与所接入电网相协调，性能应满足电力系统安全稳定运行要求。</p>
+<p>　　（二十六）海上风电场应具备一次调频能力、快速调压能力，且满足相关标准要求。</p>
+<p>　　（二十七）海上风电场的风电机组及无功补偿设备的电压和频率耐受能力原则上应与同步发电机组的电压和频率耐受能力一致。</p>
+<p>　　（二十八）新能源并网发电比重较高地区的海上风电场应根据接入电网的需求，提供必要的惯量与短路容量支撑。</p>
+<p>　　（二十九）海上风电场应按国家、行业标准要求开展并网测试与仿真模型准确性评价工作，确保模型参数准确性。当海上风电场发生容量变更、设备改造、软件升级、参数修改和控制逻辑变更等影响并网测试和仿真建模结果的，应重新测试和评价。</p>
+<p>　　（三十）海上风电场应按照电力监控系统安全防护等相关规定开展电力监控系统安全防护工作。</p>
+<p>　　（三十一）海上风电场应严格执行电力调度机构的调度指令。未经调度机构同意，不得擅自改变电力调度管辖范围内设备的状态。发生风电机组大面积脱网时，应立即向电力调度机构报告，未经允许不得擅自并网。</p>
+<p>　　<strong>五、加强应急管理</strong></p>
+<p>　　（三十二）海上风电项目的业主单位，应建立海上风电项目应急管理体系，组织施工、运维单位针对海上突发事件的性质、特点制定各类安全事故应急预案，加强培训并定期组织演练。</p>
+<p>　　（三十三）海上风电项目的业主单位，应与地方政府及有关部门建立协调联动机制，确保应急工作有效实施。施工、运维单位宜与相邻施工、运维单位签订应急救援互助协议，提高应急处置效率。</p>
+<p>　　（三十四）海上风电项目的施工、运维单位，应加强应急队伍建设和应急物资装备的配备及管理。</p>
+<p>　　（三十五）发生突发事件时，海上风电项目的业主单位应及时启动应急响应，按照相关规定向海事、应急、能源以及国家能源局派出机构等有关部门报告，并配合做好应急救援、事故调查等工作。</p>
+<p>　　<strong>六、加强监督管理</strong></p>
+<p>　　（三十六）地方各级能源管理部门和国家能源局有关派出机构要严格按照《意见》要求，落实海上风电安全监督管理职责，并加强与海事、应急等相关部门的协调联动，形成工作合力，不断提升海上风电项目的安全生产水平。</p>
+<p></p>
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: right" align="right">　　国家能源局</p>
+<p style="TEXT-ALIGN: right" align="right">　　2022年11月4日</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310675867</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310675867")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310675867" border="0" /></noscript></div>   </body>
+</html>

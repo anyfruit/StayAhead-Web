@@ -1,0 +1,24 @@
+状态,任务名,频率,时间(EST),模型,发送到Topic,Topic名称,说明
+✅启用,liepin-chat-watch,每30分钟,全天,claude-3-5-haiku,topic:168,小猪求职,监控猎聘未读消息 有新消息才通知
+✅启用,daytime-breaking-news-patrol-v2,每30分钟,8AM-11PM,gpt-5.2,topic:180,每日大事件,突发新闻巡逻 无事不发
+✅启用,news-mini-update,每天5次,1/5/13/17/21点,claude-haiku-4-5,topic:180,每日大事件,三板块各1条小更新
+✅启用,daily-news-digest,每天1次,9:00 AM,claude-sonnet-4-6,topic:180,每日大事件,三板块完整新闻简报
+✅启用,daily-interview-prep,每天1次,10:00 AM,claude-sonnet-4-6,topic:168,小猪求职,点点每日5道面试题（DS/DA/咨询方向）
+✅启用,daily-job-search,每天1次,10:15 AM,（默认）,topic:168,小猪求职,猎聘+Boss搜上海DS/DA岗位推送
+✅启用,weijie-job-search,每天1次,10:15 AM,claude-haiku-4-5,topic:248,Weijie求职,搜上海数据分析/量化岗位（⚠️昨天overloaded）
+✅启用,daily-maintenance-scan-summary,每天1次,10:30 AM,gpt-5.2,topic:1,General,扫描文档变更 有变化才发
+✅启用,weijie-interview-prep,每天1次,10:30 AM,claude-sonnet-4-6,topic:248,Weijie求职,Weijie每日面试题（金融量化方向）（⚠️昨天overloaded）
+✅启用,daily-life-reminder,每天2次,8:00 AM + 10:00 PM,claude-haiku-4-5,topic:191,生活日常,早间/晚间生活提醒（天气+日程）
+✅启用,startup-ideas,每周3次,12:00 PM（周一三五）,claude-sonnet-4-6,topic:190,创业灵感,2-3个创业/赚钱方向推送
+✅启用,self-learning-auto-report,每4小时,全天,claude-sonnet-4-6,topic:762,自主学习,外部学习+发学习报告
+✅启用,daily-pig-report,每天1次,11:00 PM,claude-haiku-4-5,topic:192,迷你猪日报,token用量/费用报告+今日总结
+✅启用,weekly-compress,每周1次,3:00 AM（周日）,claude-haiku-3.5,群根目录,（无topic）,压缩workspace记忆文件 节省token
+✅一次性,buy-water-reminder-fixed,一次性,今天 7:00 PM,（默认）,topic:191,生活日常,买水提醒 触发后自动删除
+✅一次性,2pm提醒解冻鸡翅和虾,一次性,今天 7:00 PM,gpt-5.2,topic:191,生活日常,解冻鸡翅和虾提醒 触发后自动删除
+✅一次性,douyin-reminder-fixed,一次性,明天 1:00 AM,（默认）,topic:191,生活日常,拍抖音提醒 触发后自动删除
+✅一次性,tax-reminder,一次性,2026-07-09 4:00 PM,（默认）,General,（未指定topic）,报税提醒
+❌已禁用,daytime-breaking-news-patrol,每30分钟,8AM-11PM,（旧版）,topic:180,每日大事件,被v2取代
+❌已禁用,hourly-docs-scan-update-ping,每小时,全天,（旧版）,topic:1,General,被daily-maintenance取代
+❌已禁用,self-learning-progress-ping,每4小时,全天,（旧版）,topic:762,自主学习,被self-learning-auto-report取代
+❌已过期,buy-water,一次性,2026-03-02（过期）,（默认）,（未配置）,—,delivery配置错误 已过期
+❌已过期,douyin-reminder,一次性,2026-03-03（过期）,（默认）,（未配置）,—,delivery配置错误 已过期

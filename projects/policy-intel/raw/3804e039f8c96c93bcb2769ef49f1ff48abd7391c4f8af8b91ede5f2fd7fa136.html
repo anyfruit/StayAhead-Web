@@ -1,0 +1,224 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="139675959.11.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11247.139675959"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="2020年10月事故通报" />
+<meta name="PubDate" content="2021-01-18 09:21:58" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+2020年10月事故通报---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2020年10月事故通报
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2021-01-18
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p><strong>　　一、总体情况</strong></p>
+<p>　　2020年10月份，全国发生电力人身伤亡事故3起、死亡3人，同比事故起数持平、死亡人数减少1人。其中，发生电力生产人身伤亡事故3起、死亡3人，同比事故起数持平、死亡人数减少1人；未发生电力建设人身伤亡事故，事故起数、死亡人数同比持平。</p>
+<p>　　10月份，未发生直接经济损失100万元以上的电力设备事故，同比持平。未发生电力安全事件，同比持平。</p>
+<p>　　10月份，全国未发生较大以上电力人身伤亡事故，没有发生电力系统水电站大坝垮坝、漫坝以及对社会造成重大影响的事件。</p>
+<p><strong>　　二、电力人身伤亡事故简况</strong></p>
+<p>　　（一）“10·16”国家电投所属上海吴泾发电有限责任公司触电一般人身伤亡事故</p>
+<p>　　10月16日，国家电投上海电力股份有限公司上海吴泾发电有限责任公司发生一起触电事故，1人死亡。上海吴泾发电有限责任公司3名作业人员在11号机组6千伏11A段开关室进行检修作业时，1名作业人员擅自扩大工作范围，打开带电的备用电源后盖板工作，触电后经抢救无效死亡。</p>
+<p>　　业主单位及法定代表人：上海吴泾发电有限责任公司 卢兴康</p>
+<p>　　业主单位的上级单位及法定代表人：上海电力股份有限公司 胡建东</p>
+<p>　　（二）“10·23”黑龙江南岔热电厂高处坠落一般人身伤亡事故</p>
+<p>　　10月23日，黑龙江伊春市南岔热电厂发生一起人身伤亡事故，1人死亡。南岔热电厂4名检修人员进行8号炉主蒸汽二次门门盖漏水消缺时，在拆解阀门门盖时由于未完全泄压，带蒸汽的热水突然喷出，位于12米平台窗口处的1人为躲闪避险，身体失衡后从敞开的窗户坠落至地面，经抢救无效死亡。</p>
+<p>　　业主单位及安全生产第一责任人：黑龙江伊春市南岔热电厂 王远舟</p>
+<p>　　（三）“10·29”陕西省地方电力（集团）有限公司咸阳供电分公司触电一般人身伤亡事故</p>
+<p>　　10月29日，陕西省地方电力（集团）有限公司咸阳供电分公司发生一起触电事故，1人死亡。陕西省地方电力（集团）有限公司咸阳分公司35千伏安乐变电站进行综合检修，外包单位西安爱尔能源装备有限公司1名作业人员不具备特种作业资质，在35千伏构架上涂刷设备相序漆过程中，误入进线间隔触电死亡。</p>
+<p>　　业主单位及安全生产第一责任人：陕西咸阳供电分公司 刘小军</p>
+<p>　　业主单位的上级单位及法定代表人：陕西省地方电力（集团）有限公司 邹满绪</p>
+<p>　　专业分包单位及法定代表人：西安爱尔能源装备有限公司 刘建刚</p>
+<p><strong>　　三、防范措施</strong></p>
+<p>　　（一）培养作业人员遵章守规的良好行为习惯。电力企业一是要健全安全生产各项规章制度，结合现场实际不断完善“两票”标准票库，确保作业人员有章可循。二是要强化制度的权威性、责任的约束性、考核的严肃性，引导员工按规程作业，开工前再次核对工作任务与实际是否一致，检查安全措施是否到位，对违法违规、目无规程、擅自扩大工作范围的人员要坚持无后果追责、有后果严惩，对于问题屡改屡犯、思想麻痹大意、教训吸取不力的外包人员，要果断清除出场，确保规章制度执行不打折扣。</p>
+<p>　　（二）强化资质资格审核和关键岗位安全教育培训。电力企业一是要创新利用安全大讲堂、制度宣讲、安全竞赛等方式，针对性开展风险辨识、发现问题、解决问题的现场安全管理人员素质提升培训。二是业主单位要狠抓分包单位的安全教育，围绕作业期间危险点和应急处置流程，编制风险告知卡和应急处置卡，增强事故防范意识和应急处置能力。三是要加强资质资格审核。特种作业人员必须持有效证件上岗，特种设备入场必须提交检验合格证明供业主和或监理审核，作业期间加强对入场人员的身份和资格核查，发现套用资质资格和冒名顶替等违规行为要立即停工并严肃处理。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

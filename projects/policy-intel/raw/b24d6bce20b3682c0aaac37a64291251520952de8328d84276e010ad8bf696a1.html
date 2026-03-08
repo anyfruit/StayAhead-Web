@@ -1,0 +1,272 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="139797456.12.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.112119.139797456"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局机关、参公事业单位2021年考试录用公务员面试公告" />
+<meta name="PubDate" content="2021-03-09 17:21:54" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局机关、参公事业单位2021年考试录用公务员面试公告---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局机关、参公事业单位2021年考试录用公务员面试公告
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2021-03-09
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　根据公务员录用工作有关规定，现就2021年国家能源局机关、参公事业单位录用公务员面试有关事宜通知如下：</p>
+<p>　　<strong>一、进入面试人员名单</strong></p>
+<p>　　进入面试人员名单详见附件1。</p>
+<p>　　<strong>二、面试确认</strong></p>
+<p>　　请进入面试的考生于2021年3月11日17:00时前确认是否参加面试，确认方式为电子邮件。要求如下：</p>
+<p>　　1. 发送电子邮件至NYJRSS@163.com进行面试确认。</p>
+<p>　　2. 电子邮件标题统一写成“XXX确认参加国家能源局XX职位面试”，内容见附件2。如网上报名时填报的通讯地址、联系方式等信息发生变化，请在电子邮件中注明。</p>
+<p>　　3. 逾期未确认的，视为自动放弃，不再进入面试程序。</p>
+<p>　　<strong>三、放弃面试的处理</strong></p>
+<p>　　放弃面试的考生请填写《放弃面试资格声明》，详见附件3，经本人签名，于2021年3月11日17:00前传真至010-66037578或发送扫描件至NYJRSS@163.com，并打电话010-63413487、66597366确认。</p>
+<p>　　未在规定时间内填报放弃声明，又因个人原因不参加面试的，视情节将上报中央公务员主管部门记入诚信档案。</p>
+<p>　　<strong>四、资格复审</strong></p>
+<p>　　请考生于3月12日前通过电子邮件将以下材料扫描件或电子版发送到NYJRSS@163.com，接受资格审查：</p>
+<p>　　1. 本人身份证、学生证或工作证。</p>
+<p>　　2. 公共科目笔试准考证。</p>
+<p>　　3. 考试报名登记表（贴好照片，如实、详细填写个人学习、工作经历，时间必须连续，并注明各学习阶段是否在职学习，取得何种学历和学位）。</p>
+<p>　　4. 本（专）科、研究生各阶段学历、学位证书，所报职位要求的外语等级证书、职业资格证书等材料。</p>
+<p>　　5. 报考职位所要求的基层工作经历有关材料。在党政机关、事业单位、国有企业工作过的考生，需提供单位人事部门出具的基层工作经历材料，并注明起止时间和工作地点；在其他经济组织、社会组织等单位工作过的考生，需提供相应劳动合同或缴纳社保材料。</p>
+<p>　　6. 除上述材料外，考生需按照身份类别，提供以下材料：</p>
+<p>　　应届毕业生提供所在学校加盖公章的报名推荐表（须注明培养方式）。</p>
+<p>　　社会在职人员提供所在单位盖章的报名推荐表复印件。现工作单位与报名时填写单位不一致的，还需提供离职有关材料复印件。</p>
+<p>　　留学回国人员提供教育部留学服务中心认证的国外学历学位认证书。</p>
+<p>　　“大学生村干部”项目人员提供由县级及以上组织人事部门出具的服务期满、考核合格的材料；“农村义务教育阶段学校教师特设岗位计划”项目人员提供省级教育部门统一制作，教育部监制的“特岗教师”证书和服务“农村义务教育阶段学校教师特设岗位计划”鉴定表；“三支一扶”计划项目人员提供各省“三支一扶”工作协调管理办公室出具的高校毕业生“三支一扶”服务证书；“大学生志愿服务西部计划”项目人员提供由共青团中央统一制作的服务证和大学生志愿服务西部计划鉴定表；高校毕业生退役士兵提供国防部统一制作的《中国人民解放军士官退出现役证》（或者《中国人民武装警察部队士官退出现役证》）。</p>
+<p>　　以上材料请考生清晰扫描，以“序号+报考职位代码+姓名+文件名称”命名，统一放入“报考职位+姓名”的文件夹内，压缩后发送。考生应对所提供材料的真实性负责，材料不全或主要信息不实，影响资格审查结果的，将取消专业能力测试和面试资格。此外，报考局机关岗位的考生在专业能力测试时将进行现场资格复审，报考资质中心岗位的考生面试时将进行现场资格复审，届时请考生备齐以上材料原件。</p>
+<p>　　<strong>五、面试和专业能力测试</strong></p>
+<p>　　专业能力测试和面试将采取现场方式进行。</p>
+<p>　　（一）专业能力测试</p>
+<p>　　报考局机关职位的考生全部进行专业能力笔试测试，报考资质中心业务二处、业务三处职位的考生不进行专业能力测试。参加专业能力测试的考生请于2021年3月23日下午到测试地点报到。</p>
+<p>　　专业能力测试或面试时，所有考生须携带资格复审要求的所有材料原件，以备查核；另带本人近期2寸免冠蓝底渐变彩照2张（请在照片背面用签字笔或钢笔写上本人姓名）。</p>
+<p>　　（二）面试安排</p>
+<p>　　1. 3月24日上午</p>
+<p>　　报考综合司综合处（党组工作办公室）、督办处，石油天然气司基础设施处、勘探开发处，新能源和可再生能源司农村能源处、水能处一级主任科员及以下职位的考生进行面试。</p>
+<p>　　2. 3月24日下午</p>
+<p>　　报考资质中心业务二处、业务三处一级主任科员及以下职位的考生进行面试。</p>
+<p>　　（三）时间和地点</p>
+<p>　　1. 时间</p>
+<p>　　专业能力测试于3月23日下午14:30开始，请各位考生于下午14:00前入闱封闭。</p>
+<p>　　面试于3月24日上午8:30、下午14:30分别开始，请各位考生于当日上午8:00，下午14:00前分别入闱封闭。</p>
+<p>　　2. 地点</p>
+<p>　　专业能力测试和面试候考室：中国职工之家A座4层第25会议室（北京市西城区真武庙路1号），未在入闱封闭时间前进入候考室的考生，取消考试资格。</p>
+<p>　　<strong>六、体检和考察</strong></p>
+<p>　　（一）体检和考察人选的确定</p>
+<p>　　参加面试人数与录用计划数比例达到3:1及以上的，面试后按综合成绩从高到低的顺序1:1确定体检和考察人选；比例低于3:1的，考生面试成绩应达到80分的面试合格分数线，方可进入体检和考察。</p>
+<p>　　（二）体检</p>
+<p>　　体检于面试后进行，具体时间、地点另行通知，相关费用由国家能源局承担。</p>
+<p>　　（三）综合成绩计算方式</p>
+<p>　　局机关职位：综合成绩=（笔试总成绩÷2）×50% + 面试成绩×35%+专业能力测试成绩×15%</p>
+<p>　　资质中心职位：综合成绩=（笔试总成绩÷2）×50% + 面试成绩×50%</p>
+<p>　　<strong>七、注意事项</strong></p>
+<p>　　1.专业能力测试和面试时，所有考生须携带准考证和身份证。</p>
+<p>　　2. 根据新冠肺炎疫情防控工作有关要求，参加面试的考生报到时需提供健康码和考前7天内核酸检测结果。考生请提前自备口罩，自觉接受体温检测。凡有可疑症状或者异常情况的考生，不再参加现场面试，另行安排。</p>
+<p>　　上述疫情防控要求，随北京市疫情防控政策变化动态调整，如有其它要求另行通知。</p>
+<p>　　3.请进入面试的考生，提前准备，做好个人防护，以免影响面试日程安排。</p>
+<p>　　4.请考生严格遵守公务员面试相关规定，诚信应考，杜绝一切作弊行为。如有作弊行为，一经发现查实，坚决取消录用资格，并记入考生诚信档案，追究相应法律责任。</p>
+<p>　　联系方式：010-63413487，66597366</p>
+<p>　　010-66037578（传真）</p>
+<p>　　欢迎各位考生对我们的工作进行监督。</p>
+<p> </p>
+<p></p>
+<p>    <a title="" href="../../139797456_17339915793231n.docx" target="_blank" gbkurl="/attachement/2/docx/20241212/139797456_1733991579323.docx"><font color="blue">1. 面试分数线及进入面试人员名单</font></a></p>
+<p>　　<a href="../../139797456_16152811503981n.docx" target="_blank"><font color="blue">2. 面试确认内容（样式）</font></a></p>
+<p>　　<a href="../../139797456_16152811683271n.docx" target="_blank"><font color="blue">3. 放弃面试资格声明（样式）</font></a></p>
+<p></p>
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: right" align="right">国家能源局人事司</p>
+<p style="TEXT-ALIGN: right" align="right">2021年3月9日</p>
+<p></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011198021397974561</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011198021397974561")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011198021397974561" border="0" /></noscript></div>   </body>
+</html>

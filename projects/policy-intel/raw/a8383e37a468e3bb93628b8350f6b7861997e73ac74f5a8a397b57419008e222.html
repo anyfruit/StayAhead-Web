@@ -1,0 +1,245 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="139105250.12.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11251.139105250"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="《国家发展改革委 国家能源局关于印发各省级行政区域2020年可再生能源电力消纳责任权重的通知》政策解读" />
+<meta name="PubDate" content="2020-06-01 16:57:55" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+《国家发展改革委 国家能源局关于印发各省级行政区域2020年可再生能源电力消纳责任权重的通知》政策解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+《国家发展改革委 国家能源局关于印发各省级行政区域2020年可再生能源电力消纳责任权重的通知》政策解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2020-06-01
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　国家发展改革委、国家能源局近日联合印发了《<a href="http://www.nea.gov.cn/2020-06/01/c_139105253.htm" target="_blank"><font color="blue">关于各省级行政区域2020年可再生能源电力消纳责任权重的通知</font></a>》（发改能源〔2020〕767号）（以下简称《通知》），现从文件出台的背景、内容等方面进行解读。</p>
+<p></p>
+<p>　<strong>　一、《通知》出台的背景</strong></p>
+<p></p>
+<p>　　为深入贯彻习近平总书记“四个革命、一个合作”能源安全新战略，加快构建清洁低碳、安全高效的能源体系，促进可再生能源开发和消纳利用，2019年5月，国家发展改革委、国家能源局联合印发《关于建立健全可再生能源电力消纳保障机制的通知》（发改能源〔2019〕807号，以下简称807号文），提出建立健全可再生能源电力消纳保障机制，对各省级行政区域设定可再生能源电力消纳责任权重，自2020年起全面进行监测评价和正式考核。今年是正式实施可再生能源电力消纳保障机制的第一年，意义重大。</p>
+<p></p>
+<p>　　807号文明确，国家能源主管部门要根据可再生能源电力发展及消纳情况，正式下达2020年可再生能源电力消纳责任权重。2020年5月6日，国家能源局印发《关于2019年度全国可再生能源电力发展监测评价的通报》，公布了各省（区、市）可再生能源发展及消纳情况。在此基础上，国家能源局组织各省级能源主管部门会同各派出机构，以及电网企业，对2020年各省（区、市）可再生能源电力消纳责任权重进行了研究测算，并达成一致意见，具备正式下达条件。</p>
+<p></p>
+<p>　<strong>　二、消纳责任权重测算的原则</strong></p>
+<p></p>
+<p>　　为推动机制平稳顺利实施，综合考虑新冠肺炎疫情影响，我们设定消纳责任权重主要遵循以下原则：</p>
+<p></p>
+<p>　　一是确保实现非化石能源占比目标。这是我们设定可再生能源电力消纳责任权重的基本前提。</p>
+<p></p>
+<p>　　二是促进消纳责任权重逐年提升。2020年最低非水可再生能源电力消纳责任权重应不低于2019年实际完成情况，或不低于807号文明确的2019年消纳责任权重。</p>
+<p></p>
+<p>　　三是做到松紧适度、留有余地。在确保完成全国非化石能源消费占比目标的前提下，依据各省（区、市）全社会用电量、可再生能源生产和消纳量，以及净输出、净输入可再生能源电量，合理确定各地消纳责任权重，既引导各地权重逐年提升，也不盲目加码，确保可再生能源电力消纳保障机制平稳有序实施。</p>
+<p></p>
+<p>　<strong>　三、《通知》的主要内容</strong></p>
+<p></p>
+<p>　　《通知》明确了各省（区、市）2020年可再生能源电力消纳总量责任权重、非水电责任权重的最低值和激励值，西藏以可再生能源为主，807号文明确不予考核。</p>
+<p></p>
+<p>　　从全国情况看，10个省（区、市）的最低总量消纳责任权重超过30%，9个省（区、市）最低非水电消纳责任权重超过15%。与2019年实际完成情况相比，东中部省份最低非水电消纳责任权重同比增幅超过“三北”地区，有利于促进新能源跨省跨区消纳。同时，浙江、四川、宁夏、甘肃和青海等5个国家清洁能源示范省（区）的最低非水电消纳责任权重适当提高，以更好地发挥引领示范作用。</p>
+<p></p>
+<p>　　按此消纳责任权重测算评估，预计2020年可再生能源电力消费占比将达到28.2%、非水电消费占比将达到10.8%，分别比2019年增长0.3和0.7个百分点，能够支撑2020年非化石能源消费占比目标的完成。</p>
+<p></p>
+<p>　　另外，《通知》还进一步明确了各省级能源主管部门、各电网企业和国家能源局各派出机构的职责任务，确保消纳责任权重落到实处。</p>
+<p></p>
+<p>　<strong>　四、下一步工作落实</strong></p>
+<p></p>
+<p>　　《通知》印发后，国家发展改革委、国家能源局将进一步协调各省抓好消纳责任权重落实。</p>
+<p></p>
+<p>　　一是加强信息监测。按月监测各省级行政区域可再生能源电力建设进展及消纳利用水平，按季跟踪电网企业调度、交易机构落实中长期电力交易情况，及时准确掌握各省级行政区域可再生能源电力消纳责任权重执行情况。</p>
+<p></p>
+<p>　　二是开展评估督促。初步计划今年9月组织开展全国可再生能源电力消纳责任权重执行情况评估，并根据评估情况，及时督促各省级能源主管部门、各电网企业、国家能源局各派出机构进一步落实2020年可再生能源电力消纳责任，确保可再生能源电力消纳保障机制落实到位。</p>
+<p></p>
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: right" align="right">　　国家能源局综合司</p>
+<p style="TEXT-ALIGN: right" align="right"></p>
+<p style="TEXT-ALIGN: right" align="right">　　2020年6月1日</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局综合司关于开展全国电力行业春节、两会保电安全督查的通知 国能综安全〔2017〕12号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局综合司关于开展全国电力行业春节、两会保电安全督查的通知 国能综安全〔2017〕12号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2017-00003 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2017-01-10 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020170113563119635856.jpg" OLDSRC="W020170113563119635856.jpg" /></font></p><p align="center"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020170113563119645384.png" OLDSRC="W020170113563119645384.png" /></p><p align="right"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">国能综安全〔2017〕12号</font><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </font></p><p><font style="font-size: 15pt; line-height: 200%"><strong style="font-size: 15pt">特 急 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong style="font-size: 18pt">国家能源局综合司关于开展全国电力行业 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong style="font-size: 18pt">春节、两会保电安全督查的通知 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">各派出能源监管机构： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　为督促电力企业落实安全生产主体责任，保障2017年春节和“两会”期间电力安全供应和系统可靠运行，决定在全国电力行业部署保电安全督查工作。有关事宜通知如下: </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　一、时间安排 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　2017年1月11日至2月20日 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　二、督查内容 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　（一）保春节和“两会”期间电力安全稳定供应工作情况。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　1．保电安全组织体系建立情况； </font></p><p><font style="font-size: 12pt; line-height: 200%">　　2．保电工作措施、方案建立和落实情况； </font></p><p><font style="font-size: 12pt; line-height: 200%">　　3．保电风险防控和隐患排查治理双重预防机制落实情况； </font></p><p><font style="font-size: 12pt; line-height: 200%">　　4．重要电力用户、居民用电保障措施落实情况； </font></p><p><font style="font-size: 12pt; line-height: 200%">　　5．保电安全检查开展情况，检查问题整改情况； </font></p><p><font style="font-size: 12pt; line-height: 200%">　　6．保电应急预案及备品、备件等物资准备情况； </font></p><p><font style="font-size: 12pt; line-height: 200%">　　7．保电值班应急值守情况等。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（二）贯彻落实全国电力安全生产电视电话会以及华北、华东、南方等地区电力安全生产工作座谈会和全国电力建设施工安全紧急视频会等会议要求的情况。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（三）贯彻落实《国家能源局综合司关于印发电力安全生产隐患排查治理专项行动方案的通知》、《国家能源局综合司关于扎实做好2017年元旦春节期间安全生产工作的通知》、《国家能源局综合司关于防范雨雪冰冻等灾害性天气切实保障电力可靠供应的通知》、《国家能源局关于开展全国能源领域建设施工安全大检查的通知》和《国家能源局综合司关于深刻汲取事故教训切实做好电力建设安全工作的紧急通知》等文件要求的情况。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　三、督查方式 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　（一）派出能源监管机构督查。各派出能源监管机构协调各省级发改委（能源局）、经信委（厅），对所辖区域电力企业保电安全工作进行督查。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（二）国家能源局抽查。国家能源局将适时对重点区域、重点单位保电安全工作进行抽查。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　四、工作要求 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　（一）高度重视，加强领导。各派出能源监管机构要提高对做好春节、“两会”期间电力安全工作重要性的认识，切实加强领导，周密部署，组织做好所管辖电力企业的安全督查工作。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（二）突出重点，督查到位。各派出能源监管机构要结合本区域特点，细化督查方案，对本区域重要电力企业以及存在较大安全隐患或发生过电力安全生产事故的单位进行重点督查，督促电力企业落实安全生产主体责任。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（三）严格督查，务求实效。各派出能源监管机构对督查发现的隐患，要责令立即整改；针对危及安全生产的重大隐患，要责令立即停工整改；要对隐患整改治理进行跟踪闭环，督促企业消除安全隐患。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（四）协调配合，过程管控。各派出能源监管机构要加强与各省级发改委（能源局）、经信委（厅）的联系沟通，相互配合、密切协作，共同做好保电安全督查工作。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　请各派出能源监管机构于2月25日前将本单位春节、“两会”保电安全督查总结报送国家能源局电力安全监管司。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　联系人：徐冬仓 010-66597306 13810752385 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　邮箱：fdsafety@163.com </font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">　国家能源局综合司&nbsp;&nbsp; </font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">2017年1月10日&nbsp;&nbsp;&nbsp; </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

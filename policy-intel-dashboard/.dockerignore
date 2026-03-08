@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+data/
+.env
+*.log
+*.sh
+seed_data.py
+fill_missing_content.py
+fix_missing_dates.py
+cleanup_noise.py
+import_*.py
+rebuild_fts.py
+tag_items.py

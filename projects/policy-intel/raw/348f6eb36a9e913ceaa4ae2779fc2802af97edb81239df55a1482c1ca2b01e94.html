@@ -1,0 +1,139 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head><meta name="source" content="新华网"> <meta name="publishdate" content="2025-11-07"> <meta name="contentid" content="202511072f6a64db41264fb6b2f1597356211d6d"> <meta name="subject" content=""> <meta name="catalogs" content="01009005000"> <meta name="author" content=""> <meta name="publishedtype" content="1"> <meta name="filetype" content="0"> <meta name="pagetype" content="1"> <meta name="templateId" content="b5427b58c834414690d6e6f7dca0826e"> <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> <meta name="SiteName" content="国家能源局"> <meta name="SiteDomain" content="www.nea.gov.cn"> <meta name="SiteIDCode" content="bm62000002号"> <div data="datasource:202511072f6a64db41264fb6b2f1597356211d6d" datatype="content"><meta name="ArticleTitle" content="国家能源局煤炭司负责同志就《关于推进煤炭与新能源融合发展的指导意见》答记者问"></div> <div data="datasource:202511072f6a64db41264fb6b2f1597356211d6d" datatype="content"><meta name="PubDate" content="2025-11-07 17:00:35"></div> <div data="datasource:202511072f6a64db41264fb6b2f1597356211d6d" datatype="content"><meta name="ContentSource" content="国家能源局"></div> <meta name="description" content="国家能源网"> <meta name="keywords" content="国家能源网"> <title data="datasource:202511072f6a64db41264fb6b2f1597356211d6d" datatype="content">
+            国家能源局煤炭司负责同志就《关于推进煤炭与新能源融合发展的指导意见》答记者问---国家能源局
+        </title> <link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet"> <link href="http://www.nea.gov.cn/detail/css/cb_videoPlayer.css" rel="stylesheet"> <script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script> <script language="javascript">
+        $(document).ready(function () {
+
+            var lefttmp = new Image();
+            lefttmp.src = "http://www.xinhuanet.com/photo/static/arr_left.cur";
+            var righttmp = new Image();
+            righttmp.src = "http://www.xinhuanet.com/photo/static/arr_right.cur";
+            leng = $("a", $("#div_currpage")).length;
+
+            if (leng != 0)
+            //curr里有a标签==稿件不止一页
+            {
+
+                //看一共有多少个a标签
+                leng = leng - 1;
+                var nextLin = $("a", $("#div_currpage"))[leng].href; //对于多页的情况，取得下一页的地址
+                var oneword = location.href + "#";
+                if (nextLin == oneword) {
+                    leng = leng - 1;
+                    nextLin = $("a", $("#div_currpage"))[leng].href;
+                }
+                var currurl = location
+                    .href; //当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+
+                var underpd = currurl.substring(currurl.indexOf("c_") + 2, currurl.indexOf(".htm"));
+                if (underpd.indexOf("_") == -1) {
+
+                    prevLink = location.href; //如果是文章首页，则左键仍是替换到本页面
+                    nextLink = $("a", $("#div_currpage"))[0].href; //下一页的赋值
+                    setTimeout("window.opener=null;window.location.href='" + nextLink + "'", 60000); //30秒跳转到下一页
+                } else
+                //是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+                {
+                    //当前页分页号判断
+                    var currnum = currurl.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlineindex = currurl.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    //下一页的分页号
+                    var nextnum = nextLin.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlinenext = nextLin.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length - 1;
+
+                    var temp = currurl.substring(underlineindex, currnum); //当前页的分页号
+                    var nexttemp = nextLin.substring(underlinenext, nextnum); //最后a标签的分页号
+                    var boolx = parseInt(temp, 10) > parseInt(nexttemp, 10);
+
+                    if ((boolx) || (undernum == 1)) //末页
+
+                    {
+
+                        if ($("img", $("a", $("#content"))).length == 0) //没有带链接的图片
+
+                        {
+                            prevLink = nextLin;
+                            if (undernum == 1) {
+                                nextLink = nextLin;
+                            } else {
+                                nextLink = prevLink.substr(0, (prevLink.lastIndexOf("_"))) + ".htm";
+                            }
+                            setTimeout("window.opener=null;window.location.href='" + nextLink + "'",
+                                60000); //30秒跳转到下一页
+                        } else //末页正文图片有链接
+                        {
+                            prevLink = nextLin;
+                            nextLink = $("a", $("#content"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        }
+
+                    } else //不是末页
+                    {
+
+                        prevLink = $("a", $("#div_currpage"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        nextLink = nextLin; //把正文最后一个带链接的链接地址赋给下一页
+                    }
+
+                }
+            } else
+            //只有一页
+            {
+                prevLink = location.href;
+                nextLink = location.href;
+            }
+
+            document.onkeydown = pageEvent;
+
+            function pageEvent(evt) {
+                evt = evt || window.event;
+                var key = evt.which || evt.keyCode;
+                if (key == 37) location = prevLink;
+                if (key == 39) location = nextLink;
+            };
+
+            var lefturl = prevLink;
+            var righturl = nextLink;
+            var imgurl = righturl;
+
+            $("#content img").each(function () {
+                var width = $(this).width();
+                var thisImage = $(this);
+                //alert("01");
+                $(thisImage)[0].onmousemove = function () {
+
+                    if (event.offsetX < width / 2) {
+
+                        this.style.cursor = 'url(' + lefttmp.src + '),auto';
+                        imgurl = lefturl;
+                    } else {
+
+                        this.style.cursor = 'url(' + righttmp.src + '),auto';
+                        imgurl = righturl;
+                    }
+
+                }
+
+                $(thisImage)[0].onmouseup = function () {
+                    top.location = imgurl;
+
+                }
+            });
+
+        });
+    </script></head> <body><script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script> <div class="main-colum"><div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> &gt; 正文</div> <div class="channel-page"><div class="article-title" data="datasource:202511072f6a64db41264fb6b2f1597356211d6d" datatype="content"><div class="hr_10"></div> <div class="titles">
+                        国家能源局煤炭司负责同志就《关于推进煤炭与新能源融合发展的指导意见》答记者问
+                    </div> <div class="hr_10"></div> <span class="times">
+                        发布时间：2025-11-07
+                    </span> <span class="author">
+                        来源：国家能源局
+                    </span> <span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span> <div class="arrow"></div></div> <div class="article-box"><div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div id="detail" data="datasource:202511072f6a64db41264fb6b2f1597356211d6d" datatype="content"><div class="article-content"><span id="detailContent"><p>&emsp;&emsp;近日，国家能源局出台了《<span style="color: #000080;"><a style="color: #000080;" href="https://www.nea.gov.cn/20251107/8b990f43dc774fc88c643614205e383d/c.html">关于推进煤炭与新能源融合发展的指导意见</a></span>》（国能发煤炭〔2025〕89号，以下简称《指导意见》）。为做好《指导意见》的贯彻落实，记者采访了国家能源局煤炭司有关负责同志。</p><p><strong>&emsp;&emsp;问：《指导意见》出台的背景是什么？</strong></p><p>&emsp;&emsp;答：党中央、国务院高度重视煤炭绿色低碳转型和可持续发展。今年7月，习近平总书记在山西考察时强调，要抓好能源转型、产业升级和适度多元发展，着眼于高水平打造我国重要能源原材料基地，配套发展风电、光伏发电、氢能等能源，构建新型能源体系。2024年，国家发展改革委、国家能源局等部门印发的《关于加强煤炭清洁高效利用的意见》，对加快煤炭矿区新能源资源开发利用提出明确要求。</p><p>&emsp;&emsp;近年来，有关产煤省区、煤矿企业深入贯彻党中央、国务院决策部署，积极探索利用采煤沉陷区、工业场地等矿区空间资源大力发展新能源，培育新产业新业态，对增强清洁能源供应、推动行业绿色转型发展发挥了示范引领作用，积累了一些有益经验。为引导煤炭行业顺应能源发展大势，因地制宜加快清洁能源发展，国家能源局研究出台了《指导意见》，系统性提出了煤炭与新能源融合的主要应用场景和重点发展方向，推动构建传统能源与新能源协调发展新格局。</p><p><strong>&emsp;&emsp;问：《指导意见》总体要求是什么？</strong></p><p>&emsp;&emsp;答：《指导意见》坚持以习近平新时代中国特色社会主义思想为指导，深入贯彻党的二十大和二十届历次全会精神，完整准确全面贯彻新发展理念，深入践行能源安全新战略，以绿色低碳为方向，以科技创新为动力，依托煤炭矿区资源要素大力发展新能源，有序实施矿区清洁能源替代，推动煤炭产业链延伸发展，建立完善煤炭与新能源融合发展机制，促进煤炭行业绿色转型和可持续发展。《指导意见》提出，到“十五五”末，煤炭与新能源融合发展取得显著成效，煤炭矿区光伏风电产业发展模式基本成熟，电能替代和新能源渗透率大幅提高，建设一批清洁低碳矿区，煤炭行业绿色发展动能进一步增强。</p><p><strong>&emsp;&emsp;问：《指导意见》提出了哪些重点任务？</strong></p><p>&emsp;&emsp;《指导意见》结合矿区资源条件和上下游产业链情况，聚焦煤炭生产及辅助等关键环节，多维度推进煤炭与新能源融合发展，提出了七项重点任务。</p><p>&emsp;&emsp;一是加快发展矿区光伏风电产业。有效盘活矿区土地资源，加快推进光伏电站建设，鼓励具备条件的产煤地区规划建设大型光伏基地，创新“光伏+”多元业态发展模式，提升新能源规模化开发水平。在风力资源充沛的矿区及周边区域，有序推进集中式、分散式风电开发。</p><p>&emsp;&emsp;二是积极推动矿区用能清洁替代。加快煤炭生产重点环节电气化改造，推进矿区运输设备新能源替代，支持矿区建设充换电站、加氢站，鼓励建设“光储充放”多功能综合一体站。因地制宜推广先进锅炉，降低矿区自用煤消耗。</p><p>&emsp;&emsp;三是稳步推进矿区可再生能源供暖制冷。推动矿区地热能规模化开发利用，发展分布式太阳能供热供暖，加大矿井乏风余热利用、煤矿瓦斯氧化供热等应用力度，为井筒保温及地面生产、生活提供热源需求。探索矿区可再生能源制冷技术创新应用，有效治理井下高温热害。</p><p>&emsp;&emsp;四是创新矿区绿色能源开发利用方式。鼓励矿区建设智能微电网，有序开展绿电直连，鼓励参与绿证绿电交易，提高矿区绿色电力使用比例。大力推进矿区节能降碳改造，建设一批高效低碳零碳典型厂区园区，降低矿区碳排放水平。</p><p>&emsp;&emsp;五是推动煤炭产业链延伸与新能源发展协同互促。积极支持煤炭企业加大清洁高效火电、新能源等产业投资开发力度，逐步向综合能源生产服务商转型。鼓励煤炭企业开发碳基特种燃料、煤基生物可降解材料等创新型产品，打造煤基产业链绿色发展新亮点。</p><p>&emsp;&emsp;六是加强科技创新和人才培育。积极开展煤炭与新能源融合发展基础理论研究和关键技术研发，形成以低碳化为导向的煤基科技成果转化模式。加大煤炭企业新能源领域人才培养力度，培养一批专业型、复合型人才。</p><p>&emsp;&emsp;七是加大政策协同支持力度。将煤炭与新能源融合发展纳入“十五五”相关能源规划，支持地方用好中央预算内资金、碳减排支持工具等政策。鼓励矿区分布式新能源项目直接参与或以聚合模式参与电力市场。</p><p><strong>&emsp;&emsp;问：如何抓好《指导意见》落实？</strong></p><p>&emsp;&emsp;《指导意见》要求，省级能源主管部门细化完善政策措施，强化工作督促指导，加强先进技术和管理模式交流互鉴，推动各项任务扎实落地；重点煤炭企业结合矿区实际，研究编制煤炭与新能源融合发展实施方案，提出产业发展方向和重点任务，加快推进重点项目落地实施，打造一批特色典型案例。下一步，国家能源局将强化行业统筹，会同有关部门加强指导协调和跟踪评估，完善支持政策和标准体系，研究协调解决工作推进中的重大问题，推动煤炭与新能源融合实现高质量发展。</p></span></div></div> <div class="back-top"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div> <div class="article-other"><div class="hr_10"></div> <div class="hr_10"></div> <div class="clear"></div></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div></div> <script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/detail/js/pager.js"></script> <script src="http://www.nea.gov.cn/detail/js/cb-video.js"></script> <script>
+        $(function () {
+            /* 分页调用 */
+            parsePagingFun({
+                // preText: 'prev',//上一页
+                // nextText: 'next',//下一页
+                id: 'detailContent', //正文分页id
+                num: 8 //显示页码数个数
+            })
+
+        })
+    </script><script src="//imgs.news.cn/webdig/xinhua_webdig.js" language="javascript" type="text/javascript" async></script></body></html>

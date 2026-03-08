@@ -1,0 +1,18 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      - database_url=sqlite:////data/stayahead.db
+      - storage_root=/data/storage
+      - cors_origins=*
+    volumes:
+      - ./data:/data
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "5173:80"

@@ -1,0 +1,287 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310769844.12.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.116011.1310769844"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="《关于组织开展“千乡万村驭风行动”的通知》政策解读" />
+<meta name="PubDate" content="2024-04-01 19:34:23" />
+<meta name="ContentSource" content="国家发展改革委" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+《关于组织开展“千乡万村驭风行动”的通知》政策解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+《关于组织开展“千乡万村驭风行动”的通知》政策解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2024-04-01
+</span>
+<span class="author">
+来源：国家发展改革委
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>
+<p><font color="black"><span><span>　　近日，国家发展改革委、国家能源局、农业农村部联合印发</span></span></font><font color="black"><span><a title="" href="http://zfxxgk.nea.gov.cn/2024-03/25/c_1310769840.htm" target="_blank"><font color="blue">《关于组织开展“千乡万村驭风行动”的通知》</font></a></span></font><font color="black"><span><span>（以下简称《通知》），有关情况如下。</span></span></font></p>
+<p><font color="black"> </font></p>
+<font color="black"><strong>　　一、组织开展“千乡万村驭风行动”的背景</strong></font>
+<p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　2024年1月，《中共中央、国务院关于学习运用“千村示范、万村整治”工程经验 有力有效推进乡村全面振兴的意见》（中发〔2024〕1号）明确要求，推动农村分布式新能源发展。2021年10月，国家发展改革委、国家能源局等9部门联合印发《“十四五”可再生能源发展规划》明确提出，实施“千乡万村驭风行动”。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　为推动实施“千乡万村驭风行动”，2022年以来，国家能源局会同有关部门组织行业协会和智库机构在深入调研的基础上，结合我国风电产业发展和农村情况，研究提出了实施方案，广泛征求了各省级能源主管部门、各电网企业、各风电设备制造企业和开发企业等意见。2024年3月，国家发展改革委、国家能源局、农业农村部三部门联合印发《通知》，共同组织实施。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　<strong>二、组织开展“千乡万村驭风行动”具有重要现实意义</strong></font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　在农村地区充分利用风能资源和零散闲置非耕地，组织开展“千乡万村驭风行动”，将有力推动风电就地就近开发利用，有效促进农村可再生能源高质量发展，具有重要的现实意义。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　一是开辟风电发展新的增长极。当前我国风电以“三北”地区规模化开发为主，随着低风速发电技术逐步成熟，中东南部地区就地就近开发风电日益具备可行性和经济性。如每年选择具备条件的1000个村进行试点开发，按每村装机2万千瓦测算，年可新增风电装机2000万千瓦，新增投资约1000亿元，既能为风电发展打开新的市场空间，也能更好发挥促发展、扩投资、稳增长的作用。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　二是推动农村能源革命的重要抓手。实施“千乡万村驭风行动”，推动农村地区风电发展，与农村分布式光伏、生物质发电等实现多能互补、深度融合，有助于调整农村能源结构，推动农村能源革命，助力落实碳达峰碳中和目标。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　三是助力乡村振兴的重要载体。支持各类投资主体与当地村集体按“村企合作”模式共同开展风电项目开发建设，支持村集体依法通过土地使用权作价入股等方式共享风电项目收益，并提供相应就业岗位，从而拓宽村集体和农民增收致富渠道，使风电发展真正惠及“三农”，赋能乡村振兴。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　<strong>三、实施“千乡万村驭风行动”的基本原则</strong></font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　组织开展“千乡万村驭风行动”与农村生产生活密切相关，为有序推动实施，需坚持以下原则。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　一是因地制宜、统筹谋划。以各地农村风能资源和零散空闲土地资源为基础，决不能占用永久基本农田，统筹经济社会发展、生态环境保护、电网承载力和生产运行安全，宜建则建，试点先行。条件成熟一个就实施一个，不搞一窝蜂，不一哄而上。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　二是村企合作、惠民利民。在充分尊重农民意愿，切实保障农民利益的前提下，以村为单位，以村企合作为主要形式，充分调动村集体和投资企业双方积极性，既促发展，也惠民生，使风电成为增加村集体收益、助力和美乡村建设的有力支撑。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　三是生态优先、融合发展。在充分保护生态环境的前提下，项目开发与乡村风貌有机结合、与乡村产业深度融合，形成协调发展的共赢格局。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　<strong>　四、明确责任分工，稳妥实施“千乡万村驭风行动”</strong></font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　“千乡万村驭风行动”涉及面广，需要各级能源主管部门、农业农村主管部门和电网企业、风电投资企业等各类市场主体上下联动、分工协作，稳妥有序推进实施。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　一是试点先行。我国各地农村情况各不相同，《通知》明确提出，各省（区、市）先在具备条件的行政村开展试点，根据试点情况总结经验后再适时推广，而不是在全省范围内一下子全面铺开。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　二是统筹推进。各省（区、市）结合实际研究提出本省（区、市）“千乡万村驭风行动”总体方案，明确开发利用规模、重点发展区域、生态环保要求和有关保障措施。各地市根据省级总体方案，按县编制细化实施方案，明确项目场址布局、装机规模、建设安排、土地利用、生态环保和利益分配机制等，并依此组织实施。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　三是村企合作。各类投资主体与村集体按“村企合作”模式，建立产权清晰、责任共担、利益共享的合作机制，共同参与“千乡万村驭风行动”项目开发建设运营。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　四是各方联动。省级及以下能源主管部门会同农业农村部门编制“千乡万村驭风行动”方案；电网企业配合做好方案编制，加强配套电网建设，保障项目并网；风电设备制造企业加强技术创新，提供设备支撑；村集体和投资主体及时将项目收益共享情况报县级农业农村主管部门掌握，切实保障各方合法合理权益。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　<strong>　五、创新推动“千乡万村驭风行动”</strong></font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　“千乡万村驭风行动”不同于常规风电项目开发，需要开拓思路、创新机制，激发各方的积极性与创造性。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　一是优化项目审批。鼓励各地对“千乡万村驭风行动”项目探索试行备案制；对同一个行政村或临近村联合开发的项目，统一办理前期手续；对不涉及水土保持、环境保护、植被恢复、压覆矿产等敏感区域的项目，由投资主体会同村集体出具承诺，相关主管部门出具支持意见，即可依法加快办理相关手续。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　二是创新收益分配机制。村集体提出需求，村企共同推动实施。鼓励依法通过土地使用权入股、设置公益岗位等方式探索形成“共建共享”乡村能源合作新模式，保障集体增收益，村民得实惠。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　三是创新开发应用场景。鼓励“千乡万村驭风行动”风电项目与农村风貌、乡村产业融合，与分布式光伏等其他清洁能源形成乡村多能互补综合能源系统，对实施效果显著的项目，适时纳入村镇新能源微能网示范等可再生能源发展试点示范。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　<strong>六、支持和保障“千乡万村驭风行动”顺利实施</strong></font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　为了更好支持和推进“千乡万村驭风行动”，《通知》立足农村实际，聚焦难点堵点，从多个方面提出了支持措施。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　一是保障项目用地。严格落实国家土地利用政策，在符合国土空间规划，不占用永久基本农田、生态保护红线、自然保护地和国家沙化土地封禁保护区的前提下，因地制宜利用农村零散闲置非耕地建设“千乡万村驭风行动”项目，做到“不与粮争地”，“不违背村民利益”，“不触碰环保红线”。确需占用耕地的，应当依法依规办理用地手续。鼓励创新土地利用机制和利用方式，充分激活农村存量土地资源，对不占压耕地、不改变地表形态、不改变土地用途的用地，探索以租赁等方式获得。鼓励推广使用节地技术和模式，尽可能减少占地面积，降低对地表形态和耕作层的影响，节约集约使用土地。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　二是保障并网消纳。“千乡万村驭风行动”项目由电网企业实施保障性并网，以就近就地消纳为主，上网电价按照并网当年新能源上网电价政策执行，保障项目稳定合理的收益水平。鼓励参与市场化交易，市场交易电量不参与辅助服务费用分摊。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　三是营造良好市场环境。充分发挥市场配置资源的决定性作用，不得以配套产业、变相收取资源费等名义增加不合理投资成本，营造公平、公开的市场环境。鼓励和支持民营企业和民营资本积极参与“千乡万村驭风行动”风电项目开发建设。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　四是加强金融支持。落实绿色金融和乡村振兴金融政策，创新投融资方式，在融资、贷款等方面进一步加大对“千乡万村驭风行动”风电项目的支持力度。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　<strong>七、严格做好生态环境保护工作</strong></font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　实施“千乡万村驭风行动”必须在保护生态环境、节约集约利用资源的前提下，促进风电开发与乡村风貌有机结合，助力宜居宜业和美乡村建设。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　一是各省（区、市）编制“千乡万村驭风行动”总体方案，以及各地市制定细化实施方案，均要强调生态环保要求。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　二是依法开展环境影响评价，根据“千乡万村驭风行动”项目的应用场景特点，周密制定环境保护和水土保持方案，在满足风电通用技术标准和生态环境保护要求的基础上，重点关注项目对周边生产、生活、生态可能带来的影响。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　三是在项目开发中，鼓励采用适宜乡村环境的节地型、低噪声、高效率、智能化的风电机组和技术，提高安全防护要求。注意规避噪声对居民区的影响，注意鸟类等生态保护，与周边环境形成和谐共生格局。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　四是发电企业要按照《关于促进退役风电、光伏设备循环利用的指导意见》《风电场改造升级和退役管理办法》等相关文件规定，做好风电设施退役后固废回收处理工作，促进退役风电设备循环利用。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　<strong>八、加强对“千乡万村驭风行动”实施情况的监测监管</strong></font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　一是各省级能源主管部门按时将实施情况报送国家能源局和农业农村部，抄送相关国家能源局派出机构，并将具体项目抄送国家可再生能源信息管理中心开展建档立卡。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p style="COLOR: black"><font color="black">　　二是各省级能源主管部门、农业农村部门和国家能源局派出机构加强项目监管，落实信息公开，充分发挥社会监督作用，切实保障各方合法合理权益。</font></p>
+<p style="COLOR: black"><font color="black"> </font></p>
+<p><font color="black">　　三是实施过程中，县级农业农村主管部门及时了解和掌握项目收益分配落实情况，切实发挥</font>项目收益在壮大村集体经济和助力乡村振兴中的作用。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310769844</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310769844")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310769844" border="0" /></noscript></div>   </body>
+</html>

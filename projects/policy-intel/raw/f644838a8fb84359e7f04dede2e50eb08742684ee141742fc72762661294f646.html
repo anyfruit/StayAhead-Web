@@ -1,0 +1,139 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head><meta name="source" content="新华网"> <meta name="publishdate" content="2025-06-09"> <meta name="contentid" content="2025060904e28d8b17234b4fb4a87a2833d283b8"> <meta name="subject" content=""> <meta name="catalogs" content="01009005000"> <meta name="author" content=""> <meta name="publishedtype" content="1"> <meta name="filetype" content="0"> <meta name="pagetype" content="1"> <meta name="templateId" content="b5427b58c834414690d6e6f7dca0826e"> <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> <meta name="SiteName" content="国家能源局"> <meta name="SiteDomain" content="www.nea.gov.cn"> <meta name="SiteIDCode" content="bm62000002号"> <div data="datasource:2025060904e28d8b17234b4fb4a87a2833d283b8" datatype="content"><meta name="ArticleTitle" content="政策解读丨满足企业绿色用能需求，促进新能源就地消纳"></div> <div data="datasource:2025060904e28d8b17234b4fb4a87a2833d283b8" datatype="content"><meta name="PubDate" content="2025-06-09 18:04:44"></div> <div data="datasource:2025060904e28d8b17234b4fb4a87a2833d283b8" datatype="content"><meta name="ContentSource" content="国家能源局"></div> <meta name="description" content="国家能源网"> <meta name="keywords" content="国家能源网"> <title data="datasource:2025060904e28d8b17234b4fb4a87a2833d283b8" datatype="content">
+            政策解读丨满足企业绿色用能需求，促进新能源就地消纳---国家能源局
+        </title> <link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet"> <link href="http://www.nea.gov.cn/detail/css/cb_videoPlayer.css" rel="stylesheet"> <script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script> <script language="javascript">
+        $(document).ready(function () {
+
+            var lefttmp = new Image();
+            lefttmp.src = "http://www.xinhuanet.com/photo/static/arr_left.cur";
+            var righttmp = new Image();
+            righttmp.src = "http://www.xinhuanet.com/photo/static/arr_right.cur";
+            leng = $("a", $("#div_currpage")).length;
+
+            if (leng != 0)
+            //curr里有a标签==稿件不止一页
+            {
+
+                //看一共有多少个a标签
+                leng = leng - 1;
+                var nextLin = $("a", $("#div_currpage"))[leng].href; //对于多页的情况，取得下一页的地址
+                var oneword = location.href + "#";
+                if (nextLin == oneword) {
+                    leng = leng - 1;
+                    nextLin = $("a", $("#div_currpage"))[leng].href;
+                }
+                var currurl = location
+                    .href; //当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+
+                var underpd = currurl.substring(currurl.indexOf("c_") + 2, currurl.indexOf(".htm"));
+                if (underpd.indexOf("_") == -1) {
+
+                    prevLink = location.href; //如果是文章首页，则左键仍是替换到本页面
+                    nextLink = $("a", $("#div_currpage"))[0].href; //下一页的赋值
+                    setTimeout("window.opener=null;window.location.href='" + nextLink + "'", 60000); //30秒跳转到下一页
+                } else
+                //是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+                {
+                    //当前页分页号判断
+                    var currnum = currurl.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlineindex = currurl.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    //下一页的分页号
+                    var nextnum = nextLin.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlinenext = nextLin.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length - 1;
+
+                    var temp = currurl.substring(underlineindex, currnum); //当前页的分页号
+                    var nexttemp = nextLin.substring(underlinenext, nextnum); //最后a标签的分页号
+                    var boolx = parseInt(temp, 10) > parseInt(nexttemp, 10);
+
+                    if ((boolx) || (undernum == 1)) //末页
+
+                    {
+
+                        if ($("img", $("a", $("#content"))).length == 0) //没有带链接的图片
+
+                        {
+                            prevLink = nextLin;
+                            if (undernum == 1) {
+                                nextLink = nextLin;
+                            } else {
+                                nextLink = prevLink.substr(0, (prevLink.lastIndexOf("_"))) + ".htm";
+                            }
+                            setTimeout("window.opener=null;window.location.href='" + nextLink + "'",
+                                60000); //30秒跳转到下一页
+                        } else //末页正文图片有链接
+                        {
+                            prevLink = nextLin;
+                            nextLink = $("a", $("#content"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        }
+
+                    } else //不是末页
+                    {
+
+                        prevLink = $("a", $("#div_currpage"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        nextLink = nextLin; //把正文最后一个带链接的链接地址赋给下一页
+                    }
+
+                }
+            } else
+            //只有一页
+            {
+                prevLink = location.href;
+                nextLink = location.href;
+            }
+
+            document.onkeydown = pageEvent;
+
+            function pageEvent(evt) {
+                evt = evt || window.event;
+                var key = evt.which || evt.keyCode;
+                if (key == 37) location = prevLink;
+                if (key == 39) location = nextLink;
+            };
+
+            var lefturl = prevLink;
+            var righturl = nextLink;
+            var imgurl = righturl;
+
+            $("#content img").each(function () {
+                var width = $(this).width();
+                var thisImage = $(this);
+                //alert("01");
+                $(thisImage)[0].onmousemove = function () {
+
+                    if (event.offsetX < width / 2) {
+
+                        this.style.cursor = 'url(' + lefttmp.src + '),auto';
+                        imgurl = lefturl;
+                    } else {
+
+                        this.style.cursor = 'url(' + righttmp.src + '),auto';
+                        imgurl = righturl;
+                    }
+
+                }
+
+                $(thisImage)[0].onmouseup = function () {
+                    top.location = imgurl;
+
+                }
+            });
+
+        });
+    </script></head> <body><script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script> <div class="main-colum"><div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> &gt; 正文</div> <div class="channel-page"><div class="article-title" data="datasource:2025060904e28d8b17234b4fb4a87a2833d283b8" datatype="content"><div class="hr_10"></div> <div class="titles">
+                        政策解读丨满足企业绿色用能需求，促进新能源就地消纳
+                    </div> <div class="hr_10"></div> <span class="times">
+                        发布时间：2025-06-09
+                    </span> <span class="author">
+                        来源：国家能源局
+                    </span> <span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span> <div class="arrow"></div></div> <div class="article-box"><div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div id="detail" data="datasource:2025060904e28d8b17234b4fb4a87a2833d283b8" datatype="content"><div class="article-content"><span id="detailContent"><p style="text-align: center;"><strong>满足企业绿色用能需求，促进新能源就地消纳</strong></p><p>&emsp;&emsp;为贯彻落实党中央、国务院关于加快绿色低碳发展和构建新型电力系统的决策部署，国家发展改革委、国家能源局近日发布《关于有序推动绿电直连发展有关事项的通知》，培育绿色制造国际竞争优势，提升新能源就近消纳能力。当前，我国绿电直连仍处于探索阶段，江苏等省份已经开始针对电池企业展开实践，全国对创新新能源消纳形式需求迫切，《通知》出台恰逢其时，针对性强、可操作性强，将为全国新能源发展注入新的动力。</p><p><strong>&emsp;&emsp;一、政策出台背景</strong></p><p>&emsp;&emsp;近年来，重点企业特别是出口型企业对绿色电力的直接采购需求显著增长。其动力主要来自国际，欧盟已率先启动碳边境调节机制（CBAM）和电池法案，对本土和海外企业实行等同的碳排放监管，2026年开始正式实施。我国大电网平均碳排放因子较高，产品进入欧盟需要按碳排放量购买CBAM证书，支付“碳税”。此外，越来越多的跨国企业、头部企业对供应链企业提出绿电使用要求，比如特斯拉已要求供应商限期内实现全过程100%绿电生产，否则5年内不予采购。鉴于欧盟对欧盟内外类似绿证的协议绿电认可度均不高，绿电直连成为大家都认可的一种物理连接直接提供绿电的方式。</p><p>&emsp;&emsp;另一方面，近年来我国新能源规模快速增长，传统依赖大电网的新能源消纳模式已难以完全适应当前风光高比例接入电力系统的需求。今年一季度，我国风电光伏发电合计新增装机7433万千瓦，累计装机达到14.82亿千瓦，首次超过火电装机。新能源装机的跃升极大推动了能源转型，但也给大电网安全运行和电力稳定供应带来挑战。相较于德国跨国（省间）平衡、平衡社区和再调度机制三级平衡方式，我国很多省份只有省级（区域级）电力调度中心一级平衡，全部消纳压力由电网企业承担。因此需发展源网荷储一体化、智能微电网以及绿电直连等低一层级的新能源就地消纳新模式，减轻大电网的压力。绿电直连有助于降低网损、提高源荷匹配度，激励用户主动提升用能灵活性、分担系统调节压力。</p><p>&emsp;&emsp;但当前绿电直连落地面临很多政策盲区和体制机制障碍。例如存量负荷能不能建设绿电直连、多余电力能不能上网、自发自用比例是多少、专线由谁建设、输配电价怎么缴纳、电力市场如何参与、关口计量如何设置等一系列操作问题，困扰着绿电直连项目的落地实施，亟需明确。</p><p><strong>&emsp;&emsp;二、《通知》明确了绿电直连的概念和原则</strong></p><p>&emsp;&emsp;《通知》首次对“绿电直连”概念进行了明确界定。指风电、太阳能、生物质能等新能源发电项目通过专用线路直接向单一终端用户供电，实现物理直供与电量溯源的模式。相比于以往绿证交易或中长期合同交易中的协议绿电，绿电直连突出电源与负荷在物理路径上的一一对应。需要注意的是绿电直连只能点对点，目前还无法实现点对网，即建设绿电专网给园区的众多企业提供绿电。</p><p>&emsp;&emsp;《通知》注重与分布式光伏等政策的衔接。《分布式光伏发电开发建设管理办法（2025版）》提出“大型工商业分布式光伏原则上应全部自发自用，接入用户侧电网或者通过专线向用户供电”，分布式光伏自发自用本质上也是一种绿电直连，但不用建设专线，避免了很多麻烦。《通知》与分布式光伏政策进行了区分，指出“直连电源为分布式光伏的，按照《分布式光伏发电开发建设管理办法》等政策执行”。</p><p>&emsp;&emsp;《通知》明确省级能源主管部门的统筹责任。在规划部分强调由省级能源主管部门负责统筹规划，推动绿电直连纳入地方能源电力与国土空间布局，确保电源、负荷、线路的协调配置；在组织保障部分要求省级能源主管部门细化要求、做好项目管理和运行监测工作，充分体现了项目规划建设和监管以省为主的思路。</p><p>&emsp;&emsp;<strong>三、《通知》明确了绿电直连的规划建设模式</strong></p><p>&emsp;&emsp;《通知》对绿电直连规划建设模式作出了明确规定，回答了长期以来行业内关注的多个关键问题。一是存量负荷和增量负荷都可以参与绿电直连。与源网荷储要求增量负荷不同，《通知》允许增量和存量负荷参与，一方面是考虑存量企业也有绿电需求，另一方面可充分利用企业自备电厂等调节资源为电力系统服务。二是电源与线路的投资建设不允许电网企业参与。与江苏版绿电直连政策允许电网投建线路相比，《通知》提出绿电直连项目原则上以负荷侧企业为主导，发电企业或第三方也可参与建设或合作投资，电网企业不参与项目开发。此举打破了传统电网主导的接入模式，为多元市场主体参与创造了制度空间。三是现货市场连续运行地区余电可以上网。与源网荷储不允许反送电不同，《通知》明确现货市场连续运行地区可采取自发自用为主，余电上网为辅的方式，现货市场未连续运行地区则不允许向公共电网反送，这一规定突出了现货市场的优势，与国家能源局推动现货市场建设的总思路相符。</p><p>&emsp;&emsp;<strong>四、《通知》规定了绿电直连的运行模式</strong></p><p>&emsp;&emsp;并网型绿电直连电源接受电网调度但自主权较大。《通知》要求并网型电源按接入等级和容量接受相应调度管理，但除影响安全的突发情况外，调度机构不干预项目正常运行曲线，赋予极大自主权，但也保留了紧急时刻的备用手段。明确绿电与公共电网责任边界。企业按申报容量获得电网供电保障，超出部分由企业自负风险与费用，确保负荷申报真实、运行责任明晰。这一机制有利于促使用能企业科学评估并网能力，合理配置储能和可调负荷资源，主动提升系统调节能力。鼓励提升整体调节能力。要求绿电直连项目通过配储能、挖潜负荷等方式减小系统调节压力。为了提出更明确的要求，《通知》提出项目在规划阶段应明确负荷峰谷差控制目标，不在消纳困难时段向电网反送电，要求更具有可操作性。</p><p>&emsp;&emsp;<strong>五、《通知》明确了绿电直连交易与价格政策</strong></p><p>&emsp;&emsp;作为整体参与电力市场交易。绿电直连并非游离于市场之外的特权供电，而是可作为智能微电网或虚拟电厂等参与电力市场的新型经营主体。这与国家推动电力市场化发展的总体思路一脉相承。缴纳输配电价和基金附加等过网费用。《通知》要求绿电直连项目应按国务院价格、财政主管部门相关规定缴纳输配电费、系统运行费用、政策性交叉补贴、政府性基金及附加等费用，各地不得违反国家规定减免有关费用，公平承担经济责任。特别强调规范电能计量。为了实现绿电直连部分电费的准确收取，防范以绿电直连名义规避监管，《通知》除了要求在项目接入点设置计量装置外，还要求在内部发电、厂用电、自发自用、储能等关口安装计量表，确保电量真实、结算准确，严禁绕越计量。</p><p>&emsp;&emsp;通过市场化机制和政策的设计，绿电直连交易将形成三方共赢局面：用户获得稳定的清洁电力可免除碳税；发电企业获得新的直连消纳渠道并体现了绿色价值；而电网企业通过输配电价保障了自身收益不受大的冲击。这是兼容并包的精准施策，也是本政策的最大亮点。</p><p>&emsp;&emsp;总的来看，《通知》出台深入贯彻落实了习近平总书记在民营企业座谈会上的重要讲话精神，为出口型制造业提供了切实可行的降碳路径，也为新能源开创了新的就近消纳模式。《通知》系统回应了绿电直连项目规划、投资建设、运行调度、市场交易与价格机制等关键环节的操作难题，形成了较为完整、可复制的制度框架。作为新型电力系统建设的重要组成部分，绿电直连的规范化发展也将为源网荷储协同、智能微电网等新模式提供有益借鉴，推动我国绿色用能体系更加高效、安全与可持续。（国家电投经济技术研究院战情所负责人 裴善鹏）</p></span></div></div> <div class="back-top"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div> <div class="article-other"><div class="hr_10"></div> <div class="hr_10"></div> <div class="clear"></div></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div></div> <script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/detail/js/pager.js"></script> <script src="http://www.nea.gov.cn/detail/js/cb-video.js"></script> <script>
+        $(function () {
+            /* 分页调用 */
+            parsePagingFun({
+                // preText: 'prev',//上一页
+                // nextText: 'next',//下一页
+                id: 'detailContent', //正文分页id
+                num: 8 //显示页码数个数
+            })
+
+        })
+    </script><script src="//imgs.news.cn/webdig/xinhua_webdig.js" language="javascript" type="text/javascript" async></script></body></html>

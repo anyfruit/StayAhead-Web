@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310654076.13.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.1310654076"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="深化“放管服”改革 加强全链条监管——《国家能源局关于进一步加强电力业务资质许可监管有关事项的通知》解读" />
+<meta name="PubDate" content="2022-08-19 18:57:29" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+深化“放管服”改革 加强全链条监管——《国家能源局关于进一步加强电力业务资质许可监管有关事项的通知》解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+深化“放管服”改革 加强全链条监管——《国家能源局关于进一步加强电力业务资质许可监管有关事项的通知》解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2022-08-19
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　为进一步强化电力业务资质许可监管，国家能源局于近日印发 <a href="http://zfxxgk.nea.gov.cn/2022-08/19/c_1310654069.htm" target="_blank"><font color="blue">《国家能源局关于进一步加强电力业务资质许可监管有关事项的通知》</font></a>（以下简称《通知》）。现就《通知》出台背景、意义及主要内容等解读如下。</p>
+<p>　　一、出台背景</p>
+<p>　　随着“放管服”改革和优化营商环境工作的深入推进，党中央、国务院对数字政府建设、提升“互联网+政务服务”水平提出了更高要求。国家能源局深化“放管服”改革，全面实行电力业务资质许可告知承诺制，同时，不断优化完善资质和信用信息系统（以下简称系统）功能，为加强资质许可“互联网＋”全链条监管提供坚实技术支撑。</p>
+<p>　　为了全面掌握电力业务资质许可告知承诺制的实施情况，今年3月，国家能源局组织开展了相关调研，系统总结告知承诺制阶段性工作成效，深入分析工作中遇到的新情况、新问题，并提出下一步工作措施。针对日常监管及本次调研中发现的薄弱环节和有关问题，需要进一步完善许可监管制度，筑牢底线、防范风险，努力做到“放得下、管得住、服务好”，让企业真正享受到改革红利，不断提升获得感和满意度。</p>
+<p>　　二、编制依据及意义</p>
+<p>　　根据《优化营商环境条例》《国务院关于加强和规范事中事后监管的指导意见》以及资质许可管理有关规定要求，结合许可工作实际，编制印发《通知》。</p>
+<p>　　一是有利于进一步贯彻落实“放管服”改革精神，不断优化营商环境。通过持续完善许可监管制度体系，扎牢制度的篱笆，不断提高许可监管的精准性和有效性，通过“管得更好”支撑“放得更开更活”。</p>
+<p>　　二是有利于进一步提升“互联网+”监管水平。通过明确许可监管过程中依托系统开展的重点工作，进一步提升资质许可“互联网+”监管水平，以公正监管促进公平竞争，更大激发市场主体活力。</p>
+<p>　　三是有利于进一步完善资质许可管理工作。通过明确健全全链条监管机制、推动信用与监管深度融合、强化闭环监督管理等工作要求，落实规范资质许可咨询服务工作，强化许可事中事后监管等重点任务，不断提升资质许可管理工作质量。</p>
+<p>　　三、主要内容</p>
+<p>　　《通知》共3部分10项具体内容，涵盖了资质许可“互联网+”监管五个重点环节，融合了信用监管三项具体举措，强化了闭环监督两个工作要求，进一步健全了资质许可事前事中事后全链条监管机制。</p>
+<p>　　一是依托“互联网+”手段，深化资质许可全链条监管。要求派出机构及时做好系统相关数据的录入、核实、更新工作，不断夯实信息数据基础；通过系统互联互通、网络核验功能，严把事前审查关口；通过系统事中事后核查功能，全面落实告知承诺制全覆盖核查；通过系统双随机抽查、持证企业问题库等功能，精准开展信用分级分类监管；持续跟踪企业许可条件保持情况，定期对存在相关问题的持证企业进行监督，进一步防范化解风险，增强监管实效。</p>
+<p>　　二是融合信用措施，提升资质许可监管效能。要求派出机构依法进行问题查处，加大对各类不实承诺、以隐瞒或欺骗手段骗取许可等违法违规问题查处力度；按照能源行业市场主体信用行为清单等要求，规范界定失信行为并实施失信惩戒；认真做好信用修复和异议处理，及时回应相关市场主体合理诉求，推动能源信用与监管深度融合。</p>
+<p>　　三是加强闭环监督，优化资质许可服务质量。要求派出机构切实强化日常工作监督，充分发挥行政许可工作监督检查小组作用，积极落实问题整改，有效弥补工作短板；严格遵守许可标准化规范要求，注重用好许可“好差评”工作机制，实名差评回访率应达到100%；全面实现许可办理“一次不用跑”，进一步提升许可服务水平。</p>
+<p>　　同时，《通知》明确资质中心要进一步加强对各派出机构的监督指导，围绕健全制度体系、优化系统功能、完善监督机制等方面持续发力、协同促进，助力能源行业高质量发展。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310654076</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310654076")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310654076" border="0" /></noscript></div>   </body>
+</html>

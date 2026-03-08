@@ -1,0 +1,899 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="135475574.11.3.0"/><meta name="pageid" content="11200.1157.0.0.1117575.0.0.0.0.0.11322.135475574"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="2016年5月12398能源监管热线投诉举报处理情况通报" />
+<meta name="PubDate" content="2016-06-29 15:35:36" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+2016年5月12398能源监管热线投诉举报处理情况通报---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2016年5月12398能源监管热线投诉举报处理情况通报
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2016-06-29
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p></p>
+<p>    为了保护能源投资者、经营者、使用者的合法权益，维护能源市场秩序，依法履行监管职责，国家能源局积极畅通投诉举报渠道，切实发挥12398（含12398电话、传真、电子邮件等）能源监管投诉举报热线的作用，认真受理能源监管投诉举报，定期公布投诉举报的处理情况。现将2016年5月份12398能源监管投诉举报处理情况通报如下：</p>
+<p>    一、基本情况</p>
+<p>    （一）收到有效信息情况</p>
+<p>    2016年5月，国家能源局12398能源监管热线（以下简称12398热线）共收到有效信息2391件，环比减少3.24%。</p>
+<p>    按诉求性质分类，投诉98件，占4.10%；举报15件，占0.63%；咨询2160件，占90.34%；表扬、求助、建议等其他方面118件，占4.93%。</p>
+<p>    按反映渠道分类，12398电话2306件，传真7件，电子邮件46件，其他32件。（2016年5月收到有效信息情况见表一）</p>
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 150%; LAYOUT-GRID-MODE: char" align="center"><b><span style="LINE-HEIGHT: 150%; FONT-FAMILY: 宋体; FONT-SIZE: 15pt"><font style="FONT-SIZE: 12pt" size="1">表一<span> 2016</span>年<span>5</span>月收到有效信息情况 </font></span></b><span style="FONT-FAMILY: 宋体; FONT-SIZE: 12pt">单位：件<span></span></span></p>
+<div align="center">
+<table style="BORDER-COLLAPSE: collapse" border="1" cellspacing="0" cellpadding="0" width="575">
+<tbody>
+<tr style="HEIGHT: 18.75pt">
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 121.65pt; PADDING-RIGHT: 5.4pt; HEIGHT: 18.75pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="162">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">反映渠道<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 18.75pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">投诉<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 18.75pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">举报<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 18.75pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">咨询<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 18.75pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">其他<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 18.75pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">小计<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 29.25pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 121.65pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="162">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">12398</span><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">电话<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">66</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">1</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">2122</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">117</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">2306</span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 29.25pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 121.65pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="162">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">传<span><span>    </span></span>真</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">2</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">1</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">4</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">0</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">7</span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 29.25pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 121.65pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="162">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">电子邮件<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">17</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">9</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">19</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">1</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">46</span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 29.25pt">
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 121.65pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="162">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">其<span><span>    </span></span>他</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">13</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">4</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">15</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">0</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">32</span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 29.25pt">
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 121.65pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="162">
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 15pt" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">合<span><span>  </span><span> </span><span> </span></span>计</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">98</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">15</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">2160</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt solid; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">118</span></p>
+</td>
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 61.95pt; PADDING-RIGHT: 5.4pt; HEIGHT: 29.25pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="83">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: black; FONT-SIZE: 12pt">2391</span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div align="center">
+<p style="TEXT-ALIGN: left" align="left">    （二）分类情况</p>
+<p style="TEXT-ALIGN: left" align="left">    5月收到的有效信息中，电力行业类2005件，占83.86%；石油天然气行业类58件，占2.42%；新能源和可再生能源行业类49件，占2.05%；煤炭行业类4件，占0.17%；其他事项275件，占11.50%。</p>
+<p style="TEXT-ALIGN: left" align="left">    投诉举报主要集中在电力行业，共103件。从业务分类情况看，供电服务方面79件，占76.70%；市场准入方面4件，占3.88%；电力安全方面9件，占8.74%；电力交易方面2件，占1.94%；其他事项9件，占8.74%。（2016年5月电力行业有效信息按业务分类情况见表二）</p>
+</div>
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 150%; LAYOUT-GRID-MODE: char" align="center"><b><span style="LINE-HEIGHT: 150%; FONT-FAMILY: 宋体; FONT-SIZE: 15pt"><font style="FONT-SIZE: 12pt" size="1">表二<span><span>  </span>2016</span>年<span>5</span>月主要有效信息按业务分类情况</font> </span></b><span style="LINE-HEIGHT: 150%; FONT-FAMILY: 宋体; FONT-SIZE: 12pt">单位：件</span><b></b></p>
+<div align="center">
+<table style="BORDER-BOTTOM: medium none; BORDER-LEFT: medium none; WIDTH: 607px; BORDER-COLLAPSE: collapse; HEIGHT: 220px; BORDER-TOP: medium none; BORDER-RIGHT: medium none" border="1" cellspacing="0" cellpadding="0" width="607">
+<tbody>
+<tr style="HEIGHT: 25.5pt">
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 30.58%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="30%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">业务类别<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.4%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">投诉<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.84%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">举报<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.92%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">咨询<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.08%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">其他<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 1pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.18%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: black 3pt double; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">小计<span></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 25.5pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 30.58%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="30%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">电力交易<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.4%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">2</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.84%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">0</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.92%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">4</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.08%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">0</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.18%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">6</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 25.5pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 30.58%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="30%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">电力安全<span></span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.4%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">9</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.84%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">0</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.92%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">86</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.08%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">0</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.18%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">95</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 25.5pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 30.58%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="30%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">市场准入<span></span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.4%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">2</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.84%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">2</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.92%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">187</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.08%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">1</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.18%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">192</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 25.5pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 30.58%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="30%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">供电服务<span></span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.4%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">75</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.84%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">4</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.92%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">1262</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.08%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">6</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.18%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">1347</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 25.5pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 30.58%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="30%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">成本价格和收费<span></span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.4%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">0</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.84%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">0</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.92%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">101</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.08%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">0</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.18%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">101</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 25.5pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 30.58%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1.5pt double; PADDING-TOP: 0cm" width="30%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">其他事项<span></span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.4%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">1</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.84%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">8</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.92%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">227</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.08%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">26</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.18%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">262</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 25.5pt">
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: black 3pt double; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 30.58%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 1pt double; PADDING-TOP: 0cm" width="30%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 12pt">合<span><span>   </span></span>计</span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.4%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">89</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.84%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">14</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.92%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">1869</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.08%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">33</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: black 3pt double; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.18%; PADDING-RIGHT: 5.4pt; HEIGHT: 25.5pt; BORDER-TOP: medium none; BORDER-RIGHT: black 3pt double; PADDING-TOP: 0cm" width="14%">
+<p style="TEXT-ALIGN: center" align="center"><span><span style="COLOR: black; FONT-SIZE: 11pt">2005</span></span><span><span style="FONT-FAMILY: 宋体; COLOR: black; FONT-SIZE: 11pt"></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>    （三）区域分布情况</p>
+<p>    各省（自治区、直辖市）按照收到的有效信息数量排序，河北、山东、广东列全国前3位；按照投诉举报数量排序，广东、广西、四川列全国前3位。（2016年5月有效信息及投诉举报排名前3位情况见表三）</p>
+<p style="TEXT-ALIGN: center; LINE-HEIGHT: 150%; MARGIN-TOP: 18pt; LAYOUT-GRID-MODE: char" align="center"><b><span style="LINE-HEIGHT: 150%; FONT-FAMILY: 宋体; FONT-SIZE: 15pt"><font style="FONT-SIZE: 12pt" size="1">表三<span> 2016</span>年<span>5</span>月有效信息与投诉举报排名前<span>3</span>位情况 </font></span></b><span style="FONT-FAMILY: 宋体; FONT-SIZE: 12pt">单位：件<span></span></span></p>
+<div align="center">
+<p align="center"><img style="WIDTH: 628px; HEIGHT: 156px" id="{198D9CC4-7192-4A0B-B855-D45E485F9A27}" title="" border="0" align="center" src="135475574_14671868194901n.png" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+</div>
+<div align="center"> </div>
+<p>    （四）投诉举报办理情况</p>
+<p>    2016年5月共收到投诉举报信息113件，根据国家有关法律法规规定，国家能源局派出机构受理了属于能源监管职责范围的113件，占投诉举报量的100%。</p>
+<p>    截止到2016年5月31日，已办结投诉举报58件，占当月投诉举报受理量的51.33%；完成回访49件，回访率为84.48%，其中满意率为93.88%；剩余55件正在按照相关规定积极办理。</p>
+<p>    针对群众反映的投诉举报事项，国家能源局派出机构严格依据国家有关法律法规及规定，通过立案调查、转有关职责部门等方式，采取行政调解、行政裁决以及责令改正、限期整改、行政处罚等措施严肃处理（2016年5月12398热线部分投诉举报具体处理情况见附件）。</p>
+<p>    二、反映的主要问题</p>
+<p>    群众投诉举报反映的问题主要集中在电力行业，其次是新能源和可再生能源行业、石油天然气行业。</p>
+<p>    电力行业在供电服务、电力安全、市场准入等方面反映的问题包括：一是个别地区频繁停电、停电通知不到位、停电抢修不及时；二是个别农村地区配网设施建设薄弱，局部电压低；三是个别电力设施距离住宅过近，线路破旧老化，存在安全隐患；四是个别企业涉嫌出租、出借承装（修、试）许可证；五是个别施工企业涉嫌违规分包或超资质承揽电力工程等。</p>
+<p>    新能源和可再生能源行业主要反映的问题是个别地区居民分布式光伏发电上网电费结算滞后等。</p>
+<p>    石油天然气行业主要反映的问题是个别加油站工作人员服务态度差、办事效率低等。</p>
+<p></p>
+<p>    附件：2016年5月12398热线部分投诉举报事项具体处理情况</p>
+<p style="TEXT-ALIGN: center" align="center"><strong>2016年5月12398热线部分投诉举报事项具体处理情况</strong></p>
+<p>
+<table style="BORDER-BOTTOM-COLOR: #ffffff; BORDER-TOP-COLOR: #ffffff; WIDTH: 586.447pt; BORDER-COLLAPSE: collapse; HEIGHT: 1745px; BORDER-RIGHT-COLOR: #ffffff; BORDER-LEFT-COLOR: #ffffff" border="1" bordercolorlight="#a0a0a0" bordercolordark="#a0a0a0" align="center">
+<tbody>
+<tr style="HEIGHT: 28.5pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1"><b><span style="FONT-FAMILY: 宋体; FONT-SIZE: 11pt; FONT-WEIGHT: bold">序号</span></b><b></b></font></font></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; FONT-SIZE: 11pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1"><b><span style="FONT-FAMILY: 宋体; FONT-SIZE: 11pt; FONT-WEIGHT: bold">被投诉举报单位</span></b><b></b></font></font></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; FONT-SIZE: 11pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1"><b><span style="FONT-FAMILY: 宋体; FONT-SIZE: 11pt; FONT-WEIGHT: bold">反映事项摘要</span></b><b></b></font></font></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; FONT-SIZE: 11pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1"><b><span style="FONT-FAMILY: 宋体; FONT-SIZE: 11pt; FONT-WEIGHT: bold">处理情况</span></b><b></b></font></font></p>
+</td>
+</tr>
+<tr style="HEIGHT: 42.75pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">1</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><font style="FONT-SIZE: 11pt" size="1"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt">陕西省西安市</font></span><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt">周至县供电分公司</font></span></font></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">陕西省西安市周至县竹峪镇某群众反映，某冷库的供电专线从其耕地通过，因杆距、线路高度不够，线路已经落到树上，曾向供电企业反映，至今未得到解决。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 45pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">2</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">陕西省汉中市南郑县供电分公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">陕西省汉中市南郑县圣水镇某群众反映，因与镇政府在拆迁款问题上存在纠纷，供电企业应镇政府要求对其实施了停电，其认为不合理。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已要求供电公司恢复供电。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 42.75pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">3</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">陕西省咸阳市泾阳县供电分公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">陕西省咸阳市泾阳县兴隆镇群众反映，其自建20千瓦分布式光伏发电，供电企业验收完后以无电表为由，至今未并网。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项部分属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 48.3pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">4</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><font style="FONT-SIZE: 11pt" size="1"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt">陕西省西安市</font></span><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt">供电公司</font></span></font></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">陕西省西安市长安区韦曲街群众反映，其所在村属于总表用户，希望直接抄表到户。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查了解到该村被列入2016年拆迁村组，故未对该村进行改造，已督促供电公司做好解释工作。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 42.75pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">5</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">陕西省西安市供电公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">陕西省西安市某物业公司反映，该单位户名是开发商的名称，自税务“营改增”后，电费发票必须开具物业公司名称。前往供电局申请变更时，被告知需预购一年电费才可以更名过户。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">要求供电企业与该公司协商解决有关更名过户的相关事宜，预计2016年6月底前完成。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 44.3pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">6</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">陕西省西安市供电公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">西部网《民生热线》报道，陕西省西安市阎良二中家属区的所有商户从5月24日开始已经停电4天，严重影响正常生活，希望阎良区政府给予合理解释。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 50.75pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">7</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><font style="FONT-SIZE: 11pt" size="1"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt">宁夏回族自治区吴忠市</font></span><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt">同心县供电公司</font></span></font></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">宁夏回族自治区吴忠市同心县预旺镇群众反映，2012年10月6日供电所在其家中安装了一台自助购电机，并承诺每年付给其部分维护费用，但至今未付。曾多次到供电所询问，均被告知由于未签订合同，无法付其相关费用。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 47.8pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">8</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">宁夏回族自治区中卫市海原县供电公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">宁夏回族自治区中卫市海原县树台乡电力用户反映，最近两个月家里无人居住，回家后发现被停电且电表已拆除。询问供电所被告知其有欠费，而且电表有问题，需补交电费及更换电表费用。用户表示不理解，请尽快恢复供电。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项部分属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 29.8pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">9</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><font style="FONT-SIZE: 11pt" size="1"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt">青海省黄南州</font></span><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt">化隆县供电公司</font></span></font></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">青海省黄南州化隆县甘都镇群众反映，近期当地停电，拨打95598客服电话被告知属于计划停电。其认为供电企业未提前通知，认为不合理。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项部分属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 48.75pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">10</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">广东省深圳市龙华供电局</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">广东省深圳龙华新区观澜镇汇什街某电力用户反映，近两年来其居住地电压不稳，烧坏了电器。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项部分属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 41.7pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">11</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">广东省深圳市宝安供电局</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">广东省深圳市宝安区福永街道同富路某电力用户反映，该地区在用电高峰时电压不稳，烧坏了电器。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 55.55pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">12</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">广西自治区梧州供电局</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">广西自治区梧州市太和路某电力用户反映， 2016年1月向梧州供电局申请报装电表，至今未完成安装。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已督促完成安装。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 62.6pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">13</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">广西自治区贵港供电局　</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">广西自治区贵港市平南县同和镇平塘村古伦屯、高滩屯、连香屯电力用户反映，自2016年春节以来，其居住地经常停电，影响正常生活。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 49.45pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">14</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">广西自治区北海供电局</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">广西自治区北海合浦石康水车某电力用户反映，其居住地电压低，只有60至120伏，家用电器不能正常使用，已持续四年。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已督促供电企业将该台区纳入改造计划，预计2016年7月底完成。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 62.6pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">15</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">山西省长治市长治县供电公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">山西省长治市长治县郝家庄乡任家庄村某电力用户反映，该村部分电力用户从2015年5月2日起开始窃电，希望处理。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 49.4pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">16</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">山西省忻州市神池县供电公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">山西省忻州市神池县某电力用户反映，电工在未通知用户的情况下，多次将其电表更换，且未按电表示数收费。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项部分属实，已责令供电公司退还多收电费。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 49.6pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">17</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">山东省济南市中石油第127号加油站</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><font style="FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt">山东省济南市某石油消费者反映，其4月25日在槐荫区吴家堡石佛屯路口中石油加油站办理一张加油卡（每月逢9，优惠0.15元/升），近日，用户前去该站加油，工作人员称该优惠活动已结束，</span><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt">希望解释</span><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt">处理。</span></font></font></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已按职责分工转办，要求被反映单位做好处理工作。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 49.25pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">18</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">山东省济南市中石化第88号加油站</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">    山东省济南市某石油消费者反映，其办理充值时有优惠活动（95号汽油每周五加油有优惠），27日用户在经十路儿童医院附近中石化第88号加油站加油时，工作人员称只有92号汽油有优惠活动。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已按职责分工转办，要求被反映单位做好处理工作。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 76.05pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">19</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">山东省济南市平阴县东关街实验小学东临中石化加油站</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><font style="FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt">山东省平阴县某石油消费者反映，其加油卡丢失，5月10日用户前去平阴县东关街实验小学东临中石化加油站办理挂失，当时工作人员告知用户卡内余额还有290元钱， 5月20日再去该站加油时，发现新卡内没有余额 (期间用户无消费)，</span><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt">希望解释处理。</span></font></font></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已按职责分工转办，要求被反映单位做好解释处理工作。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 28.5pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">20</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">甘肃省陇南供电公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">甘肃省陇南市某电力用户反映，其4月28日申请报装用电，供电所以马上过节为由让其节后再来，5月6日、12日其再次前往供电所仍未解决。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 48.55pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">21</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">福建省厦门市供电公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">福建省厦门市某群众反映，其2015年承接的光伏屋顶项目，2016年3月31日正式竣工，并通过业主验收。4月8日向供电公司提交并网验收申请，供电公司无故拖延，目前项目处于搁置状态。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项部分属实，经督办，目前该项目已并网发电。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 50.45pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">22</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">福建省厦门市供电公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">福建省厦门市某电力用户反映，其居住地附近五户人家近一周内停电4至5次，拨打95598客服电话被告知是故障抢修，希望解决停电频繁问题。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 50.45pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">23</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">福建省泉州市晋江市供电公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">福建省晋江市某电力用户反映，其居住地长期电压过高，供电公司与开发商相互推诿，希望帮助解决电压过高的问题。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项部分属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 50.45pt; FONT-SIZE: 11pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">24</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">四川省成都供电公司高新供电分公司</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">四川省成都市某电力用户反映，其居住小区长时间停电，向95598客服电话和供电公司反映后，一直未恢复供电，希望处理。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已处理。</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 50.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 38.85pt; PADDING-RIGHT: 5.4pt; FONT-SIZE: 11pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="51">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">25</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 150.25pt; PADDING-RIGHT: 5.4pt; FONT-SIZE: 11pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="200">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">贵州省遵义市遵义县供电局</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 347.55pt; PADDING-RIGHT: 5.4pt; FONT-SIZE: 11pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="463">
+<p><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 11pt"><font style="FONT-SIZE: 11pt" size="1">贵州省遵义市某电力用户反映，遵义县峰乡镇烟叶站电压低。</font></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: rgb(255,255,255) 31.875pt; PADDING-BOTTOM: 0pt; PADDING-LEFT: 5.4pt; WIDTH: 172.05pt; PADDING-RIGHT: 5.4pt; BORDER-TOP: rgb(255,255,255) 31.875pt; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0pt" valign="center" width="229">
+<p style="TEXT-ALIGN: left"><span style="FONT-FAMILY: 仿宋_GB2312; COLOR: rgb(0,0,0); FONT-SIZE: 12pt"><font style="FONT-SIZE: 11pt" size="1">经调查，反映事项属实，已整改。</font></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011124071354755741</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011124071354755741")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011124071354755741" border="0" /></noscript></div>   </body>
+</html>

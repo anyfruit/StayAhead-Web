@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局综合司关于开展电动汽车充电基础设施安全专项检查的通知</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局综合司关于开展电动汽车充电基础设施安全专项检查的通知 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2016-00234 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2016-03-30 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center">　　<img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" src="./W020160406332975959474.jpg" OLDSRC="W020160406332975959474.jpg" />&nbsp;</p><p align="center">　　<font style="line-height: 200%; font-size: 12pt"><font face="楷体,楷体_GB2312">国能综安全〔2016〕212号</font> </font></p><p align="center">　<font style="font-size: 18pt"><strong>　</strong></font><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 18pt"><strong>国家能源局综合司关于开展电动汽车充电 </strong></font></font></p><p align="center"><font style="font-size: 18pt"><strong>　　基础设施安全专项检查的通知 </strong></font></p><p align="center">　　<font style="line-height: 200%">&nbsp;</font>&nbsp;</p><p>　　</p><p><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 12pt">各省（自治区、直辖市）、新疆生产建设兵团发展改革委（能源局），中国电动汽车充电基础设施促进联盟及各成员单位： </font></font></p><p><font style="font-size: 12pt">　　为贯彻落实国务院领导同志批示精神和《国务院办公厅关于加快电动汽车充电基础设施建设的指导意见》（国办发〔2015〕73号）以及四部委《关于印发&lt;电动汽车充电基础设施发展指南（2015-2020年）&gt;的通知》（发改能源〔2015〕1454号）要求，加强电动汽车充电基础设施安全管理，促进能源互联网建设和新能源汽车产业发展，定于2016年4月-6月在全国范围内组织开展电动汽车充电基础设施安全专项检查。现将有关事项通知如下： </font></p><p><font style="font-size: 12pt">　　一、总体要求 </font></p><p><font style="font-size: 12pt">　　认真贯彻落实党中央、国务院关于加强安全生产工作和发展新能源汽车产业的要求与决策部署，全面排查电动汽车充电基础设施建设运营安全隐患，切实消除安全风险，推动建立电动汽车充电基础设施安全管控体系，促进电动汽车充电基础设施建设和新能源汽车产业健康发展。 </font></p><p><font style="font-size: 12pt">　　二、检查对象和内容 </font></p><p><font style="font-size: 12pt">　　重点对电动汽车充电基础设施建设运营企业以及相关充换电设施进行检查，包括电动汽车充电基础设施安全管理、设备设施及监控系统安全运行、建设标准执行等情况（检查具体内容见附件）。 </font></p><p><font style="font-size: 12pt">　　（一）安全责任落实和安全管理情况。按照《安全生产法》要求，建立健全安全生产责任制，明确安全生产管理机构和责任人员，落实各级安全生产责任主体；建立健全充电运营安全保障体系和监督机制，完善安全生产规章制度，落实安全生产经费，开展安全生产教育培训；建立健全消防管理和隐患排查治理工作制度，定期开展电气安全、技术防控、运维操作、消防及防雷设施安全检查和隐患排查，落实整改责任、措施、资金、时限、预案，及时消除安全隐患。 </font></p><p><font style="font-size: 12pt">　　（二）设备设施安全运行情况。全面加强电动汽车充电基础设施安全运营管理，建立设备设施定期检查和运行维护工作制度，确保充电设备、配电设备、线缆及保护装置、充电监控系统及运行管理平台的工作状态正常和可靠运行。落实充电设备、配电等电气设备及监控系统故障信息检测手段，建立充电过程的告警监测、过充保护、故障处理等防控措施及应急联动机制。依照相关标准对有关消防设施进行检查，保证设备处于可用状态。加强设备设施安全管理和运行维护，满足充换电设施运行要求。 </font></p><p><font style="font-size: 12pt">　　（三）建设标准执行情况。充电基础设施在设计、建设过程中对《电动汽车充电站设计规范》（GB 50966-2014）《电动汽车电池更换站设计规范》（GB/T 51077-2015）、《电动汽车充换电设施工程施工和竣工验收规范》（NB/T 33004-2013）等标准的执行情况；充电系统设备符合《电动汽车非车载传导式充电机技术条件》（NB/T 33001-2010）《电动汽车交流充电桩技术条件》（NB/T 33002-2010）、《电动汽车传导充电系统 第1部分：通用要求》（NB/T 18487.1-2015）、《用电安全导则》（GB/T13869）等标准的情况。 </font></p><p><font style="font-size: 12pt">　　三、检查安排 </font></p><p><font style="font-size: 12pt">　　（一）企业自查自纠。2016年4月，各充电基础设施建设运营企业结合各自实际情况，对本单位电动汽车充电基础设施安全管理、标准执行及充电设备设施安全运行状况等情况进行全面自查，并于2016年4月底将自查报告报中国电动汽车充电基础设施促进联盟（秘书处）。中国电动汽车充电基础设施促进联盟整理汇总后报国家能源局。 </font></p><p><font style="font-size: 12pt">　　（二）地方政府部门抽查。2016年5月，各省（自治区、直辖市）、新疆生产建设兵团发展改革委（能源局）根据区域实际情况组织对辖区内充电基础设施建设运营企业的电动汽车充电基础设施安全情况进行抽查，督促建设运营单位落实安全生产主体责任，并根据检查情况明确相关主管部门安全职责，完善安全监管工作机制。广东、北京、江苏、上海、安徽、山东、辽宁、天津、湖北、四川发展改革委（能源局）于2016年5月底前将抽查工作总结及充电基础设施安全监管情况报国家能源局。 </font></p><p><font style="font-size: 12pt">　　（三）国家能源局督查。2016年6月，国家能源局电力安全监管司、电力司将会同有关国家能源局派出机构和专家组成联合督查组，对部分地区开展电动汽车充电基础设施安全专项督查。 </font></p><p><font style="font-size: 12pt">　　（四）总结整改。根据各地自查、抽查和督查情况，国家能源局将会同电动汽车充电基础设施促进联盟对专项检查情况进行汇总整理，提出加强充电基础设施建设运营安全工作的意见和建议，并将有关情况专题报送国务院领导同志。 </font></p><p><font style="font-size: 12pt">　　四、工作要求 </font></p><p><font style="font-size: 12pt">　　（一）高度重视，落实责任。各单位要高度重视本次专项检查工作，加强组织领导，周密部署，落实责任，确保检查工作取得实效。各充电基础设施建设运营单位要从管理制度、设备安全、人员经费保障等各方面加强充电基础设施安全管理，确保安全运行。 </font></p><p><font style="font-size: 12pt">　　（二）密切配合，突出重点。各发展改革委（能源局）、充电基础设施建设运营单位要密切联系，加强合作，相互支持，共同推动专项检查工作深入开展。要突出对重点部位、重点环节的检查督查，督促企业有效落实安全主体责任，加强消防安全和人身安全管理，保障充电基础设施安全运行。 </font></p><p><font style="font-size: 12pt">　　（三）严格依法，强化问责。要严格落实《安全生产法》等相关法律、法规，规范检查执法程序，对存在重大安全生产隐患、严重非法违规行为，隐患整改责任不落实、措施不到位的，依法依规进行处理，并严格追究相关责任人的责任。 </font></p><p><font style="font-size: 12pt">　　</font><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 12pt">联系人： </font></font></p><p><font style="font-size: 12pt">　　国家能源局电力安全监管司 </font></p><p><font style="font-size: 12pt">　　吕 忠（010-66597426，lvzhong@nea.gov.cn） </font></p><p><font style="font-size: 12pt">　　国家能源局电力司 </font></p><p><font style="font-size: 12pt">　　桂小阳（010-68555067，dianwangchu@126.com） </font></p><p><font style="font-size: 12pt">　　电动汽车充电基础设施促进联盟 </font></p><p><font style="font-size: 12pt">　　张 帆（010-68594847，zhangfan@evcipa.org.cn） </font></p><p><font style="font-size: 12pt">　　附件：<a href="./W020160406332975961758.xls" OLDSRC="W020160406332975961758.xls">电动汽车充电基础设施安全检查表</a> </font></p><p align="center"><font style="font-size: 12pt">　　</font><font style="line-height: 200%"><font style="font-size: 12pt">&nbsp;</font></font><font style="font-size: 12pt">&nbsp;</font></p><p><font style="font-size: 12pt">　　</font></p><p><font style="font-size: 12pt">　　</font></p><p align="right"><font style="font-size: 12pt">　　</font><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 12pt">国家能源局综合司 </font></font></p><p align="right"><font style="font-size: 12pt">　　2016年3月30日 </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

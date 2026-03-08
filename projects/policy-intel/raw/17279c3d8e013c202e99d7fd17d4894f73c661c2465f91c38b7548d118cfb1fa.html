@@ -1,0 +1,229 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="139863920.13.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.115104.139863920"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="2021年1月事故通报" />
+<meta name="PubDate" content="2021-04-07 10:28:17" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+2021年1月事故通报---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2021年1月事故通报
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2021-04-07
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p><strong>　　一、总体情况</strong></p>
+<p>　　2021年1月份，全国发生电力人身伤亡事故2起、死亡2人，同比事故起数增加1起、死亡人数增加2人[ 2020年1月，全国发生电力人身伤亡事故1起、致伤8人。]。其中，发生电力生产人身伤亡事故2起、死亡2人，同比事故起数增加1起、死亡人数增加2人；未发生电力建设人身伤亡事故，同比持平。</p>
+<p>　　1月份，未发生直接经济损失100万元以上的电力设备事故，同比持平。未发生电力安全事件，同比持平。</p>
+<p>　　1月份，全国未发生较大以上电力人身伤亡事故，未发生电力系统水电站大坝垮坝、漫坝以及对社会造成重大影响的事件。</p>
+<p><strong>　　二、电力人身伤亡事故情况</strong></p>
+<p>　　（一）“1·16”浙江浙能集团长兴发电有限公司机械伤害一般人身伤亡事故</p>
+<p>　　事故经过：1月16日，浙能集团浙江电力股份有限公司长兴发电有限公司发生一起人身伤亡事故，1人死亡。浙能集团长兴发电有限公司劳务分包单位浙江京兴物业管理有限公司1名作业人员未办理工作票，在清扫备用石膏排放输送皮带机散落石膏过程中，进入运行中的石膏排放输送皮带机尾部机架内进行清扫作业，被卷入皮带机后造成机械伤害，经抢救无效死亡。</p>
+<p>　　直接原因：陈某某在石膏保洁清扫过程中，违章进入运行中的石膏排放输送皮带机尾部机架内进行清扫作业，被卷入皮带机后因机械伤害死亡。</p>
+<p>　　间接原因1：危险源辨识不全面、不到位。未进行石膏备用排放系统作业相关的危险源辨识及相应的风险评价和控制措施。</p>
+<p>　　间接原因2：对石膏仓消缺及由此引起的石膏紧急排放工作的安全监督不足，对外包单位的安全交底内容不全面，对外包工作落实情况的监管不到位。</p>
+<p>　　间接原因3：对临时作业的管控不力。现场作业环境隐患较多、安全风险辨识不足，对现场作业的必要性缺少合理性分析。</p>
+<p>　　相关规程：《电业安全工作规程第一部分：热力和机械》（GB26264.1—2010）第3.4.4条“禁止在运行中清扫、擦拭和润滑机器的旋转和移动部分，严禁将手伸入栅栏内”；长兴电厂《备用石膏排放输送皮带机操作管理规定》第6条“如发现备用排放输送皮带机两侧石膏堆积较多或皮带跑偏，应联系维护消缺并停运皮带机”的规定。</p>
+<p>　　业主单位及法定代表人：浙江浙能长兴发电有限公司 张锡根</p>
+<p>　　业主单位的上级单位及法定代表人：浙江浙能电力股份有限公司 孙玮恒</p>
+<p>　　劳务分包单位及法定代表人：浙江京兴物业管理有限公司 朱银春</p>
+<p>　　（二）“1·19”中国大唐黑龙江发电有限公司哈尔滨第一热电厂物体打击一般人身伤亡事故</p>
+<p>　　事故经过：1月19日，中国大唐黑龙江发电有限责任公司哈尔滨第一热电厂发生一起人身伤亡事故，1人死亡。大唐黑龙江发电有限责任公司哈尔滨第一热电厂3号电极锅炉保护盾故障，检修维护部工作人员进行故障检修处理，在拆卸人孔门螺栓过程中，因人孔门最后一颗螺母锈蚀，无法完全退出，现场采用角磨机对该螺母进行切割时产生明火，造成3号电极锅炉内部可燃气体发生闪爆，致使人孔门突然弹开，撞击1名工作人员头部，经抢救无效死亡。</p>
+<p>　　直接原因：电极锅炉内达到爆炸极限的氢气及一氧化碳、烷烃、烯烃类混合气体（主要为电极热水锅炉水电解产生），遇到角磨机切割时产生的明火，造成3号电极锅炉内部发生闪爆，致使人孔门突然弹开，撞击死者头部导致死亡。</p>
+<p>　　间接原因：未能全面、深入掌握新设备、新工艺存在的安全风险，拆除人孔门螺栓时未严格执行检修工艺，动火工作前未开展易燃易爆气体识别工作，造成风险失控，导致事故发生。</p>
+<p>　　相关规程：《中华人民共和国安全生产法》第二十六条“生产经营单位采用新工艺、新技术、新材料、或者使用新设备，必须了解、掌握其安全技术特性，采取有效的安全措施，并对从业人员进行专门的安全生产教育和培训”规定。</p>
+<p>　　业主单位及法定代表人：大唐黑龙江发电有限公司哈尔滨第一热电厂 宋宏伟</p>
+<p>　　业主单位的上级单位及实际控制人：大唐黑龙江发电有限公司 王立岩</p>
+<p><strong>　　三、防范措施</strong></p>
+<p>　　（一）强化设备风险辨识和隐患排查工作。一是电力企业从业人员要熟悉设备性能，掌握运维方法，遵守操作检修规程，并对外包单位认真开展技术交底。二是要深入排查设备风险和缺陷隐患，采取措施严格管控风险，及时消除缺陷、排除隐患，保证设备处于良好工况。三是完善生产现场警告警示标识，广泛告知风险及应对处置措施，并强化危险源监测预警。</p>
+<p>　　（二）完善电力安全培训体系。电力企业要充分调研员工安全教育培训需求，面向不同岗位人员开展有针对性安全培训。一是要针对生产一线人员开展技术标准、操作规程、作业指导书等方面的技能培训，通过提高技能水平来降低违章发生率。二是要针对企业领导班子和安全生产管理人员开展安全生产相关法律法规和企业规章制度方面的培训，通过修订完善制度和严格执行制度来提升安全生产管理水平。三是要针对班组长和外包队伍负责人开展风险辨识管控和隐患排查治理方面的培训，增强作业现场关键人员的双重预防管理能力。四是要针对安全意识不足和技能水平薄弱的员工开展事故案例警示教育、安全防护培训和应急救援培训，通过吸取教训、掌握基本防护逃生技能来提高作业人员的安全意识和应急技能。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

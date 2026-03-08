@@ -1,0 +1,240 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="139834480.11.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.139834480"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="2020年11月事故通报" />
+<meta name="PubDate" content="2021-03-25 10:29:12" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+2020年11月事故通报---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2020年11月事故通报
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2021-03-25
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p><strong>　　一、总体情况</strong></p>
+<p>　　2020年11月份，全国发生电力人身伤亡事故5起、死亡5人，同比事故起数增加3起、死亡人数增加3人。其中，发生电力生产人身伤亡事故3起、死亡3人，同比事故起数增加2起、死亡人数增加2人；发生电力建设人身伤亡事故2起、死亡2人，同比事故起数增加1起、死亡人数增加1人。</p>
+<p>　　11月份，未发生直接经济损失100万元以上的电力设备事故，同比减少1起。未发生电力安全事件，同比持平。</p>
+<p>　　11月份，全国未发生较大以上电力人身伤亡事故，没有发生电力系统水电站大坝垮坝、漫坝以及对社会造成重大影响的事件。</p>
+<p><strong>　　二、电力人身伤亡事故简况</strong></p>
+<p>　　（一）“11·9” 广东能源集团韶关粤江发电有限责任公司物体打击一般人身伤亡事故</p>
+<p>　　11月9日，广东能源集团广东电力发展股份有限公司韶关粤江发电有限责任公司发生一起人身伤亡事故，1人死亡。专业分包单位咸宁昌雨环保科技有限公司，1名作业人员在使用高压水射流清洗1号机组B侧空气预器换热元件的过程中，高压水喷杆脱手，作业人员防护缺失，高压水柱冲击造成其大腿和腹部受伤，经抢救无效死亡。</p>
+<p>　　业主单位及法定代表人：广东省韶关粤江发电有限责任公司，高云峰</p>
+<p>　　业主单位的上级单位及法定代表人：广东电力发展股份有限公司，王进</p>
+<p>　　专业分包单位及法定代表人：咸宁昌雨环保科技有限公司，吴雄</p>
+<p>　　（二）“11·10”四川省水电投资经营集团有限公司高处坠落一般人身伤亡事故</p>
+<p>　　11月10日，四川省水电投资经营集团有限公司谷曲—龙恩35千伏农网改造工程发生一起人身伤亡事故，1人死亡。专业分包单位四川能投售电有限责任公司，1名作业人员在20号塔进行牵引绳展放作业时，发生高坠死亡。</p>
+<p>　　业主单位及法定代表人：四川省水电投资经营集团有限公司，曾勇</p>
+<p>　　业主单位的上级单位及法定代表人：四川省能源投资集团有限责任公司，孙云</p>
+<p>　　专业分包单位及法定代表人：四川能投售电有限责任公司，刘毅</p>
+<p>　　（三）“11·15” 国家能源集团新疆国网能源和丰煤电有限公司高处坠落一般人身伤亡事故</p>
+<p>　　11月15日，国家能源集团国源电力有限公司新疆国网能源和丰煤电有限公司发生一起人身伤亡事故，1人死亡。专业分包单位中工国际建设安装集团有限公司1名作业人员在生产区完成栏杆钢梁卫生保洁后，在摘除双钩安全带准备撤离时从1号锅炉冷灰斗大板（标高9.4米）横梁跌落至0米，高坠死亡。</p>
+<p>　　业主单位及法定代表人：国网能源和丰煤电有限公司 张建功</p>
+<p>　　业主单位的上级单位及法定代表人：国家能源集团国源电力有限公司 王治禄</p>
+<p>　　专业分包单位及法定代表人：中工国际建设安装集团有限公司 杜汉卿</p>
+<p>　　（四）“11·15” 格盟国际能源有限公司山西河坡发电有限责任公司机械伤害一般人身伤亡事故</p>
+<p>　　11月15日，格盟国际能源有限公司山西河坡发电有限责任公司发生一起人身伤亡事故，1人死亡。业主单位运行人员未检查设备安全情况和人员作业情况将搅拌器送电启动，专业分包单位山西瑞源电力工程有限公司1名工作人员在1号锅炉B2搅拌机清灰作业过程中被卷入搅拌机，机械伤害致死。</p>
+<p>　　业主单位及安全生产第一责任人：山西河坡发电有限责任公司 姜平</p>
+<p>　　业主单位的上级单位及法定代表人：格盟国际能源有限公司 曹阳</p>
+<p>　　专业分包单位及法定代表人：山西瑞源电力工程有限公司 王全全</p>
+<p>　　（五）“11·16” 国家能源集团陕西国华（榆林）新能源有限公司高处坠落一般人身伤亡事故</p>
+<p>　　11月16日，国家能源集团国华能源投资陕西公司国华（榆林）新能源有限公司榆阳大补兔风电项目发生一起人身伤亡事故，1人死亡。施工单位中国能源建设集团有限公司新疆电力建设有限公司专业分包单位新疆中天能机电设备安装工程有限公司，1名作业人员不清楚风机安全状态擅自登上F14号风机舱内进行打扫卫生作业，发生风机倒塔坠落，经抢救无效死亡。</p>
+<p>　　业主单位及安全生产第一责任人：国华（榆林）新能源有限公司 黄文海</p>
+<p>　　业主单位的上级单位及法定代表人： 国华能源投资陕西公司 黄文海</p>
+<p>　　施工单位及法定代表人：新疆电力建设有限公司 朱炜</p>
+<p>　　施工单位的上级单位及法定代表人：中国能源建设集团有限公司 宋海良</p>
+<p>　　专业分包单位及法定代表人： 新疆中天能机电设备安装工程有限责任公司 李明</p>
+<p><strong>　　三、防范措施</strong></p>
+<p>　　11月份事故起数和死亡人数均同比增加，5起事故全部都与外包工程有关，煤电和风电类事故分别发生3起和1起，高处坠落事故占比达到60%，暴露出业主单位对分包单位的安全管理重视不够、作业过程监护不足、入场资质资格把关不严、安全培训流于形式、“以包代管”“包而不管”屡禁不止。针对当期事故特点，提出防范措施如下。</p>
+<p>　　（一）狠抓外包工程安全风险管控。一是发包单位要与分包单位签订安全协议，严格审核承包单位的施工资质、安全生产组织体系等，方可办理入场施工许可。二是发包单位要加强对检修技改和基建施工期间的过程管控，开展定期现场隐患排查，深度参与外包工程的日常管理。三是分部分项工程开工前，发承包双方要组织分析可能存在的危险点，提出针对性的防范措施，严格办理工作票，共同到现场确认各项措施落实到位。</p>
+<p>　　（二）强化高风险作业安全监管。空预器冲洗、风机和电杆登塔以及搅拌器清灰等容易造成人身伤害的高风险作业，要编制防止机械伤害、高处坠落、物体打击等专项施工方案、安全措施和应急预案。高风险作业期间，业主单位要安排具备一定技能水平的人员开展全过程监护，检查安全防护设施完善、防护工器具正确使用、应急逃生路线畅通和应急物资准备充足，发现施工单位人员违章，要按照安全协议严肃考核。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

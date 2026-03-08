@@ -1,0 +1,262 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局关于可再生能源发展“十三五”规划实施的指导意见</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局关于可再生能源发展“十三五”规划实施的指导意见 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2017-00103 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2017-07-19 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="line-height: 200%; font-size: 12pt">　　<img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" complete="complete" alt="" src="./W020170728341730234279.png" OLDSRC="W020170728341730234279.png" /></font></p><p align="center"><font style="line-height: 200%; font-size: 12pt">国能发新能[2017]31号 </font></p><p align="center"><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" complete="complete" alt="" src="./W020170728341730239804.png" OLDSRC="W020170728341730239804.png" /></p><p align="center"><font style="line-height: 200%; font-size: 12pt">　　<strong><font style="font-size: 18pt">国家能源局关于可再生能源发展 </font></strong></font></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">　　“十三五”规划实施的指导意见 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　各省、自治区、直辖市、新疆生产建设兵团发展改革委（能源局），各派出能源监管机构，国家电网公司、南方电网公司、内蒙古电力公司: </font></p><p><font style="line-height: 200%; font-size: 12pt">　　在《可再生能源法》以及有关政策支持下，我国可再生能源产业快速发展，技术水平显著提高，制造产业能力快速提升，市场应用规模不断扩大，为推动能源结构调整、保护生态环境和培育经济发展新动能发挥了重要作用。为深入贯彻能源生产和消费革命战略，有效解决可再生能源发展中出现的弃水弃风弃光和补贴资金不足等问题，实现可再生能源产业持续健康有序发展，现就做好可再生能源发展“十三五”规划实施提出以下意见： </font></p><p><font style="line-height: 200%; font-size: 12pt">　　一、加强可再生能源目标引导和监测考核 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各省（区、市）能源主管部门根据国家能源发展“十三五”规划、电力发展“十三五”规划、可再生能源发展“十三五”规划和《国家能源局关于建立可再生能源开发利用目标引导制度的指导意见》（国能新能[2016]54号）对各地区非水电可再生能源发电量占全社会用电量比重指标以及加强水电利用消纳的要求，结合本地区可再生能源发展规划和市场消纳条件，合理确定本地区可再生能源电力发展目标，加强项目建设管理和政策落实工作，推进可再生能源电力有序规范发展。国家能源局按年度对各省（区、市）可再生能源开发利用进行监测评估和考核，并向社会公布评估和考核结果。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　二、加强可再生能源发展规划的引领作用 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各省（区、市）能源主管部门应根据国家发展改革委、国家能源局发布的各类能源规划和经国家能源局批复的本区域能源发展“十三五”规划，制定本地区可再生能源发展相关规划并按年度制定实施方案，明确可再生能源电力年度建设规模、建设任务、结构和布局，协调好可再生能源电力与常规能源发电的关系。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各省（区、市）能源主管部门要以有关规划为依据，科学合理布局，结合电力市场编制可再生能源电力建设年度实施方案，指导电网企业研究配套电网建设和可再生能源电力消纳方案。把充分利用存量与优化增量相结合，各年度在落实电力送出和消纳条件的基础上，有序组织水电、风电、光伏发电等可再生能源电力建设。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　三、加强电网接入和市场消纳条件落实 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各省（区、市）能源主管部门要把落实可再生能源电力送出消纳作为安排本区域可再生能源电力建设规模及布局的基本前提条件。各省级电网公司应对年度新增建设规模的接网条件和消纳方案进行研究，并出具电力消纳意见。集中式风电和光伏发电的年度规模确定及分配都要以省级电网企业承诺投资建设电力送出工程和出具的电力系统消纳能力意见为前提。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　对大型水电、风电、光伏发电基地，所在省（区、市）能源主管部门及市（县）级地方政府能源主管部门首先要落实电力消纳市场。所发电量本地消纳的基地，有关省级能源主管部门要会同地方政府和省级电网企业明确电力消纳机制和保障措施；所发电量跨省跨区消纳的基地，要符合国家能源和电力相关发展规划，送受端省级政府及电网企业要协商达成送受电协议、输电及消纳方案。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　发挥跨省跨区特高压输电通道消纳可再生能源的作用。对国家能源局已明确可再生能源电量比重指标的特高压输电通道，按已明确的指标进行考核；对未明确指标的特高压输电通道由有关监管机构对其进行一年为周期的监测，确定可再生能源电量比重指标及通道利用指标。水能、风能、太阳能资源富集地区后续规划新建的特高压输电通道均应明确输送可再生能源电量比重指标，以输送水电为主的特高压输电通道应明确通道利用率指标。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　四、创新发展方式促进技术进步和成本降低 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各省（区、市）能源主管部门应遵循发挥市场在资源配置中起决定性作用和更好发挥政府作用的理念，结合电力体制改革等创新可再生能源电力发展模式。鼓励结合社会资本投资经营配电网、清洁能源局域电网和微电网建设，实现可再生能源高效利用并降低成本。原则上不再支持建设无技术进步目标、无市场机制创新、补贴强度高的集中式光伏发电项目。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　国家能源局会同有关部门制定光伏产品的市场应用技术标准、领跑者技术标准，加速技术进步和落后产能退出市场。各省（区、市）能源主管部门组织地方政府，对具备成片开发土地资源且具备统一送出消纳条件的光伏电站场址，编制光伏发电先进技术应用基地。国家能源局按年度统一组织光伏发电先进技术应用基地优选，被选上的基地纳入该地区年度新增建设规模。对优选上的基地，由所在地省级能源主管部门在国家能源局指导下组织地方政府采取公开竞争方式选择项目投资主体，并提出统一的技术标准，以此引领技术进步和产业升级，促进成本下降，减少补贴需求。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　五、健全风电、光伏发电建设规模管理机制 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各省（区、市）能源主管部门应根据风电产业预警信息合理布局风电项目。预警结果为绿色地区的省（区、市）能源主管部门，根据相关规划在落实电力送出和市场消纳的前提下，自主确定风电年度建设实施方案，严格核实纳入年度建设方案各项目的风资源勘查评价、电力送出及消纳市场等建设条件，并指导开发企业与电网企业做好衔接，将年度建设实施方案报送国家能源局。分散式风电严格按照有关技术规定和规划执行，不受年度建设规模限制。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　按照市场自主和竞争配置并举的方式管理光伏发电项目建设。对屋顶光伏以及建立市场化交易机制就近消纳的2万千瓦以下光伏电站等分布式项目，市场主体在符合技术条件和市场规则的情况下自主建设；对集中式光伏电站，以不发生限电为前提，设定技术进步、市场消纳、降低补贴等条件，通过竞争配置方式组织建设；国家能源局统一组织光伏发电先进技术应用基地建设，基地及基地内项目业主均按照有关规定通过竞争方式选择；光伏扶贫根据有关地区扶贫任务的需要，有关省（区、市）能源主管部门会同扶贫部门组织地方政府编制光伏扶贫计划。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　根据国家发展改革委、国家能源局发布的各类能源规划和经国家能源局批复的各地区能源发展规划以及各省（区、市）能源主管部门报送的“十三五”风电、光伏发电分年度规模建议，国家能源局将各省（区、市）分年度建设规模方案予以公布（见附件1、2），各省（区、市）能源主管部门按此方案做好规划实施工作。2017年各省（区、市）风电、光伏发电按随文公布的新增建设规模执行。2018年以及后续年度，各省（区、市）能源主管部门按年度向国家能源局报送年度实施方案建议，其中包括新增建设规模和布局信息以及电网公司关于投资建设电力送出工程和消纳能力的意见。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　国家能源局对各省（区、市）能源主管部门报送的年度实施方案和相关条件进行核实，按照当年电网企业承诺的电力送出和消纳条件最终确定各省（区、市）当年新增建设规模。对应纳入年度规模管理的发电项目，各省（区、市）能源主管部门必须严格按当年下达的年度新增建设规模组织建设。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　六、加强和规范生物质发电管理 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　生物质发电（主要包括农林生物质发电和垃圾焚烧发电）“十三五”规划布局规模一次性下达。各省（区、市）能源主管部门根据规划布局，组织开展项目核准工作，每年2月底之前上报上一年度项目核准及建设运行情况。“十三五”中期组织开展本地区生物质发电“十三五”规划修编，进行滚动调整。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　大力推进农林生物质热电联产，从严控制只发电不供热项目。将农林生物质热电联产作为县域重要的清洁供热方式，为县城及农村提供清洁供暖，为工业园区和企业提供清洁工业蒸汽，直接替代县域内燃煤锅炉及散煤利用。因地制宜推进城镇生活垃圾焚烧热电联产项目建设。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　纳入生物质发电“十三五”规划布局方案的是符合国家可再生能源基金支持政策的农林生物质发电和垃圾焚烧发电项目。不符合国家可再生能源基金支持政策，或者不申请国家可再生能源基金支持的布局项目，不纳入本规划布局方案。有关地方能源主管部门核准建设规划布局方案之外的生物质发电项目（沼气发电除外），由所在省（区、市）负责解决补贴资金问题。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　七、多措并举扩大补贴资金来源 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各省（区、市）能源主管部门组织本地区可再生能源电力建设，除了考虑电网接入和市场消纳保障，还应考虑本地区可再生能源电价附加征收情况、本地区其他补贴资金来源等因素。鼓励各级地方政府多渠道筹措资金支持可再生能源发展，已制定本省级区域支持可再生能源建设和利用补贴政策的地区可相应扩大建设规模。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各省（区、市）能源主管部门和各派出能源监管机构应会同有关部门监测评价风电、光伏发电、生物质发电项目电费结算、补贴资金到位以及企业经营状况，向社会及时发布信息，提醒企业投资经营风险，合理把握可再生能源电力建设节奏。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　八、加强政策保障 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各级地方政府能源主管部门要积极落实国家支持可再生能源发展的政策，完善政府管理和服务机制，在土地利用等方面降低成本，不得以收取资源费等名义增加企业负担。电网企业要遵照《可再生能源法》的规定，与依法取得行政许可或报送备案的可再生能源发电企业做好衔接，及时投资建设配套电网，签订并网调度协议和购售电合同，履行对可再生能源发电的全额保障性收购责任。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各级地方政府能源主管部门与电网企业要贯彻《可再生能源法》的要求，按照电力体制改革工作部署，以可再生能源发电全额保障性收购要求作为依据，落实可再生能源发电项目合同的签订和执行。若可再生能源企业优先发电合同未履行，其优先发电权可以转让。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各派出能源监管机构要按照《可再生能源发电全额保障性收购管理办法》第十二、十三条等有关要求，会同省级能源主管部门、经济运行主管部门及电网企业严格落实国家核定的最低保障小时数。各派出能源监管机构要加强可再生能源电力项目接入电网监管，并会同地方政府有关部门加强对可再生能源发电全额保障性收购执行情况的监管和考核工作。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　附件：</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp; 1. <a href="./W020170728341730241161.docx" OLDSRC="W020170728341730241161.docx">2017-2020年风电新增建设规模方案</a></font></p><p><font style="line-height: 200%; font-size: 12pt">　　2. <a href="./W020170728341730247683.docx" OLDSRC="W020170728341730247683.docx">2017-2020年光伏电站新增建设规模方案</a></font></p><p><font style="line-height: 200%; font-size: 12pt">　　3. <a href="./W020170728341730255542.docx" OLDSRC="W020170728341730255542.docx">生物质发电“十三五”规划布局方案</a> </font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　国家能源局 </font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　2017年7月19日</font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div><IFRAME border=0  name=search marginWidth=0 frameSpacing=0 
+                              marginHeight=0 
+                              src="http://www.nea.gov.cn/2017/201708bottom.htm" frameBorder=0 
+                              noResize width=100% height=120 scrolling=no 
+                              vspale="0"></IFRAME>
+
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

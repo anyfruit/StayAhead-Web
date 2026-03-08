@@ -1,0 +1,246 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="133346917.13.200.0"/><meta name="pageid" content="11200.1157.0.0.1116451.0.0.0.0.0.11250.133346917"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>
+电力企业网络与信息安全驻点辽宁监管报告---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+电力企业网络与信息安全驻点辽宁监管报告
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2014-05-20
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center" align="center"><strong><font style="FONT-SIZE: 16pt" size="1">电力企业网络与信息安全驻点辽宁</font></strong></p>
+<p style="TEXT-ALIGN: center; FONT-SIZE: 16pt" align="center"><strong><font style="FONT-SIZE: 16pt" size="1">监管报告</font></strong></p>
+<p style="TEXT-ALIGN: center; FONT-SIZE: 16pt" align="center"><strong></strong> </p>
+<p style="TEXT-ALIGN: center; FONT-SIZE: 16pt" align="center"><strong></strong> </p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 14pt" size="1" face="楷体_GB2312">国家能源局</font></p>
+<p style="TEXT-ALIGN: center; FONT-FAMILY: 楷体_GB2312; FONT-SIZE: 14pt" align="center"><font style="FONT-SIZE: 14pt" size="1" face="楷体_GB2312">二○一四年四月</font></p>
+<p>    为进一步加强电力企业网络与信息安全监督管理工作，提高电力企业重要信息系统（尤其是生产控制大区信息系统）抵御恶意信息攻击的能力，根据《国家能源局关于近期重点专项监管工作的通知》（国能监管〔2013〕432号）要求，国家能源局组织对辽宁省电力企业网络与信息安全工作开展了专项驻点监管。根据驻点监管情况，编制形成《电力企业网络与信息安全驻点辽宁监管报告》。</p>
+<p><strong>    一、 基本情况</strong></p>
+<p>    （一）电力企业概况</p>
+<p>    辽宁省内共有电力企业440余家，其中电网企业主要有东北电网有限公司、辽宁省电力有限公司及其14家市级供电公司；发电企业中归属五大发电集团的火电厂有21座、水电站3座、风电场35座，共计59座（家）。</p>
+<p>    （二）电力企业信息系统定级分布情况</p>
+<p>    辽宁省在全国率先开展电力企业信息安全等级保护工作，截至2014年2月，各电力企业信息系统共453个，经定级备案，四级系统2个、三级系统87个，二级系统289个（约64%），一级系统20个，未定级系统55个。辽宁省信息系统定级分布情况如图1所示：</p>
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: ' FONT-SIZE: 10.5pt; Times: "><img id="{0DB85CEF-F82B-4FB4-84D7-96EEC7F7B877}" src="133346917_14005548637651n.png" width="415" height="248" shapes="图表_x0020_1" /></span></p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 11pt" color="black" size="1">（数据来源：国家能源局东北监管局）</font></p>
+<p style="TEXT-ALIGN: center; COLOR: black" align="center"><font style="FONT-SIZE: 11pt" color="black" size="1">图1辽宁省信息系统定级分布情况</font></p>
+<p>    （三）电力二次系统安全防护工作开展情况</p>
+<p>    辽宁电力企业按照《电力二次系统安全防护规定》要求，遵循“安全分区、网络专用、横向隔离、纵向认证”的原则，对所属生产控制系统和管理信息系统进行安全分区建设、内外网隔离部署，配置横向隔离设备和纵向加密认证装置，增加网络安全防护措施及设备，电力二次系统安全防护整体水平显著提高。截至2014年2月，省内地级以上电网企业及重要厂站共加装横向隔离设备129套，220千伏以上电力调度数据网共加装纵向认证加密装置415套，电力二次系统安全防护体系基本建立。</p>
+<p>    根据《关于开展电力工控PLC设备信息安全隐患排查及漏洞整改工作的通知》（国能综安全〔2013〕387号）要求，东北能源监管局对辽宁省内统调以上发电企业工控系统使用PLC情况进行了全面排查，共计288套（按业务系统或功能进行统计），主要用于发电厂监控系统、辅助设备控制系统等,统计情况示意图如图2所示：</p>
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: ' FONT-SIZE: 10.5pt; Times: "><img id="{FC3AD6C2-1DB2-4A1B-A6A6-8701B929D53D}" src="133346917_14005549068431n.png" width="373" height="217" shapes="图表_x0020_1" /></span></p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 11pt" color="black" size="1">（数据来源：国家能源局东北监管局）</font></p>
+<p style="TEXT-ALIGN: center; COLOR: black" align="center"><font style="FONT-SIZE: 11pt" color="black" size="1">图2 辽宁省电力工控PLC统计情况示意图</font></p>
+<p><strong>    二、 存在的问题</strong></p>
+<p>    （一）管理方面的主要问题</p>
+<p>    1. 部分电力企业网络与信息安全工作多头管理，职能交叉，缺乏统一领导和沟通协调；信息安全工作人员配备不足，甚至身兼数职，不利于信息安全工作的落实。</p>
+<p align="center"><img style="WIDTH: 600px; HEIGHT: 319px" id="{8A6A77F0-5E84-409B-B29C-3BE3899C1E31}" title="" border="0" align="center" src="133346917_14005549529831n.jpg" sourcename="本地文件" sourcedescription="编辑提供的本地文件" /></p>
+<p>    2. 部分电力企业对网络与信息安全的应急处置工作重视不足，应急预案针对性、可操作性不足，应急演练形式大于内容，起不到发现问题、解决问题的作用。</p>
+<p align="center"><img style="WIDTH: 601px; HEIGHT: 285px" id="{5E8B30BA-775E-481E-BE4B-3397E27CCAA3}" title="" border="0" align="center" src="133346917_14005550020461n.jpg" sourcename="本地文件" sourcedescription="编辑提供的本地文件" /></p>
+<p>    3. 部分电力企业对信息安全等级保护工作重视不够，定级、备案、测评、整改等环节的各项要求落实不严，主要体现在：</p>
+<p>    （1）定级环节报备材料填写不完整，企业信息系统的定级数量掌握不全面，存在漏定、定级不准等情况。</p>
+<p>    （2）备案环节存在备案不积极、备案不及时、未按要求备案等情况。</p>
+<p>    （3）信息系统的测评工作未按国家有关频次要求开展，部分信息系统测评效果不佳。</p>
+<p>    （4）测评整改意见和建议落实不彻底或整改不全面。</p>
+<p align="center"><img style="WIDTH: 600px; HEIGHT: 321px" id="{49370F00-0F0C-49FC-A677-18E1BB46B1AE}" title="" border="0" align="center" src="133346917_14005550533901n.jpg" sourcename="本地文件" sourcedescription="编辑提供的本地文件" /></p>
+<p>    （二）技术方面的主要问题</p>
+<p>    4. 部分发电企业与电网企业之间的信息系统边界防护有待加强。</p>
+<p align="center"><img style="WIDTH: 598px; HEIGHT: 202px" id="{9F3361E8-0A9E-4A70-8353-256AC2AD7E34}" title="" border="0" align="center" src="133346917_14005550806241n.jpg" sourcename="本地文件" sourcedescription="编辑提供的本地文件" /></p>
+<p>    5. 部分企业电力二次系统安全防护设备运行维护不及时、安全配置不完整，主要体现在：</p>
+<p>    （1）部分企业电力二次系统信息安全防护措施落实不到位，普遍存在补丁升级不及时、弱口令、审计薄弱等问题。</p>
+<p>    （2）部分企业电力二次系统中信息系统漏洞检测、安全加固等工作开展不及时、或未定期开展。</p>
+<p>    （3）部分企业电力二次系统安全防护应急预案存在事故预想不全面、内容不完整、相关要求缺乏可操作性等问题，缺少演练、培训和更新的相关内容。</p>
+<p>    （4）部分企业未按要求开展电力二次系统安全防护评估工作。</p>
+<p>    （5）部分发电企业在基础设施、机房环境等方面较为薄弱，不满足信息系统安全等级保护的基本要求。</p>
+<p align="center"><img style="WIDTH: 599px; HEIGHT: 400px" id="{1B07259B-1116-4857-9AD3-4EE526AD5DE1}" title="" border="0" align="center" src="133346917_14005551164831n.jpg" sourcename="本地文件" sourcedescription="编辑提供的本地文件" /></p>
+<p><strong>    三、 监管意见</strong></p>
+<p>    （一）强化组织保障体系建设。各电力企业要梳理网络与信息安全管理涉及的部门、岗位和人员，进一步明确各相关部门，特别是牵头管理部门的权利、责任和义务，明确部门间工作协调机制，各部门要设立信息安全管理专职岗位，责任到人，强化信息安全组织保障体系。</p>
+<p>    （二）建立健全常态化工作机制。各电力企业要深刻认识到电力信息安全与电力生产安全同等重要。要根据国家和行业监管部门有关要求，落实专项资金、制定工作计划，定期对电力二次系统开展安全评估、等级保护测评，形成常态化工作机制。对评估、测评中发现的问题，要安排资金，及时整改，消除安全隐患。</p>
+<p>    （三）统筹做好电力工控PLC设备安全整改工作。各电力企业要按照《关于开展电力工控PLC设备信息安全隐患排查及漏洞整改工作的通知》（国能综安全〔2013〕387号）的有关要求，根据实际情况，统筹安排，采取召回、固件升级、老旧设备更新等方式分批分期开展电力工控PLC设备的整改加固工作。新建系统中要选用安全、可靠、可控的PLC等工控设备。</p>
+<p>    （四）强化信息安全人才队伍建设。各电力企业要面向公司领导、相关部门主要负责人和企业员工，定期组织开展信息安全政策宣贯培训，提高领导层的认识，提高员工信息安全防范意识。同时要制定培训计划，派送技术人员参加行业和其它专业机构举办的信息安全培训，提高信息安全从业人员的专业技术水平。</p>
+<p>    （五）加大科技支撑力度。各电力企业要进一步加大科技投入，针对电力行业重要信息系统（尤其是生产监控系统）的实际特点及技术发展情况，充分发挥科研院所、高等院校的科研创新能力，深入开展基于可信计算的系统安全免疫、电力工控设备信息安全漏洞的监测/检测、信息系统安全审计等内容研究，切实保证电力企业重要信息系统的安全可靠运行。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

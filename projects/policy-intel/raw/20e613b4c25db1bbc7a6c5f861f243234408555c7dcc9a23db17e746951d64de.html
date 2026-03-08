@@ -1,0 +1,215 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310787344.12.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.112865.1310787344"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="《12398能源监管热线投诉处理办法》《12398能源监管热线举报处理办法》政策解读" />
+<meta name="PubDate" content="2024-11-22 19:03:11" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+《12398能源监管热线投诉处理办法》《12398能源监管热线举报处理办法》政策解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+《12398能源监管热线投诉处理办法》《12398能源监管热线举报处理办法》政策解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2024-11-22
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　为了进一步规范12398能源监管热线（以下简称12398热线）投诉举报处理工作，国家能源局组织修订了《12398能源监管热线投诉举报处理办法》，形成了《12398能源监管热线投诉处理办法》《12398能源监管热线举报处理办法》（以下简称《投诉办法》《举报办法》）。现将有关事项解读如下。</p>
+<p>　<strong><font color="navy">　一、《投诉办法》《举报办法》出台的背景</font></strong></p>
+<p>　　为规范12398热线集中管理后的投诉举报工作，2017年1月，<span>国家能源</span>局出台了《12398能源监管热线投诉举报处理办法》，有效保障了12398热线工作的规范运行。近年来，随着12398热线知晓度大幅提升，投诉举报接收渠道拓展延伸，12398热线的功能作用不断深化，投诉举报工作量大幅攀升，热线工作面临许多新的挑战，该办法的部分内容已难以适应当前工作需要。为进一步优化调整投诉举报处理制度及相关工作机制，国家能源局经认真研究和广泛征求意见，形成《投诉办法》《举报办法》。</p>
+<p><strong><font color="navy">　　二、《投诉办法》《举报办法》的主要修订内容</font></strong></p>
+<p>　　为了充分发挥投诉举报制度的监管效能和民生作用，有效规范12398热线投诉举报工作的运行管理，我们对现有投诉举报制度进行了全面优化完善，重点在以下几个方面进行了修订：</p>
+<p>　　（一）分开设置投诉举报制度。考虑投诉、举报在问题性质、处理责任主体、处理依据、处理流程等方面存在较大不同，同时参考其他部委经验做法，此次修订将《12398能源监管热线投诉举报处理办法》分为《投诉办法》和《举报办法》，《投诉办法》主要处理自然人、法人或者其他组织对能源企业提供的用能服务保障不满意、主张维护用能权益的诉求，《举报办法》主要处理涉嫌违法违规的事项。</p>
+<p>　　（二）明确派出机构、能源企业职责。《投诉办法》结合能源领域投诉事项特点，明确了能源企业总部的投诉办理主体责任，派出机构的投诉办理监管责任和异议申诉处理责任。为确保能源企业充分有效履行责任，设置了派出机构全过程监管、抽查检查、督办调查等制度，强化对投诉办理监管。《举报办法》明确由派出机构对辖区内的举报事项进行统一处理，并对派出机构的处理流程进行了规范。</p>
+<p>　　（三）优化投诉处理流程。对于反映人寻求帮助、主要反映存在用能纠纷且反映事项不存在违法行为的，定为投诉事项，由能源企业总部牵头履行处理职责。同时，对于投诉人对能源企业处理不满的，为投诉人设置了救济环节——向派出机构申诉，申诉事项由派出机构进行调查处理，可实现对能源企业投诉处理的有效监管。</p>
+<p>　<strong><font color="navy">　三、《投诉办法》《举报办法》组织实施</font></strong></p>
+<p>　　国家能源局将抓好《投诉办法》《举报办法》出台后续组织实施工作，从加强组织保障、健全配套制度、抓好监督落实等方面，要求能源央企总部做好相应衔接、处理工作，优化内部流程机制；要求国家能源局各派出机构建立健全相应监督管理制度，强化全流程全环节管控；加强宣传引导，做好制度宣讲与咨询工作，有效规范制度运行，切实发挥好投诉举报制度的规范引领作用，维护好人民群众的用能权益。</p>
+<p>　　《投诉办法》《举报办法》自2025年1月1日起施行，《12398能源监管热线投诉举报处理办法》同时废止。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011124141310787344</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011124141310787344")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011124141310787344" border="0" /></noscript></div>   </body>
+</html>

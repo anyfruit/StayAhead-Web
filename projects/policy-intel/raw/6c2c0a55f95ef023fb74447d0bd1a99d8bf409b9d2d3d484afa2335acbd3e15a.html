@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局 国家安全监管总局关于推进电力安全生产标准化建设工作有关事项的通知 国能安全〔2015〕126号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局 国家安全监管总局关于推进电力安全生产标准化建设工作有关事项的通知 国能安全〔2015〕126号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2015-00028 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2015-04-20 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020150428573296584805.jpg" OLDSRC="W020150428573296584805.jpg" /></font></p><p align="center"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">国能安全〔2015〕126号 </font></p><p align="center"><font style="font-size: 18pt" face="楷体_GB2312"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020150428573296588401.png" OLDSRC="W020150428573296588401.png" /></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">国家能源局 国家安全监管总局关于推进 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">电力安全生产标准化建设工作 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">有关事项的通知 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">国家能源局各派出机构，各省、自治区、直辖市及新疆生产建设兵团安全生产监督管理局，国家电网公司、南方电网公司，华能、大唐、华电、国电、中电投集团公司，各有关单位： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　按照国务院安委会的统一部署，国家能源局会同国家安全监管总局积极推进电力安全生产标准化建设工作（下简称“标准化建设”），相继出台了《关于深入开展电力安全生产标准化工作的指导意见》、《电力安全生产标准化达标评级管理办法》等规范性文件，并印发了发电企业、电网企业、电力工程建设项目和电力勘测设计、建设施工企业等标准化规范和达标评级标准，形成了较为完善的标准化达标评级制度和标准体系。按照工作要求，电力企业全面推进标准化建设，截至2014年底，全国大中型发电企业基本完成达标评级任务，电网企业、电力工程建设项目和电力勘测设计、建设施工企业标准化建设稳步推进。通过标准化建设工作，进一步提高了电力企业本质安全水平和防范事故能力。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　为贯彻落实新颁布的《中华人民共和国安全生产法》和国务院简政放权工作要求，结合电力安全生产标准化标准规范体系已经较为完备的实际情况，决定自本通知印发之日起，电力安全生产标准化建设工作由电力企业按照电力安全生产标准化标准规范自主开展，国家能源局及其派出机构不再组织电力企业安全生产标准化达标评级工作。现将有关事项通知如下。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　一、标准化建设工作由电力企业自主开展。电力企业要落实《中华人民共和国安全生产法》等法律法规，按照相关标准规范，强化自主管理，继续加强安全生产标准化建设。要将标准化建设作为企业日常安全管理的重要内容，结合本单位实际和安全风险预控体系建设，进一步完善安全生产管理标准、作业标准和技术标准，全方位和持续改进地开展标准化建设工作，促进企业安全生产水平的不断提升。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二、电力企业要认真贯彻落实《国务院安全生产委员会关于加强企业安全生产诚信体系建设的指导意见》（安委〔2014〕8号）和《电力安全生产监督管理办法》（国家发展改革委令第21号），依法依规、诚实守信开展标准化建设工作。国家能源局派出机构、各地安全监管部门对未开展标准化建设的电力企业，应责令其限期完成；对拒不开展标准化建设和弄虚作假的，应将其列入安全生产不良信用记录；对未开展标准化建设和按照相关标准规范自评未达到70分（小型发电企业除外），并发生电力事故的，依法依规责令其停产整顿。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三、电力企业要对照电力安全生产标准化规范及标准，结合日常安全大检查工作，按照“边查边改”的原则，每年组织开展标准化自查自评工作，并将经上级单位审批的自评报告抄送当地派出机构，作为开展标准化工作的依据。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　国家能源局及其派出机构不再受理现场查评申请，不再颁发证书和牌匾。目前已经开展第三方现场查评工作（含一级标准化）的，经专家审核后，由有关派出机构在6月30日前公示、确认。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　四、能源监管机构、各地安全监管部门要加强监督指导，结合日常安全监管工作，通过安全生产风险预控体系建设、安全生产诚信体系建设、安全检查、专项监管和问题监管等方式，督促电力企业开展标准化建设工作。要结合电力安全事故（事件）调查处理，查找电力企业标准化建设工作中存在的突出问题，依法依规予以处理。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　五、国家能源局、原国家电监会、国家安全监管总局印发的关于电力安全生产标准化建设方面的相关文件与本通知有不一致的，按照本通知执行。 </font><font style="font-size: 12pt; line-height: 200%">　　</font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">国家能源局&nbsp;&nbsp;&nbsp;国家安全监管总局&nbsp;&nbsp;&nbsp; &nbsp;</font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">2015年4月20日&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

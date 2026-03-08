@@ -1,0 +1,1609 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="135056890.11.1002.0"/><meta name="pageid" content="11200.1157.0.0.1117575.0.0.0.0.0.111523.135056890"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="2015年全国6000千瓦及以上电厂发电设备平均利用小时情况" />
+<meta name="PubDate" content="2016-01-29 11:39:33" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+2015年全国6000千瓦及以上电厂发电设备平均利用小时情况---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2015年全国6000千瓦及以上电厂发电设备平均利用小时情况
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2016-01-29
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    据中电联2015年电力工业统计快报统计，受电力需求增长放缓、新能源装机容量占比不断提高等因素影响，全国6000千瓦及以上电厂发电设备平均利用小时继续下降，2015年全国发电设备平均利用小时为3969小时，同比降低349小时，是1978年以来的最低水平。</p>
+<p>    2015年底全国水电装机容量3.2亿千瓦，设备平均利用小时3621小时，同比降低48小时。与上年相比，一半省份水电设备平均利用小时同比下降，其中广东、海南和内蒙古下降超过1000小时。在水电装机容量超过500万千瓦的13个省份中，6个省份水电设备平均利用小时同比下降，其中广东同比下降1885小时,甘肃同比下降494小时,青海、湖北、四川和重庆降幅超过200小时。</p>
+<p>    2015年底全国火电装机容量9.9亿千瓦，设备平均利用小时4329小时，同比降低410小时，是1978年以来的最低水平。其中，海南、宁夏和江苏火电设备平均利用小时超过5000小时，分别为5586、5422和5125小时，内蒙古、青海等9个省份超过4500小时；湖南、吉林等6个省份低于3500小时，其中，云南和西藏分别仅有1879和74小时。与上年相比，除江西外其他省份火电利用小时均有不同程度下降，其中，云南和重庆下降超过1000小时，福建、广西等11个省份下降超过500小时。</p>
+<p>    2015年底全国核电装机容量2608万千瓦，设备平均利用小时7350小时，同比下降437小时。</p>
+<p>    2015年底全国并网风电装机容量12934万千瓦，设备平均利用小时为1728小时，同比下降172小时。分省来看，福建、云南风电平均利用小时分别达到2658和2573小时。在风电装机容量超过300万千瓦的13个省份中，云南、内蒙古、河北、山东、辽宁和江苏风电设备平均利用小时超过全国平均水平，其中，云南风电平均利用小时比全国平均水平多845小时；吉林、贵州和甘肃风电平均利用小时分别仅有1430、1199和1184小时；除云南、辽宁和山东同比增加外，其他10个省份的风电平均利用小时同比下降，其中新疆下降523小时。</p>
+<p>    2015年全国6000千瓦及以上电厂发电设备平均利用小时及同比增减情况分别见附表1和附表2。</p>
+<p>    <font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><b><span style="FONT-FAMILY: 宋体; FONT-SIZE: 12pt">附表</span></b><b><span style="FONT-FAMILY: 宋体; FONT-SIZE: 12pt">1<span> </span></span></b></font></font></p>
+<div style="LAYOUT-GRID:  15.6pt none">
+<div style="TEXT-ALIGN: center" align="center">
+<table style="BORDER-COLLAPSE: collapse" border="1" cellspacing="0" cellpadding="0" width="102%">
+<tbody>
+<tr style="HEIGHT: 38.25pt">
+<td style="TEXT-ALIGN: center; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 100%; PADDING-RIGHT: 5.4pt; HEIGHT: 38.25pt; PADDING-TOP: 0cm" valign="top" width="100%" colspan="9" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 'Times New Roman','serif'; FONT-SIZE: 16pt">2015</span></b><b><span style="FONT-FAMILY: 华文中宋; FONT-SIZE: 16pt">年</span></b><b><span style="FONT-FAMILY: 'Times New Roman','serif'; FONT-SIZE: 16pt">6000</span></b><b><span style="FONT-FAMILY: 华文中宋; FONT-SIZE: 16pt">千瓦及以上电厂</span></b><b><span style="FONT-FAMILY: 华文中宋; FONT-SIZE: 16pt">发电设备平均利用小时</span></b><b><span style="FONT-FAMILY: 'Times New Roman','serif'; FONT-SIZE: 16pt"> </span></b></p>
+</td>
+</tr>
+<tr style="HEIGHT: 18pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="32%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt"> </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt"> </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 2.86%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="2%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt"> </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 10.58%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="10%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt"> </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 10.58%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="10%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt"> </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 25.6%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="25%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: right" align="right"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt">单位：小时</span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" rowspan="2" width="32%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">地<span><span>  </span></span>区</span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" rowspan="2" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">总计<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 49.62%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="49%" colspan="7" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">其<span><span>       </span></span>中</span></b></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">水电<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">火电<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">核电<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">风电<span></span></span></b></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体; COLOR: black">全<span><span>  </span></span>国</span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">3969 </span></b><b></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">3621 </span></b><b></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">4329 </span></b><b></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">7350 </span></b><b></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">1728 </span></b><b></b></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">北<span><span>  </span></span>京</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3806 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">664 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4158 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1703 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">天<span><span>  </span></span>津</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4453 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4519 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2227 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">河<span><span>  </span></span>北</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4116 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">563 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4846 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1808 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">山<span><span>  </span></span>西</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3744 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1245 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4100 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1697 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">内蒙古<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4050 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1756 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4979 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1865 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">辽<span><span>  </span></span>宁</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3822 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1082 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4343 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">5815 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1780 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">吉<span><span>  </span></span>林</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2742 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1400 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3326 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1430 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">黑龙江<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3519 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1864 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4081 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1520 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">上<span><span>  </span></span>海</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3671 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3716 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1999 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">江<span><span>  </span></span>苏</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4908 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1011 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">5125 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">8308 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1753 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">浙<span><span>  </span></span>江</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4019 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2137 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3950 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">7639 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1887 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">安<span><span>  </span></span>徽</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4274 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1444 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4541 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1742 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">福<span><span>  </span></span>建</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3996 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3368 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3872 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">6885 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2658 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">江<span><span>  </span></span>西</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4564 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3276 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4927 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2030 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">山<span><span>  </span></span>东</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4587 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">698 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4924 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1795 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">河<span><span>  </span></span>南</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3913 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2655 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4025 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1793 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">湖<span><span>  </span></span>北</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3750 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3620 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4024 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1927 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">湖<span><span>  </span></span>南</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3374 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3363 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3452 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2079 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">广<span><span>  </span></span>东</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4049 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1762 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4028 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">7579 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1689 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">广<span><span>  </span></span>西</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3744 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4380 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3193 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2122 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">海<span><span>  </span></span>南</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4754 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1489 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">5586 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">5776 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1914 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">重<span><span>  </span></span>庆</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3637 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3520 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3708 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2119 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">四<span><span>  </span></span>川</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3946 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4286 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2682 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2360 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">贵<span><span>  </span></span>州</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3933 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3840 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4304 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1199 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">云<span><span>  </span></span>南</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3686 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4276 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1879 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2573 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">西<span><span>  </span></span>藏</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2268 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3118 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">74 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1760 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">陕<span><span>  </span></span>西</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4441 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3063 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4690 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2014 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">甘<span><span>  </span></span>肃</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">2776 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3854 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3778 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1184 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">青<span><span>  </span></span>海</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3052 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3257 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4958 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1952 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">宁<span><span>  </span></span>夏</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4294 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3693 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">5422 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1614 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 32.1%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="32%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">新<span><span>  </span></span>疆</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 18.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="18%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3753 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">3617 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.3%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" colspan="3" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">4730 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.28%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 12.74%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="12%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1571 </span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<span style="FONT-FAMILY: 仿宋_GB2312; FONT-SIZE: 16pt"></span>
+</div>
+</div>
+<p><b><span style="FONT-FAMILY: 华文中宋; FONT-SIZE: 16pt"><font style="FONT-SIZE: 12pt" size="1" face="宋体">附表</font></span></b><b><span style="FONT-FAMILY: 'Times New Roman','serif'; FONT-SIZE: 16pt"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font><span> </span></span></b></p>
+<div style="TEXT-ALIGN: center" align="center">
+<table style="BORDER-COLLAPSE: collapse" border="1" cellspacing="0" cellpadding="0" width="102%">
+<tbody>
+<tr style="HEIGHT: 57.75pt">
+<td style="TEXT-ALIGN: center; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 100%; PADDING-RIGHT: 5.4pt; HEIGHT: 57.75pt; PADDING-TOP: 0cm" valign="top" width="100%" colspan="9" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 华文中宋; FONT-SIZE: 16pt"></span></b><b><b><span style="FONT-FAMILY: 'Times New Roman','serif'; FONT-SIZE: 16pt">2015</span></b><b><span style="FONT-FAMILY: 华文中宋; FONT-SIZE: 16pt">年</span></b><b><span style="FONT-FAMILY: 'Times New Roman','serif'; FONT-SIZE: 16pt">6000</span></b><b><span style="FONT-FAMILY: 华文中宋; FONT-SIZE: 16pt">千瓦及以上电厂发电设备</span></b></b><b><span style="FONT-FAMILY: 华文中宋; FONT-SIZE: 16pt">平均利用小时同比增减情况</span></b><b></b></p>
+</td>
+</tr>
+<tr style="HEIGHT: 18pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="28%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt"> </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt"> </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 6.7%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="6%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt"> </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 10.8%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="10%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt"> </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 10.8%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="10%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt"> </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.34%; PADDING-RIGHT: 5.4pt; HEIGHT: 18pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="28%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: right" align="right"><span style="FONT-FAMILY: 宋体; FONT-SIZE: 10pt">单位：小时</span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" rowspan="2" width="28%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">地<span><span>  </span></span>区</span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" rowspan="2" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">总计<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 56.64%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="56%" colspan="7" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">其<span><span>       </span></span>中</span></b></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">水电<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">火电<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">核电<span></span></span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" valign="top" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">风电<span></span></span></b></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体; COLOR: black">全<span><span>  </span></span>国</span></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">-349 </span></b><b></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">-48 </span></b><b></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">-410 </span></b><b></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">-437 </span></b><b></b></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-FAMILY: 黑体">-172 </span></b><b></b></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">北<span><span>  </span></span>京</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-263 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">1 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-406 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-226 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">天<span><span>  </span></span>津</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-615 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-619 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-23 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">河<span><span>  </span></span>北</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-380 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-64 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-383 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-105 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">山<span><span>  </span></span>西</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-708 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-138 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-713 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-156 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">内蒙古<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-304 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-1222 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-139 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-137 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">辽<span><span>  </span></span>宁</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-113 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-439 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-74 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-1064 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">46 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">吉<span><span>  </span></span>林</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-256 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-201 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-354 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-71 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">黑龙江<span></span></span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-149 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-283 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-65 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-233 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">上<span><span>  </span></span>海</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-47 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-37 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-83 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">江<span><span>  </span></span>苏</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-190 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-13 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-115 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-76 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-311 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">浙<span><span>  </span></span>江</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-379 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">251 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-571 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-229 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-315 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">安<span><span>  </span></span>徽</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-416 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">231 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-440 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">77 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">福<span><span>  </span></span>建</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-468 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">155 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-953 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-371 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">180 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">江<span><span>  </span></span>西</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">90 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">528 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">92 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">157 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">山<span><span>  </span></span>东</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-235 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">183 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-212 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">13 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">河<span><span>  </span></span>南</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-441 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">258 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-477 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-263 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">湖<span><span>  </span></span>北</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-219 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-256 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-141 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-105 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">湖<span><span>  </span></span>南</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-267 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">76 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-449 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">359 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">广<span><span>  </span></span>东</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-454 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-1885 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-550 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-336 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-150 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">广<span><span>  </span></span>西</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-187 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">620 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-921 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">304 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">海<span><span>  </span></span>南</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-241 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-1624 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-96 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">5776 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">269 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">重<span><span>  </span></span>庆</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-1208 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-230 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-1985 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">239 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">四<span><span>  </span></span>川</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-362 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-242 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-870 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-73 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">贵<span><span>  </span></span>州</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-46 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">409 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-181 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-376 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">云<span><span>  </span></span>南</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-303 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">149 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-1000 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">62 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">西<span><span>  </span></span>藏</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">292 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">512 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-630 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">596 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">陕<span><span>  </span></span>西</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-554 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">387 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-618 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">53 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">甘<span><span>  </span></span>肃</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-580 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-494 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-453 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-412 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">青<span><span>  </span></span>海</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-323 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-297 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-444 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">229 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">宁<span><span>  </span></span>夏</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-800 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-488 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-679 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-359 </span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 16.45pt">
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 28.42%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" valign="top" width="28%">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体; COLOR: black">新<span><span>  </span></span>疆</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 14.94%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="14%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-435 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.52%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">397 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-518 </span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 13.48%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; PADDING-TOP: 0cm" width="13%" colspan="2" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">　</span></p>
+</td>
+<td style="BORDER-BOTTOM: windowtext 1pt solid; BORDER-LEFT: medium none; PADDING-BOTTOM: 0cm; PADDING-LEFT: 5.4pt; WIDTH: 16.16%; PADDING-RIGHT: 5.4pt; HEIGHT: 16.45pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; PADDING-TOP: 0cm" width="16%" nowrap="">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 黑体">-523 </span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="TEXT-ALIGN: left; LINE-HEIGHT: 14pt; MARGIN-TOP: 11.25pt" align="left"><span style="FONT-FAMILY: 楷体_GB2312; COLOR: black; FONT-SIZE: 12pt">注：数据来源于中国电力企业联合会。<span></span></span></p>
+<p> </p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

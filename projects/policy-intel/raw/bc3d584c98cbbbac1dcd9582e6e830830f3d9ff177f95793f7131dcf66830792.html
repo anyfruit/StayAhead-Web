@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---德宝直流等10项典型电网工程投资成效监管报告</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">德宝直流等10项典型电网工程投资成效监管报告 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2015-00048 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2015-04-17 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="line-height: 200%"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">国家能源局 </strong></font></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">监管公告 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">2015年第6号 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">（总第23号） </strong></font></p><p align="center"><font style="line-height: 200%"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">德宝直流等10项典型电网工程 </strong></font></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">投资成效监管报告 </strong></font></p><p align="center"><font style="line-height: 200%"><font style="font-size: 12pt"><font style="font-size: 18pt"><strong><font style="font-size: 18pt; line-height: 175%">二〇一五年四月 </font></strong></font></font></font></p><p><font style="font-size: 12pt; line-height: 200%">　　</font><font style="line-height: 200%"><font style="font-size: 12pt; line-height: 200%">为促进电网工程前期科学论证规划，进一步提升电网工程投资成效，提高电网工程运行实效，2014年下半年以来，国家能源局组织开展典型电网工程投资成效监管工作。 </font></font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　一、基本情况 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　本次工作共选取了典型电网工程10项（详见附表），其中跨省区联网工程4项、电厂送出工程2项、满足负荷需要工程2项、网架加强工程2项。在电网企业报送自查报告及相关工程信息的基础上，我局组织相关派出机构、电力规划设计总院、中国电力企业联合会等有关单位对上述10项工程进行了现场核查，从造价控制、运行实效、经济效益、环境保护等方面对这10项工程投产至2013年底的投资成效情况进行了定性和定量的分析 。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　总的来看，工程造价控制未出现超概算现象，但部分工程存在突破核准投资或决算较概算节余较多的情况；多数工程运行实效符合预期，晋东南-南阳-荆门1000千伏交流示范及扩建工程、±500千伏德宝直流工程存在工程利用率偏低、输电能力受限等问题；跨省区联网工程和电厂送出工程中多数电网工程按实际输电量和预计年输电量测算电价低于国家批复电价，海南联网Ⅰ回等2项工程测算电价高于国家批复电价；多数工程环境保护措施执行到位、效果较好，西宁—格尔木电气化铁路供电330千伏输变电工程等2项工程未严格履行国家环保部门的环评手续，内蒙古临河北500千伏输变电工程声环境环保验收不达标。（详见附件） </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　二、存在问题 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　1.个别工程在取得核准文件后调整工程规模，未及时上报核准部门 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　西宁-格尔木电气化铁路供电330千伏输变电工程在取得政府部门核准后，工程实施过程中，由于工程外部条件发生变化，国网青海公司调整了项目规模，但未以书面形式报告核准部门。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　专栏 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　国家发改委以《国家发展改革委关于青海格尔木-甘森等2项330千伏输变电工程项目核准的批复》（发改能源〔2011〕1127号文）核准了西宁-格尔木电气化铁路供电330千伏输变电工程，主要为满足兰州东-西宁-格尔木电气化铁路青海省境内区段的可靠供电，加强青海主网向海西电网的送电断面，兼顾地区负荷供电。工程实施过程中，考虑到日月山-海西-柴达木750千伏输变电工程已在建，工程投运后海西与青海主网之间形成了2回330千伏线路和2回750千伏线路，青海主网向海西电网的送电能力能够满足要求，国网青海省电力公司调整了工程线路建设规模，其中，泉吉~巴音段330千伏线路工程核准规模273.5千米，仅实施巴音~乌兰段126千米；明珠（西海）~圣湖（泉吉）段330千伏线路工程未实施，但未向核准部门报备。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　2.区内电网存在瓶颈，部分跨区联网工程功能未能充分发挥 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　由于西北区域内电网存在瓶颈，±500千伏德宝直流工程华中送西北输电能力未达到设计预期。目前，陕西电网宝鸡-乾县750千伏双回线路与近区330千伏线路存在电磁环网，通过德宝直流受入的部分电力要通过330千伏线路向东输送，由于宝鸡-硖石、雍城-马营线路构成的330千伏断面送电功率受限，四川电网通过德宝直流向陕西电网送电最大不能超过150万千瓦（原设计输电能力为双向300万千瓦），从而限制了德宝直流优化配置资源的能力。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　3.厘清单项输变电工程运维成本难度较大，成本管理有待细化 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　部分电网企业对输电工程采取属地化为主的运维管理方式，供电企业同时承担着不同电压等级工程的运维工作，厘清单项工程的实际运维成本难度较大，电网运维成本的细化有待进一步加强。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　4.个别工程可研深度不够，环评措施的预见性和准确性较差 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　根据《建设项目环境保护管理条例》（国务院令第253号）要求，电网建设项目需在可行性研究阶段开展环境影响评价、编制环评报告书和报批工作。个别项目虽然可研阶段取得了环评批复意见，但是由于可研阶段设计方案深度不够，相应的环评措施预见性和准确性较差，工程竣工后出现环保验收不达标的情况。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　专栏 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　内蒙古临河北500千伏输变电工程前期环境影响评价报告中预测临河北500千伏变电站边界昼夜噪声均满足《工业企业厂界环境噪声排放标准》中2类标准要求，并取得了内蒙古自治区环境保护厅批复。工程竣工后于2012年进行环境保护验收调查，测得该变电站西北侧厂界噪声达到56dB，超过2类标准50dB（夜间）的限值，环保验收不达标。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　5.部分项目未严格履行环评相关政策，竣工环境保护验收管理有待加强 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　为加强项目竣工环境保护验收管理，落实环境保护措施，国家环保总局出台了《建设项目竣工环境保护验收管理办法》（国家环保总局第13号令）等一系列政策，但部分工程未按照相关规定执行。部分工程建成投运后，建设单位未及时组织进行环保验收调查，环保部门未能及时组织环保验收审查并出具验收意见；另外，部分工程未取得环评部门验收合格意见投入正式运行。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　专栏 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　西宁-格尔木电气化铁路供电330千伏输变电工程于2011年6月底竣工投产。按国家环保总局第13号令规定，建设单位工程试生产3个月内应提交环保验收申请，试生产的期限不超过一年，环保部门收到建设项目环保验收申请30天内完成验收。该工程存在以下问题：①2012年9月建设单位委托进行环保验收调查，2012年12月取得省环保厅的试生产批复，与实际竣工投产时间跨度过长。②2013年2月提出环保验收申请，环保部门2013年底才组织验收，该工程至今仍未取得正式的环评验收批复意见。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　6. 部分工程输电量不高，利用小时数较低 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　晋东南-南阳-荆门1000千伏交流示范工程是我国首个交流特高压交流试验示范工程，2011年进行扩建，扩建完成后，实际调度运行最大输电功率为500万千瓦，2012、2013年输电量分别为133.11、123.34亿千瓦时，利用小时数分别为2662、2467小时，工程利用小时数较低。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　7.个别工程成本回收来源不明确，投资回收难度大 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　海南联网Ⅰ回工程主要为海南电网提供负荷备用和事故备用，常年接近空载运行，输电量少，损耗率高，投运至今收入均为负值，工程投资回收难度大。目前南方电网企业主要通过西电东送的利润补贴该联网工程的运行成本，一定程度上降低了电网企业西电东送的经济效益和积极性。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　三、监管意见 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　1.严格落实核准文件，确保能源项目建设规范有序 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　电网企业应严格执行核准文件，避免项目未核先建、批建不一情况发生，确保能源项目建设规范有序。未核先建的工程，应立即停工，在工程核准之前不得继续开工或投入运行；批建不一的工程，应立即整改，按照核准规模投入运行，对于确实需要调整的，应经有资质的咨询机构评估后及时上报核准部门，并向国家能源局派出机构报备。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　2.加强成本精细化管理，合理统计运维费用 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　跨省区输电工程、省内网架加强工程和送出工程的投资成效测算依据实际建设投资及运行成本。目前部分电网企业在属地化运维的管理方式下,厘清不同电压等级单项工程运维成本难度较大。电网企业应加强成本精细化管理，梳理项目运行成本，合理归集运维费用，为成本分析和效益测算提供依据。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　3.建立工程造价分析动态调整机制，提高造价控制水平 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　针对一些项目在不同阶段造价变化幅度较大的问题，深入分析具体原因，为应对特殊时期不可抗力（如冰灾、抗震等原因）引起的造价增加，在造价分析过程中需要对特殊外部因素导致的造价提高部分进行动态调减，以提高造价分析的精度和准度，提高造价控制水平。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　4. 加强电网项目环评与工程设计的衔接，切实做好工程环保工作 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　当前电网项目的环评工作在可研阶段介入，但由于实际工程的复杂性，可研阶段确定的设计方案在初设阶段或施工图阶段常会有局部调整，影响了环评方案的预见性和准确性。需加强电网项目环境影响评价与工程设计的衔接，在电网项目初设及施工图阶段引入环评措施复核机制，若与可研阶段有较大差异，项目建设单位应及时与环保部门沟通，采取相应的调整措施，以避免工程竣工后环保验收不达标。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　5.注重电力规划工作，促进网源协调发展 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　电网和电源应统一规划，协调发展。对于重点输电通道，应统筹配套电源建设时序，加大协调力度，做到网源匹配，避免通道闲置和窝电现象的出现。对于已投产的利用率较低的项目，应研究提高工程利用率的措施，从优化电网结构、合理安排运行方式、统筹受端市场和送端电源等方面研究提出解决方案。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　6.建立合理的电价调整机制，保证工程投资回收及市场主体各方利益 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　对国家批复输电价格的跨区工程，要加强工程成本和收入的定期监管，适时对批复价格进行动态调整；对送出工程和网架加强工程，要定期梳理产业链上下游价格、缓解价格矛盾;对联网备用工程，要按照“谁使用、谁承担”的原则建立合理分摊费用的投资回收机制。通过价格的合理调整，保证工程投资的顺利回收，保障市场各方主体利益。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　</font><font style="line-height: 200%"><font style="font-size: 12pt; line-height: 200%">附件: 德宝直流等10项典型电网工程投资成效分析及评价 </font></font></p><p><font style="font-size: 12pt; line-height: 200%">　　附表：典型电网工程项目基本情况表 </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+<li id="id_appendix1"><a href="./P020150520302362010196.doc">德宝直流等10项典型电网工程投资成效分析及评价.doc</a></li>
+<li><a href="./P020150520302363778349.doc">典型电网工程项目基本情况表.doc</a></li>
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="137714727.13.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.137714727"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局综合司关于开展“互联网+”智慧能源（能源互联网）示范项目验收工作的通知" />
+<meta name="PubDate" content="2019-01-02 15:37:45" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+国家能源局综合司关于开展“互联网+”智慧能源（能源互联网）示范项目验收工作的通知---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局综合司关于开展“互联网+”智慧能源（能源互联网）示范项目验收工作的通知
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2019-01-02
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>各有关省级能源主管部门，有关中央企业集团，有关项目承担单位：</p>
+<p>    为贯彻落实《国务院关于积极推进“互联网+”行动的指导意见》（国发〔2015〕40号）、《国家发展改革委、国家能源局、工业和信息化部关于推进“互联网+”智慧能源发展的指导意见》（发改能源〔2016〕392号，以下简称《指导意见》）的相关工作部署，按照《国家能源局关于组织实施“互联网+”智慧能源（能源互联网）示范项目的通知》（能源科技〔2016〕200号）和《国家能源局关于公布首批“互联网+”智慧能源（能源互联网）示范项目的通知》（国能发科技〔2017〕20号，以下简称《通知》）有关要求，科学、公正、规范、有序推进“互联网+”智慧能源示范项目（以下简称“项目”）验收工作，现就有关事项通知如下。</p>
+<p>    一、根据项目总体进展情况，按照“验收一批、推动一批、撤销一批”的思路推进相关验收和管理工作：</p>
+<p>    （一）对于按期或适度延期后验收的项目，请各有关单位做好验收及相关收尾工作。除验收前已批准撤销的项目外，凡列入“国能发科技〔2017〕20号文”的项目均应进行验收，验收工作原则应于2019年4月底前完成。</p>
+<p>    （二）对于已取得一定进展，但由相关政策性原因造成进展缓慢的项目，请相关地方能源主管部门协调推动解决共性问题，并定期跟踪项目进展，进展情况及时报送我局。</p>
+<p>    （三）对于已实质性终止的项目，以及部分由于“投资主体尚未确定、与当地规划冲突”等原因造成短期内难以取得进展的项目，为确保示范工作的公正性和严肃性，经专家评估后，撤销这些项目的“国家能源局‘互联网+’智慧能源示范项目”称号。</p>
+<p>    二、项目验收工作的组织按照以下原则进行：</p>
+<p>    （一）前期由省级能源主管部门组织申报的项目，由省级能源主管部门组织验收工作，验收工作完成后，以省为单位编制验收报告报送我局。</p>
+<p>    （二）前期由中央企业集团组织申报的项目，由我局组织验收工作，中央企业集团负责开展项目验收形式审查、资料收集、信息报送等工作。</p>
+<p>    三、项目验收工作有关程序如下：</p>
+<p>    （一）项目牵头承担单位应于2018年12月31日前按照项目组织申报情况，分别向省级能源主管部门或中央企业集团提交项目验收申请，同时需提交加盖项目牵头承担单位公章的项目自评价报告等验收文件资料，并对其完整性、真实性、准确性负责。</p>
+<p>    （二）省级能源主管部门或中央企业集团在收到验收申请和项目自评价报告等资料后，应在15个工作日内组织形式审查，并向项目牵头承担单位做出是否同意验收的回复。</p>
+<p>    （三）对于通过形式审查的验收申请，由省级能源主管部门组织验收的项目，验收工作由省级能源主管部门自行安排；由我局组织验收的项目，中央企业集团应将形式审查报告及时报送我局。</p>
+<p>    （四）对于未通过形式审查的验收申请，省级能源主管部门或中央企业集团应及时通知项目牵头承担单位限时补充或修改验收材料。</p>
+<p>    （五）对于需要延期验收的项目，项目牵头单位应在2019年1月31日前按照项目组织申报情况，分别向省级能源主管部门或中央企业集团提出延期申请，说明延期理由和拟延期时间。省级能源主管部门或中央企业集团批准同意后，报我局备案，延期原则上不得超过一次。</p>
+<p>    （六）项目验收组织部门可委托第三方机构负责示范项目的验收工作。第三方机构本着公平、公正、独立的原则，充分发挥第三方作用，开展项目验收工作，提出具有专业性、权威性和公信力的意见，并对相关结论独立承担法律责任。承担项目验收工作的第三方机构执行回避制度。</p>
+<p>    四、关于验收内容及工作重点。项目验收以申报书为主要依据，综合考察项目目标指标、建设实施、成效影响、成果转化、商业推广等方面，具体内容如下：</p>
+<p>    （一）项目执行情况。包括项目建设实施与申报书一致性评价，以及超出申报书范围的超额完成部分评价。</p>
+<p>    （二）经济社会效益。包括项目在保证环境效益目标的基础上，其它社会效益、经济效益与申报书指标的对应情况。</p>
+<p>    （三）项目创新性。依据《指导意见》中的能源互联网发展十大任务要求，综合评估项目在技术手段、运营机制、商业模式上的创新性。</p>
+<p>    （四）成果技术水平。综合评估项目整体或部分的成果技术水平。</p>
+<p>    （五）成果产业化前景。项目成果产业化可行性和产业化阶段评估。</p>
+<p>    五、关于验收专家的有关要求。项目验收专家执行回避制度。专家应覆盖技术、管理和政策等能源互联网涉及的主要领域，并在能源互联网方面具有一定的权威性和代表性，对能源互联网发展具有较强的战略思考和决策咨询能力。专家组总人数原则上不少于7人，确定1名组长。专家组根据《指导意见》《通知》和有关要求，独立、客观、公正地开展验收工作。专家组可以采取审阅资料、实地考察、会议审查等方式进行评审，根据需要，可以采取一种或多种方式进行。专家经过认真审查和质询，填写《“互联网+”智慧能源（能源互联网）示范项目验收专家评议表》（详见附件1），专家组讨论形成《“互联网+”智慧能源（能源互联网）示范项目验收意见》（详见附件2）。依据《“互联网+”智慧能源（能源互联网）示范项目验收专家评议表》和《“互联网+”智慧能源（能源互联网）示范项目验收意见》，确定项目验收分为通过和不通过两种。</p>
+<p>    六、项目验收组织部门根据验收专家组验收意见，形成验收结论，填写《“互联网+”智慧能源（能源互联网）示范项目验收结论书》（详见附件3）。对于由省级能源主管部门组织验收的项目，省级能源主管部门应于2019年4月底前汇总本省项目验收情况，形成本省项目验收总结报告，报送我局备案。我局将通过抽查、复查等方式，对项目验收工作程序、内容、质量和结论进行监督检查。</p>
+<p>    七、项目验收工作相关责任追究按照国家相关法律法规执行。对项目承担单位、第三方专业机构和验收专家存在失职，渎职，滥用职权，玩忽职守，徇私舞弊，弄虚作假等违纪违法行为的，将按照国家相关规定追究相关单位和责任人的责任。涉嫌犯罪的，移送司法机关处理。</p>
+<p>
+<p>    附件：<a href="../../137714727_15464144169891n.doc" target="_blank">1.“互联网+”智慧能源（能源互联网）示范项目验收专家评议表</a></p>
+<p>    <a href="../../137714727_15464144823731n.doc" target="_blank">2.“互联网+”智慧能源（能源互联网）示范项目验收意见</a></p>
+<p>    <a href="../../137714727_15464145104461n.doc" target="_blank">3.“互联网+”智慧能源（能源互联网）示范项目验收结论书</a></p>
+<p>
+<p>
+<p>
+<p style="TEXT-ALIGN: right" align="right">    国家能源局综合司     </p>
+<p style="TEXT-ALIGN: right" align="right">    2018年12月28日     </p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

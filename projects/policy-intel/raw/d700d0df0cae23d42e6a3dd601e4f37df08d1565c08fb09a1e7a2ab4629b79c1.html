@@ -1,0 +1,262 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局综合司关于进一步做好主汛期电力行业防汛抗洪减灾工作的通知</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局综合司关于进一步做好主汛期电力行业防汛抗洪减灾工作的通知 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2017-00096 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2017-06-29 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="line-height: 200%; font-size: 12pt">　　<strong><font style="font-size: 18pt">国家能源局综合司关于进一步做好主汛期 </font></strong></font></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">　　电力行业防汛抗洪减灾工作的通知 </strong></font></p><p align="center"><font style="line-height: 200%; font-size: 12pt">　　国能综通安全[2017]51号 </font></p><p><font style="line-height: 200%; font-size: 12pt">各省（自治区、直辖市）、新疆生产建设兵团发展改革委（能源局）、经信委（工信委），各派出能源监管机构，大坝中心，全国电力安委会企业成员单位: </font></p><p><font style="line-height: 200%; font-size: 12pt">　　6月24日6时许，四川省阿坝藏族羌族自治州茂县叠溪镇新磨村突发山体高位垮塌，造成40余户农房、100余人被掩埋，岷江支流松坪沟河道堵塞2公里。灾害发生后，党中央、国务院高度重视，习近平总书记、李克强总理立即作出重要指示批示，要求全力组织搜救被埋人员，尽最大努力减少人员伤亡。当前，南方的强降雨仍在持续，部分地区发生较重洪涝灾情，沿海地区台风灾害也进入多发重发季节，防汛抗洪工作已到了关键时期。为落实《关于认真贯彻中央领导重要指示批示精神切实做好防汛抗洪减灾工作的紧急通知》（国汛办电〔2017〕114号）要求以及国家防总第二次全体会议精神，进一步做好主汛期电力行业防汛抗洪减灾工作，现将有关要求通知如下： </font></p><p><font style="line-height: 200%; font-size: 12pt">　<strong>　一、进一步提高思想认识，着力强化责任担当 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　据气象预测，今年盛夏气候状况总体偏差，极端气候事件多发，珠江、太湖、淮河以及长江可能发生较大洪水，辽河、第二松花江、黄河及海河可能发生暴雨洪水，台风可能集中生成并频繁登陆我国，防汛形势十分严峻。6月24日，习近平总书记对当前防汛工作作出重要指示，要求各地和各有关部门加强灾害防范，排查各种隐患，确保人民群众生命财产安全。李克强总理作出重要批示，要求切实加强各类灾害防范和安全生产工作，保证人民群众生命财产安全。各单位要清醒认识当前防汛抗洪严峻形势，坚决克服麻痹思想和侥幸心理，切实把思想和行动统一到中央的要求上来，立足防大汛、抗大洪、防强台、抢大险、救大灾，强化防汛抗洪责任落实，增强担当意识，全力做好防汛抗洪抢险救灾各项工作。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>二、继续深入开展防汛检查，及时消除安全隐患 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　各单位要在前一阶段安排部署的基础上，进行再检查、再督促、再落实，继续深入开展防汛检查工作，使隐患排查进一步制度化、精细化、规范化，确保及时消除安全隐患。要加强对容易发生山洪和地质灾害的重要线路走廊、变电站、水电站大坝和电力建设工程现场的隐患排查，科学地开展山洪和地质灾害危险性评估和应急处置措施论证，严防山洪和地质灾害引发的电力安全事故。特别是电力建设工程要切实开展山洪和地质灾害风险辨识，在选择生活办公营地时避开不稳定斜坡、高陡边坡和弃渣场、贮灰场、尾矿库（矿区）等区域。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　<strong>　三、加强水电站大坝安全管理，确保大坝度汛安全 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　有关电力企业要结合当前防汛形势，加强水电站水库周边地区以及病险大坝的除险加固和隐患排查治理，要严格遵守批准的汛期调度运用计划、水库运用与电站运行调度规程，严禁擅自抬高水位。要强化水电站大坝等主体建筑物的巡查防守，一旦发现险情，第一时间组织抢护，及时报告政府有关部门，确保防洪安全。要及时向大坝中心报送降雨量、最高库水位、最大入库流量、泄洪以及超汛限水位等水电站大坝汛情信息，提高汛情信息报送的时效性和准确性。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　<strong>　四、强化监测预警预报，有效应对汛期突发事件 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　各单位要加强与相关防汛指挥机构及当地气象、国土、水文等部门的沟通联系，密切监视天气变化和雨水汛情发展，进一步完善与各部门预警应急联动机制，及时掌握暴雨、洪水、泥石流等自然灾害预警信息，预判防汛形势，提前采取措施，特别是在强降雨来临时要提前组织山洪和地质灾害易发地段受威胁人员安全疏散转移。要积极组织开展针对山洪和地质灾害的防灾知识教育培训和应急演练工作，着力强化一线人员防灾避险意识，加强应急抢险救援队伍的专业技能培训，不断提高防汛应急处置能力。要加强应急值班值守工作，保证防汛应急快速反应，有效处置汛期突发事件。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　<strong>　五、落实安全监管责任，形成安全监管合力 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　各派出能源监管机构要会同地方有关能源管理部门积极落实安全监督管理责任，加强协调配合，根据各地区汛情发展形势，对重点防汛企业、重点防汛大坝、重点防汛工程进行再检查，督促电力企业落实防汛抗洪主体责任，落实各项防汛抗洪措施。大坝中心要充分利用水电站大坝汛情监测系统，强化大坝度汛监测预警工作，按周通报水电站大坝汛期运行安全情况，及时发布预警信息，督促做好水电站大坝安全度汛工作。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　</font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　国家能源局综合司 </font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　2017年6月29日 </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div><IFRAME border=0  name=search marginWidth=0 frameSpacing=0 
+                              marginHeight=0 
+                              src="http://www.nea.gov.cn/2017/201708bottom.htm" frameBorder=0 
+                              noResize width=100% height=120 scrolling=no 
+                              vspale="0"></IFRAME>
+
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

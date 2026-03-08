@@ -1,0 +1,239 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="138344611.11.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11251.138344611"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="2019年6月事故通报" />
+<meta name="PubDate" content="2019-08-28 10:50:14" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+2019年6月事故通报---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2019年6月事故通报
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2019-08-28
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　<strong>一、总体情况</strong></p>
+<p>　　6月份，全国没有发生较大以上电力人身伤亡事故，没有发生电力设备事故，没有发生电力系统水电站大坝垮坝、漫坝以及对社会造成重大影响的事件。</p>
+<p>　　6月份，全国发生电力人身伤亡事故4起、死亡4人，同比事故起数增加2起、死亡人数增加2人。其中，发生电力生产人身伤亡事故1起、死亡1人，同比起数、死亡人数均持平；发生电力建设人身伤亡事故3起、死亡3人，同比起数增加2起、死亡人数增加2人。</p>
+<p>　　6月份，未发生直接经济损失100万元以上的电力设备事故，同比起数减少2起。未发生电力安全事件，同比起数减少2起。</p>
+<p>　<strong>　二、电力人身伤亡事故简况</strong></p>
+<p>　　（一）“6·11”青海省中广核太阳能德令哈有限公司维护作业高处坠落一般人身死亡事故</p>
+<p>　　6月11日，青海省中广核太阳能德令哈有限公司发生人身死亡事故，1人死亡。中广核太阳能德令哈有限公司德令哈光热电站试运行期间，作业人员进行3号导热油循环泵入口过滤器清理作业准备过程中，未落实“彻底排油、控温、着防护服”要求即关闭排气阀、掀起过滤器端盖开始作业，导致高温导热油闪沸，高温油气从端盖缝隙突然喷出。1名作业人员为躲避高温油气，翻越操作平台护栏跌落到地面（操作平台与地面落差9米），造成1人死亡。</p>
+<p>　　业主单位及法定代表人：中广核太阳能德令哈有限公司，赵雄</p>
+<p>　　业主单位的上级单位及法定代表人：中广核新能源控股有限公司，李亦伦</p>
+<p>　　施工单位及法定代表人：中核华誉工程有限责任公司，卢俊生</p>
+<p>　　施工单位的上级单位及法定代表人：山东三维石化工程股份有限公司，曲思秋</p>
+<p>　　（二）“6·12”内蒙古电力乌兰察布电业局在建工程触电一般人身死亡事故</p>
+<p>　　6月12日，内蒙古电力乌兰察布电业局发生人身死亡事故，1人死亡。分包单位乌兰察布市凯源电力工程有限责任公司在内蒙古电力（集团）有限责任公司乌兰察布电业局商都供电分局配网10千伏线路工程施工中，作业人员在跨越省际通道独立档跨路架线施工时，牵引线触碰附近10千伏带电线路，致作业人员触电，造成1人死亡。</p>
+<p>　　业主单位及法定代表人：内蒙古电力(集团)有限责任公司，王玉成</p>
+<p>　　施工单位及法定代表人：乌兰察布电力实业总公司，刘海波</p>
+<p>　　施工单位的上级单位及法定代表人：内蒙古电力(集团)蒙电控股有限责任公司，李福荣</p>
+<p>　　分包单位：乌兰察布市凯源电力工程有限责任公司，王立军</p>
+<p>　　（三）“6·20”内蒙古自治区华润电力（锡林郭勒）有限公司在建工程灼烫一般人身死亡事故</p>
+<p>　　6月20日，内蒙古自治区华润电力（锡林郭勒）有限公司发生人身死亡事故，1人死亡。中国电建集团河南工程有限公司作业人员在华润电力（锡林郭勒）有限公司内蒙古五间房电厂建设工程中，对智能换热机组系统开展检修作业时，热力管道堵板突然爆裂，蒸汽外泄，造成1人死亡。</p>
+<p>　　业主单位及法定代表人：华润电力（锡林郭勒）有限公司，赵后昌</p>
+<p>　　业主单位的上级单位及法定代表人：华润电力投资有限公司北方分公司，李向阳</p>
+<p>　　施工单位及法定代表人：中国电建集团河南工程有限公司，王海波</p>
+<p>　　施工单位的上级单位及法定代表人：中国电力建设集团有限公司，晏志勇</p>
+<p>　　（四）“6·22”国家能源集团辽宁龙源新能源发展有限公司朝阳分公司维护作业物体打击一般人身死亡事故</p>
+<p>　　6月22日，国家能源集团辽宁龙源新能源发展有限公司朝阳分公司北票桃花山风电场发生人身死亡事故，1人死亡。国电联合动力技术有限公司所属北京国电思达科技有限公司在辽宁龙源北票桃花山风电场进行风机维护过程中，外包单位包头市蒙鲁工程机械租赁有限公司在完成检修作业后，装载工器具准备转场撤离时，板车司机违规进入起重吊运区域，吊运的轮毂工装底座突然从距离地面5米左右高度脱落，砸倒板车司机，造成1人死亡。</p>
+<p>　　业主单位及法定代表人：辽宁龙源新能源发展有限公司朝阳分公司，盛晓明</p>
+<p>　　业主单位的上级单位及法定代表人：辽宁龙源新能源发展有限公司，金冀</p>
+<p>　　施工单位及法定代表人：北京国电思达科技有限公司，毛经宇</p>
+<p>　　施工单位的上级单位及法定代表人：国电联合动力技术有限公司，褚景春</p>
+<p>　　外包单位及法定代表人：包头市蒙鲁工程机械租赁有限公司，刘道春</p>
+<p>　<strong>　三、防范措施要求</strong></p>
+<p>　　2019年6月是第18个全国安全生产月，电力行业人身伤亡事故较去年同期增加2起，反映出有关电力企业在迎峰度夏生产期间和基建工程作业高峰期对安全管理不够重视，未能落实安全生产月提出的“防风险、除隐患、遏事故”总要求，盲目抢工期、安全措施不到位、作业人员防护意识差等问题仍然突出。结合当前全国安全生产形势和下一阶段电力安全生产工作，提出如下要求。</p>
+<p>　　（一）严格“两票”执行管理。各单位要严格落实“两票”责任，层层把关，保证工作票的安全措施完善并正确实施，切实提高作业人员思想认识，狠抓制度执行，严肃劳动纪律。新能源领域的企业应尽快建立生产作业管理标准，规范操作程序，提高管理和技术人员知识和技能水平，不断完善安全管理制度，提升安全生产管理水平。</p>
+<p>　　（二）认真开展风险辨识和安全交底工作。各单位应加强作业现场的风险控制措施，工作开工前，应严格按照施工方案和“三措”进行风险辨识，当作业现场发生变化时，应根据变化情况重新进行风险辨识和安全技术交底。切实加强对施工现场安全管理，加大对职工及外委人员的安全教育培训，保证作业人员掌握本岗位的安全操作技能和对危险因素的认知，规范作业人员的行为，严格遵守规章制度，杜绝违章操作。</p>
+<p>　　（三）施工前严格落实安全技术交底要求。施工前，项目管理技术人员应向作业人员进行安全技术交底，如实告知作业场所和作业过程中可能存在的风险因素、防范措施以及现场应急处置预案，检查作业人员的个人防护用品是否符合要求。作业人员应严格按照审批的施工方案作业，严禁违规操作。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

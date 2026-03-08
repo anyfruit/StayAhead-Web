@@ -1,0 +1,513 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="133698376.13.200.0"/><meta name="pageid" content="11200.1157.0.0.1116460.0.0.0.0.0.11247.133698376"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>
+关于全国煤矿瓦斯防治先进集体和先进个人拟表彰对象名单的公示---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/static/default/js/public/header.js"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="hr_10"></div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+关于全国煤矿瓦斯防治先进集体和先进个人拟表彰对象名单的公示
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2014-10-08
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    经中央批准，人力资源社会保障部、发展改革委、科技部、安全监管总局决定表彰一批全国煤矿瓦斯防治先进集体和先进个人。为体现公开、公平、公正原则，充分发扬民主，广泛听取意见，主动接受监督，保证人民群众的知情权、参与权、选择权和监督权，现将各归口推荐单位推荐的全国煤矿瓦斯防治先进集体和先进个人名单予以公示。如有不同意见，请于2014年10月13日17时前向全国煤矿瓦斯防治评选表彰工作领导小组办公室或国家表彰奖励办公室反映（信函以到达日邮戳为准）。反映情况要客观真实，以单位名义反映情况的材料需加盖单位公章，以个人名义反映情况的材料要署本人真实姓名并提供联系方式。</p>
+<p>    <strong>评选表彰工作领导小组办公室联系方式：</strong></p>
+<p>    电 话：010-68555972 010-68555973</p>
+<p>    传 真：010-68555097</p>
+<p>    电子邮箱：wasiban@ndrc.gov.cn</p>
+<p>    通讯地址：北京市西城区月坛南街38号（100824）</p>
+<p>    <strong>国家表彰奖励办公室联系方式：</strong></p>
+<p>    传 真：010-84234174</p>
+<p>    电子邮箱：pbdbbzc@mohrss.gov.cn</p>
+<p>    通讯地址：北京市东城区和平里东街3号（100013）</p>
+<p>    附件：1.全国煤矿瓦斯防治先进集体拟表彰对象名单</p>
+<p>          2.全国煤矿瓦斯防治先进个人拟表彰对象名单</p>
+<p> </p>
+<p> </p>
+<p></p>
+<p></p>
+<p></p>
+<p style="TEXT-JUSTIFY: distribute; TEXT-ALIGN: right" align="right">    全国煤矿瓦斯防治评选表彰工作领导小组办公室     </p>
+<p style="TEXT-JUSTIFY: distribute; TEXT-ALIGN: right" align="right">    2014年10月8日                  </p>
+<p> </p>
+<p style="TEXT-ALIGN: center" align="center"><strong>附件1</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>    全国煤矿瓦斯防治先进集体拟表彰对象名单</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>（共57个）</strong></p>
+<p></p>
+<p>   <strong> 河北省（1个）</strong></p>
+<p>    冀中能源邯郸矿业集团有限公司陶二煤矿</p>
+<p>    <strong>山西省（5个）</strong></p>
+<p>    吕梁市煤矿通风与瓦斯防治中心</p>
+<p>    山西华润大宁能源有限公司</p>
+<p>    华晋焦煤有限责任公司沙曲矿</p>
+<p>    山西潞安矿业（集团）有限责任公司余吾煤业公司</p>
+<p>    晋城蓝焰煤业股份有限公司成庄矿</p>
+<p>   <strong> 内蒙古自治区（1个）</strong></p>
+<p>    乌达五虎山矿业有限责任公司</p>
+<p> <strong>   辽宁省（3个）</strong></p>
+<p>    辽宁铁法能源有限责任公司大兴煤矿</p>
+<p>    沈阳焦煤股份有限公司</p>
+<p>    抚顺矿业集团有限责任公司老虎台矿</p>
+<p>    <strong>吉林省（2个）</strong></p>
+<p>    吉林煤矿安全监察局辽源监察分局</p>
+<p>    辽源矿业（集团）有限责任公司</p>
+<p>    <strong>黑龙江省（3个）</strong></p>
+<p>    黑龙江省煤矿瓦斯防治工作领导小组办公室</p>
+<p>    黑龙江龙煤矿业集团股份有限公司科技发展部</p>
+<p>    黑龙江龙煤矿业集团股份有限公司七台河分公司新建煤矿</p>
+<p>    <strong>安徽省（4个）</strong></p>
+<p>    淮南矿业（集团）有限责任公司新庄孜煤矿</p>
+<p>    皖北煤电集团有限责任公司祁东煤矿</p>
+<p>    国投新集能源股份有限公司新集二矿</p>
+<p>    淮北矿业股份有限公司祁南煤矿</p>
+<p>    <strong>江西省（2个）</strong></p>
+<p>    上饶县煤矿安全监督管理局</p>
+<p>    江西省煤炭集团有限责任公司乐平矿务局</p>
+<p>    <strong>山东省（1个）</strong></p>
+<p>    胜利油田胜利动力机械集团有限公司</p>
+<p>    <strong>河南省（4个）</strong></p>
+<p>    鹤壁煤电股份有限公司第六煤矿</p>
+<p>    平顶山天安煤业股份有限公司八矿</p>
+<p>    洛阳义安矿业有限公司正村煤矿</p>
+<p>    郑州煤炭工业（集团）有限责任公司大平煤矿</p>
+<p>    <strong>湖南省（1个）</strong></p>
+<p>    湖南省力达能源开发有限公司</p>
+<p>    <strong>重庆市（3个）</strong></p>
+<p>    重庆市煤炭工业管理局瓦斯防治与利用处</p>
+<p>    重庆南桐矿业有限责任公司红岩煤矿</p>
+<p>    重庆松藻煤电有限责任公司渝阳煤矿</p>
+<p>    <strong>四川省（2个）</strong></p>
+<p>    四川煤矿安全监察局安全技术中心</p>
+<p>    四川省煤田地质工程勘察设计研究院</p>
+<p>    <strong>贵州省（3个）</strong></p>
+<p>    永贵能源开发有限责任公司</p>
+<p>    贵州盘江精煤股份有限公司土城矿</p>
+<p>    桐梓县大河煤矿</p>
+<p>    <strong>云南省（2个）</strong></p>
+<p>    曲靖市麒麟区煤炭工业局</p>
+<p>    云南新吉克矿业有限公司</p>
+<p>    <strong>陕西省（3个）</strong></p>
+<p>    陕西煤化集团铜川矿业有限公司陈家山煤矿</p>
+<p>    陕西煤化集团黄陵矿业有限公司一号煤矿</p>
+<p>    陕西煤化集团彬长矿业有限公司大佛寺煤矿</p>
+<p>    <strong>甘肃省（1个）</strong></p>
+<p>    窑街煤电集团有限公司三矿</p>
+<p>    <strong>宁夏回族自治区（1个）</strong></p>
+<p>    宁夏回族自治区经济和信息化委员会煤炭工业处</p>
+<p>    <strong>中央国家机关（5个）</strong></p>
+<p>    国家发展和改革委员会经济运行调节局煤炭处</p>
+<p>    科学技术部社会发展科技司社会事业处</p>
+<p>    国家安全生产监督管理总局财务司资产财务处</p>
+<p>    国家能源局煤炭司煤矿瓦斯防治办公室</p>
+<p>    国家煤矿安全监察局科技装备司法规标准处</p>
+<p>    <strong>中央企业、科研咨询机构（10个）</strong></p>
+<p>    煤矿瓦斯治理国家工程研究中心沙曲项目部</p>
+<p>    煤层气开发利用国家工程研究中心地质规划所</p>
+<p>    神华神东煤炭集团有限责任公司保德煤矿</p>
+<p>    上海大屯能源股份有限公司孔庄煤矿</p>
+<p>    中煤科工集团重庆研究院有限公司</p>
+<p>    煤科集团沈阳研究院有限公司</p>
+<p>    中煤科工集团西安研究院有限公司</p>
+<p>    煤炭工业规划设计研究院有限公司</p>
+<p>    中国石油天然气股份有限公司山西煤层气勘探开发分公司</p>
+<p>    中联煤层气有限责任公司研究中心</p>
+<p> </p>
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>附件2</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>    全国煤矿瓦斯防治先进个人拟表彰对象名单</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>（共186名）</strong></p>
+<p>    <strong>河北省（7名）</strong></p>
+<p>    王国林 河北省能源局煤炭处副调研员</p>
+<p>    谷孟平 河北省煤炭工业安全管理局安全管理处副处长</p>
+<p>    齐茂功 开滦（集团）有限责任公司煤业分公司通风部科长</p>
+<p>    姚志勇 开滦（集团）有限责任公司唐山矿业分公司通风区区长</p>
+<p>    郭 达 开滦（集团）有限责任公司技术管理部副主任</p>
+<p>    张保军 冀中能源股份有限公司通风部主任科员</p>
+<p>    王金宝 冀中能源峰峰集团有限公司通防管理部防突科科长</p>
+<p>   <strong> 山西省（17名）</strong></p>
+<p>    马增明 太原市煤炭工业局瓦斯防治与科技装备处处长</p>
+<p>    姚耀虎 临汾市煤炭工业局一通三防科科员</p>
+<p>    李再志 长治市煤炭工业局瓦斯防治利用科科长</p>
+<p>    成建忠 昔阳县县长助理、煤炭工业局局长</p>
+<p>    高艳龙 吕梁市煤矿通风与瓦斯防治中心主任</p>
+<p>    李先章 大同煤矿集团有限责任公司轩岗煤电公司总工程师</p>
+<p>    魏生强 山西西山煤电股份有限公司东曲矿矿长</p>
+<p>    李苏龙 山西煤炭进出口集团有限公司总工程师</p>
+<p>    张爱科 阳泉煤业(集团)有限责任公司通风部副部长</p>
+<p>    王彦凯 山西潞安矿业（集团）有限责任公司通风处处长</p>
+<p>    李海贵 山西晋城无烟煤矿业集团有限责任公司副总工程师</p>
+<p>    田永东 山西蓝焰煤层气集团有限责任公司总工程师</p>
+<p>    赵祉友 山西蓝焰煤层气工程研究有限责任公司研究室主任</p>
+<p>    梁静涛 山西正华实业集团有限责任公司通风部副部长</p>
+<p>    张锦生 山西兰花集团东峰煤矿有限公司董事长</p>
+<p>    杜 义 晋能有限责任公司副总工程师</p>
+<p>    李晶波 阳泉市大阳泉煤炭有限责任公司副总工程师</p>
+<p>  <strong>  内蒙古自治区（3名）</strong></p>
+<p>    吴 海 内蒙古煤炭科学研究院有限责任公司采矿室主任</p>
+<p>    杨建军 内蒙古庆华集团阿拉善百灵煤炭有限责任公司副经理</p>
+<p>    孙桂梁 乌达五虎山矿业有限责任公司副总工程师</p>
+<p>  <strong>  辽宁省（9名）</strong></p>
+<p>    郝赤军 本溪市安全生产监督管理局副局长</p>
+<p>    赵玉林 阜新市煤炭工业管理局总工程师</p>
+<p>    毕 强 辽宁铁法能源有限责任公司副总工程师</p>
+<p>    韩德义 沈阳焦煤股份有限公司副总工程师</p>
+<p>    马友发（满族）阜新矿业（集团）有限责任公司恒大煤业公司副经理</p>
+<p>    梁维江 辽宁南票煤电有限公司大窑沟矿总工程师</p>
+<p>    刘宝平 北票煤业有限责任公司副总经理</p>
+<p>    韩宝英 抚顺泰和煤炭开发有限公司董事长兼总经理</p>
+<p>    李宪军 阜新市双山煤矿矿长</p>
+<p><strong>    吉林省（4名）</strong></p>
+<p>    朱旭明 长春市发展和改革委员会煤炭电力行业管理办公室主任科员</p>
+<p>    王大伟 长春市双阳区安全生产监督管理局煤矿安全监管科科长</p>
+<p>    董志春 辽源矿业（集团）有限责任公司通风部主任工程师</p>
+<p>    王晶辉 辽源矿业（集团）有限责任公司梅河煤矿副总工程师</p>
+<p><strong>    黑龙江省（9名）</strong></p>
+<p>    于志伟 黑龙江省煤炭生产安全管理局生产技术处处长</p>
+<p>    于宏伟 黑龙江省发展和改革委员会能源处处长</p>
+<p>    张洪伟 鸡西市煤炭生产安全管理局通风科科长</p>
+<p>    李广海 七台河市煤炭生产安全管理局通风科科长</p>
+<p>    李振江 双鸭山市宝山区煤炭生产安全管理局副局长</p>
+<p>    史永德 黑龙江龙煤矿业集团股份有限公司鸡西分公司滴道盛和煤矿副总工程师</p>
+<p>    汤守平 黑龙江龙煤矿业集团股份有限公司七台河分公司新建煤矿副总工程师</p>
+<p>    马良贵 黑龙江龙煤矿业集团股份有限公司鹤岗分公司峻德煤矿抽采区区长</p>
+<p>    陶 健 黑龙江龙煤矿业集团股份有限公司双鸭山分公司通风管理部瓦斯室主任</p>
+<p><strong>    江苏省（2名）</strong></p>
+<p>    童春平 江苏省经济和信息化委员会煤炭处副处长</p>
+<p>    葛逸群 徐州矿务集团有限公司张集煤矿总工程师</p>
+<p><strong>    安徽省（12名）</strong></p>
+<p>    方恒林 安徽省经济和信息化委员会煤炭工业办公室副主任</p>
+<p>    冯烽火 安徽煤矿安全监察局淮北分局主任科员</p>
+<p>    刘西海 安徽煤矿安全监察局淮南分局主任科员</p>
+<p>    严继峰 安徽省能源局煤炭处主任科员</p>
+<p>    李 平 淮南矿业（集团）有限责任公司副总工程师</p>
+<p>    赵俊峰 淮南矿业（集团）有限责任公司地质勘探工程处处长</p>
+<p>    张纯如 淮南矿业（集团）有限责任公司谢桥矿总工程师</p>
+<p>    李秀山 淮南矿业（集团）有限责任公司张集煤矿副总工程师</p>
+<p>    刘延俊 安徽恒源煤电股份有限公司卧龙湖煤矿总工程师</p>
+<p>    孙国清 国投新集能源股份有限公司副总工程师</p>
+<p>    陈家祥 淮北矿业股份有限公司副总工程师</p>
+<p>    王新琨 淮北矿业股份有限公司芦岭煤矿总工程师</p>
+<p><strong>    江西省（6名）</strong></p>
+<p>    王绍勇 江西省能源局综合处调研员</p>
+<p>    彭启和 江西煤矿安全监察局监察一处副调研员</p>
+<p>    黄同发 高安市安全生产监督管理局局长</p>
+<p>    姚永萍 萍乡市煤炭执法监察大队副队长</p>
+<p>    曾县城 丰城矿务局建新煤矿瓦斯抽放班班长</p>
+<p>    邹叙彪 江西新余矿业有限责任公司英岗岭煤矿总工程师</p>
+<p><strong>    山东省（4名）</strong></p>
+<p>    胡能应 兖矿集团有限公司安全监察局副局长</p>
+<p>    尹经梅 山东能源淄博矿业集团有限责任公司通风防尘处处长</p>
+<p>    刘仰玉 郯城安泰能源有限公司总工程师</p>
+<p>    陈宜亮 胜利油田胜利动力机械集团有限公司董事长</p>
+<p><strong>    河南省（12名）</strong></p>
+<p>    李 迎 河南省能源规划建设局副局长</p>
+<p>    孟召明 河南省工业和信息化厅煤炭工业管理办公室主任科员</p>
+<p>    秦孟杰 河南省安全生产监督管理局煤矿安全监察办公室科员</p>
+<p>    刘春孝 河南煤矿安全监察局科技装备处副主任科员</p>
+<p>    蔡寒宇 河南焦作能源有限公司古汉山矿总工程师</p>
+<p>    代林聚 永城煤电控股集团有限公司生产部通风处科长</p>
+<p>    张海庆 平顶山天安煤业股份有限公司八矿总工程师</p>
+<p>    梁子明 平顶山天安煤业股份有限公司通风处科长</p>
+<p>    郭权世 义马煤业集团股份有限公司通风处防突科科长</p>
+<p>    翟 华 郑州煤炭工业（集团）有限责任公司通风部瓦斯科科长</p>
+<p>    孙明闯 河南省煤层气开发利用有限公司工程分公司技术科科长</p>
+<p>    王 涛 许昌新龙矿业有限责任公司副总工程师</p>
+<p><strong>    湖南省（8名）</strong></p>
+<p>    宁放君 湖南省煤炭管理局安全生产监督处副处长</p>
+<p>    陈红辉 湖南煤矿安全监察局娄底监察分局监察一室主任</p>
+<p>    肖 平 娄底市煤炭局安全生产监管科科长</p>
+<p>    李晓明 郴州市宜章县煤炭局局长</p>
+<p>    刘学服 湖南省煤炭科学研究所所长</p>
+<p>    赵 斌 湖南省煤业集团有限公司总工程师</p>
+<p>    苏明清 湖南资江煤业集团有限公司总经理</p>
+<p>    李世生 郴州市嘉禾县萝卜安煤矿矿长</p>
+<p><strong>    广西壮族自治区（2名）</strong></p>
+<p>    刘海洪 广西百色矿务局有限公司安监局局长</p>
+<p>    梁裕新 广西钦州矿务局安全监察局副局长</p>
+<p><strong>    重庆市（12名）</strong></p>
+<p>    张  跃 重庆市发展改革委能源处处长</p>
+<p>    张洪强 重庆市煤炭工业管理局安全监管处处长</p>
+<p>    舒茂全 重庆市南川区煤炭管理局局长</p>
+<p>    洪家彬 重庆煤监局渝中监察分局监察一室主任</p>
+<p>    何  华 重庆市能源投资集团煤炭管理公司瓦斯防治办公室主任</p>
+<p>    郭臣业 重庆市能源投资集团科技有限责任公司瓦斯研究院院长</p>
+<p>    周建明 重庆南桐矿业有限责任公司通风瓦斯部防突科科长</p>
+<p>    胡智力 重庆天府矿业有限责任公司三汇一矿副总工程师</p>
+<p>    陈  飞 重庆天府矿业有限责任公司三汇三矿抽采科科长</p>
+<p>    胡远忠 重庆永荣矿业有限公司永川煤矿通风队队长</p>
+<p>    唐  健 重庆松藻煤电有限责任公司石壕煤矿副总工程师</p>
+<p>    孙仕国 重庆中梁山煤电气有限公司矿业分公司总工室技术主管</p>
+<p><strong>    四川省（8名）</strong></p>
+<p>    喻  龙 四川省能源局煤炭处副主任科员</p>
+<p>    刘益文 四川煤矿安全监察局安全技术中心矿山安全技术培训中心主任</p>
+<p>    王志成 四川省煤田地质工程勘察设计研究院副院长</p>
+<p>    熊建龙 四川省煤田地质工程勘察设计研究院油气瓦斯地质研究所副所长</p>
+<p>    孙文德 四川芙蓉集团实业有限责任公司珙泉煤矿总工程师</p>
+<p>    张光林 四川省煤炭产业集团广能公司李子垭矿副总工程师</p>
+<p>    周小飞 四川省川南煤业有限责任公司鲁班山南矿通风科科长</p>
+<p>    刘  键 川南煤业泸州古叙煤电有限公司石屏一矿通风科科长</p>
+<p><strong>    贵州省（11名）</strong></p>
+<p>    冯元庆 贵州省能源局煤炭处副处长</p>
+<p>    严邦国 贵州省煤矿瓦斯整治领导小组办公室监察专员</p>
+<p>    胡从洋 毕节市煤矿安全生产监督管理局副科长</p>
+<p>    刘发全 贵州盘江精煤股份有限公司火烧铺矿总工程师</p>
+<p>    王 斌 贵州中岭矿有限责任公司副总工程师</p>
+<p>    谢 晶 贵州林东煤业发展有限公司红林煤矿副总工程师</p>
+<p>    周炜光 兖矿贵州黔西能源开发有限公司副总经理兼总工程师</p>
+<p>    索 杰 黔西金坡煤业有限责任公司总工程师</p>
+<p>    梁恩双 桐梓县木瓜镇万顺煤矿总工程师</p>
+<p>    张保东 安顺市安顺煤矿总工程师</p>
+<p>    刘  文 贵州青利集团有限公司荔波分公司总经理</p>
+<p><strong>    云南省（6名）</strong></p>
+<p>    杨 彬 曲靖市煤炭工业局副局长</p>
+<p>    李志坤 富源县煤炭工业局墨红分局局长</p>
+<p>    丁开砚 威信县煤炭工业局局长</p>
+<p>    苗 琦 一九八煤田地质勘探队总工程师</p>
+<p>    韦金荣（壮族）曲靖市麒麟区小窑沟煤矿矿长</p>
+<p>    尹显忠 云南东源煤电股份有限公司恩洪煤矿副矿长</p>
+<p><strong>    陕西省（9名）</strong></p>
+<p>    陈朝辉 陕西省煤炭生产安全监督管理局安全监管处主任科员</p>
+<p>    吴满院 陕西煤业化工集团有限责任公司生产技术环保部主任</p>
+<p>    苏启慧 陕西煤业化工集团铜川矿业有限公司副总工程师</p>
+<p>    李双民 陕西煤业化工集团黄陵矿业有限公司通风部经理</p>
+<p>    王建利 陕西煤业化工集团韩城矿业有限公司通风部部长</p>
+<p>    何建华 陕西煤业化工集团彬长矿业有限公司通风管理部副经理</p>
+<p>    薄其山 陕西长武亭南煤业有限责任公司总经理</p>
+<p>    刘 永 彬县水帘洞煤炭有限公司总经理</p>
+<p>    李功有 韩城盘龙煤业有限公司总经理</p>
+<p><strong>    甘肃省（3名）</strong></p>
+<p>    王君得 窑街煤电集团有限公司海石湾煤矿副矿长</p>
+<p>    马志鹏 靖远煤电股份有限公司魏家地煤矿总工程师</p>
+<p>    马宁世 靖远煤业集团有限责任公司通风灭火部科员</p>
+<p><strong>    宁夏回族自治区（3名）</strong></p>
+<p>    孟祥斌 宁夏煤矿安全监察局银北监察分局局长</p>
+<p>    朱国忠 神华宁夏煤业集团有限责任公司白芨沟煤矿总工程师</p>
+<p>    徐建伏 神华宁夏煤业集团金能煤业分公司总工程师</p>
+<p><strong>    新疆维吾尔自治区（2名）</strong></p>
+<p>    孙咸璇 新疆维吾尔自治区煤炭工业管理局行业管理处副处长</p>
+<p>    贺胜利 阜康市煤炭工业管理局副局长</p>
+<p><strong>    中央国家机关（15名）</strong></p>
+<p>    陈长耀 国家发展和改革委员会固定资产投资司交通能源处处长</p>
+<p>    麻名更 科学技术部社会发展科技司社会事业处处长</p>
+<p>    周北驹 国家安全生产监督管理总局规划科技司安全科技处处长</p>
+<p>    夏红卫 财政部经济建设司能源政策处主任科员</p>
+<p>    王 丽（女） 人力资源社会保障部工伤保险司认定鉴定处处长</p>
+<p>    黎 津 国土资源部地质勘查司油气处主任科员</p>
+<p>    李 阳（女） 环境保护部污染防治司大气与噪声污染防治处主任科员</p>
+<p>    孔庆凯 国家税务总局货物和劳务司增值税处主任科员</p>
+<p>    牛少锋 中国人民银行金融市场司信贷政策管理一处处长</p>
+<p>    刘 晋（女） 国务院国有资产监督管理委员会综合局考核一处调研员</p>
+<p>    刘 涛 国家能源局煤炭司煤矿瓦斯防治办公室主任</p>
+<p>    陈东科 国家煤矿安全监察局科技装备司科技处处长</p>
+<p>    袁 亮 中国工程院院士</p>
+<p>    刘 涛 国家开发银行评审一局评审二处处长</p>
+<p>    葛维明 中国煤炭工业协会行业协调部结构调整处副处长</p>
+<p><strong>    中央企业、科研咨询机构（22名）</strong></p>
+<p>    倪玉安 煤矿瓦斯治理国家工程研究中心副主任、总工程师</p>
+<p>    金学玉 煤矿瓦斯治理国家工程研究中心技术研发部部长</p>
+<p>    彭少涛 煤层气开发利用国家工程研究中心储层改造所所长</p>
+<p>    王凤林 煤层气开发利用国家工程研究中心标准信息化所副所长</p>
+<p>    罗伙根 神华神东煤炭集团有限责任公司保德煤矿通风科科长</p>
+<p>    刘洪亮 神华集团乌海能源有限责任公司黄白茨煤矿副总工程师</p>
+<p>    王东禹 中国中煤能源集团有限公司技术处处长</p>
+<p>    孙海河 中煤平朔集团有限公司通风救护部主任</p>
+<p>    刘见中 中国煤炭科工集团有限公司科技发展部副部长</p>
+<p>    胡千庭 中煤科工集团重庆研究院有限公司副院长</p>
+<p>    文光才 中煤科工集团重庆研究院有限公司瓦斯分院院长</p>
+<p>    曹垚林 煤科集团沈阳研究院有限公司瓦斯安全研究分院副院长</p>
+<p>    富 向 煤科集团沈阳研究院有限公司安全工程分院副院长</p>
+<p>    殷新胜 中煤科工集团西安研究院有限公司首席专家</p>
+<p>    姜在炳 中煤科工集团西安研究院有限公司煤层气开发工程研究所副所长</p>
+<p>    樊少武 煤炭科学研究总院矿山安全技术研究分院副院长</p>
+<p>    胡 伯 煤炭工业规划设计研究院有限公司建设项目咨询处副处长</p>
+<p>    章新敏 煤炭工业规划设计研究院有限公司北京煤矿设计咨询公司副总工程师</p>
+<p>    李瑞锋 中煤国际工程集团北京华宇工程有限公司西安分公司采矿室副主任</p>
+<p>    张胜林 中石油煤层气有限责任公司忻州分公司副经理、安全总监</p>
+<p>    王国强 中联煤层气有限责任公司晋城分公司总经理</p>
+<p>    刘一楠 中联煤层气有限责任公司太原分公司副总经理</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/static/default/js/public/footer.js"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

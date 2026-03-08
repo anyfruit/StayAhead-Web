@@ -1,0 +1,285 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310681024.11.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.1310681024"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局电力可靠性管理和工程质量监督中心2022年度公开招聘工作人员公告" />
+<meta name="PubDate" content="2022-12-01 14:45:51" />
+<meta name="ContentSource" content="国家人社部" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局电力可靠性管理和工程质量监督中心2022年度公开招聘工作人员公告---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局电力可靠性管理和工程质量监督中心2022年度公开招聘工作人员公告
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2022-12-01
+</span>
+<span class="author">
+来源：国家人社部
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　国家能源局电力可靠性管理和工程质量监督中心是经中央编制委员会办公室批准成立的国家能源局直属事业单位，主要职责是负责全国电力可靠性管理和工程质量监督工作。因工作需要，根据《事业单位人事管理条例》和《事业单位公开招聘人员暂行规定》，现面向社会公开招聘工作人员1名。具体事项公告如下：</p>
+<p>
+<p>　<strong><font color="navy">　一、招聘岗位和条件</font></strong></p>
+<p>
+<p>　　（一）招聘岗位</p>
+<p>
+<p>　　工程质量监督处专项管理岗1名，具体岗位要求见附件1。</p>
+<p>
+<p>　　（二）报考条件</p>
+<p>
+<p>　　1.具有中华人民共和国国籍；</p>
+<p>
+<p>　　2.拥护中国共产党领导，遵守中华人民共和国宪法和法律；</p>
+<p>
+<p>　　3.具有良好的社会公德、职业道德和个人品行；</p>
+<p>
+<p>　　4.具有正常履行职责的身体条件和心理素质；</p>
+<p>
+<p>　　5.具备招聘岗位所需的专业、学历等条件，专业主要依据教育部《授予博士、硕士学位和培养研究生的学科、专业目录（2018）》《学位授予和人才培养学科目录（2018年）》，如考生所学专业接近但不在上述目录内，可电话咨询报考单位，由我中心研判答复考生能否报考；</p>
+<p>
+<p>　　6.应聘者年龄在35周岁以内，具备2年以上相关专业工作经历；</p>
+<p>
+<p>　　7.具有北京市常住户口；</p>
+<p>
+<p>　　8.人事档案完备，无违法违纪、受处分或其他不良记录；</p>
+<p>
+<p>　　受过刑事处罚、被开除公职、正在接受纪律审查或涉嫌违法犯罪正在接受调查的人员，以及有法律规定不得应聘为事业单位工作人员的，不得报考。应聘人员不得报考聘用后构成回避关系的招聘岗位。</p>
+<p>
+<p>　<strong><font color="navy">　二、招聘程序</font></strong></p>
+<p>
+<p>　　（一）报名</p>
+<p>
+<p>　　1.报名方式：自即日起，报考人员可将《国家能源局电力可靠性管理和工程质量监督中心2022年度公开招聘报名表》（附件2）连同户口本（首页+本人页）、身份证（正反面）、学历学位证书、相关资格证书等材料扫描件通过电子邮件发送至邮箱wangxinwei@nea.gov.cn。</p>
+<p>
+<p>　　2.邮件主题统一采用“岗位名称+姓名+专业+学历”的格式。</p>
+<p>
+<p>　　3.报名时间：自公告发布之日起至12月12日，以电子邮件送达时间为准。</p>
+<p>
+<p>　　（二）资格审查</p>
+<p>
+<p>　　经初审合格后，电话通知参加笔试人员，未入围者不再通知。笔试前，对报考人员进行资格复审，根据报名表与本人的户口本、身份证、学历学位证等原件进行逐一核对。若通过资格审查人数与招聘岗位计划数的比例低于3︰1，取消该岗位招聘计划。</p>
+<p>
+<p>　　（三）考试</p>
+<p>
+<p>　　考试包括笔试和面试，满分均为100分。根据笔试成绩，达到合格线60分以上，按1︰5的比例，由高到低确定面试人员，末位成绩相同的，一并进入面试。如有考生放弃，由高到低依次递补。实际参加笔试人数与招聘岗位计划数不足5︰1的，以实际参加笔试人数为准。最后根据总成绩排名（笔试50%、面试50%），按招聘岗位计划数1:2的比例，由高到低确定考察人选。</p>
+<p>
+<p>　　笔试、面试具体时间、地点将通过电话通知，未入围者不再另行通知。</p>
+<p>
+<p>　　（四）考察和体检</p>
+<p>
+<p>　　1.对考察人选的现实表现和人事档案进行考察。</p>
+<p>
+<p>　　2.体检在中心指定医院进行，标准参照《国家公务员录用体检通用标准》执行。</p>
+<p>
+<p>　　3.拟聘人员考察、体检不合格或自愿放弃应聘的，将视情况研究决定是否递补或取消岗位招聘计划。</p>
+<p>
+<p>　　（五）公示和聘用</p>
+<p>
+<p>　　根据考试、考察和体检结果，确定拟聘人员，在中央和国家机关所属事业单位公开招聘服务平台进行公示，公示期为7个工作日。公示无异议者，办理相关聘用手续。</p>
+<p>
+<p>　　（六）试用期</p>
+<p>
+<p>　　新聘用人员实行试用期。试用期满，经考核合格正式聘用。考核不合格取消聘用。</p>
+<p>
+<p>　<font color="navy"><strong>　三、待遇</strong></font></p>
+<p>
+<p>　　聘用人员为事业编制，相关待遇按国家有关规定政策执行。</p>
+<p>
+<p>　　<strong><font color="navy">四、有关要求</font></strong></p>
+<p>
+<p>　　（一）报考人员须认真如实填写个人信息。因个人原因造成信息不全、有误的，由报考人员承担责任。通过报名初审后，报名信息将不得修改。</p>
+<p>
+<p>　　（二）报考人员在招聘过程中，凡是存在弄虚作假、舞弊、隐瞒事实或有其他妨碍招聘工作正常进行行为的，取消其报考资格；情节严重的，依法追究相关责任。</p>
+<p>
+<p>　　招聘咨询电话：010-88072927 010-88072929</p>
+<p>
+<p>　　联系地址：北京市西城区南礼士路头条国家能源局电力可靠性管理和工程质量监督中心</p>
+<p>
+<p><strong><font color="navy">　　附件下载:</font></strong></p>
+<p>　<font color="blue">　附件1</font> <a href="../../1310681024_16698762814961n.docx" target="_blank"><font color="blue">国家能源局电力可靠性管理和工程质量监督中心2022年度公开招聘岗位信息表.docx</font></a></p>
+<p><font color="blue">　　附件2 </font><a href="../../1310681024_16698763005761n.docx" target="_blank"><font color="blue">国家能源局电力可靠性管理和工程质量监督中心2022年度公开招聘报名表.docx</font></a></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310681024</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310681024")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310681024" border="0" /></noscript></div>   </body>
+</html>

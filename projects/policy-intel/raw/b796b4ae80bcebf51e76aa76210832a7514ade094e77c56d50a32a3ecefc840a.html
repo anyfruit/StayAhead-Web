@@ -1,0 +1,246 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310657329.12.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.1310657329"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="能源领域首台（套）重大技术装备评定和评价办法" />
+<meta name="PubDate" content="2022-08-30 10:30:31" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+能源领域首台（套）重大技术装备评定和评价办法---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+能源领域首台（套）重大技术装备评定和评价办法
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2022-08-30
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 16pt"><strong><font style="FONT-SIZE: 16pt; COLOR: black" size="1"><font color="black"><span>能源领域首台（套）重大技术装备评定和评价办法</span></font></font></strong></font></p>
+<p style="TEXT-ALIGN: center" align="center"><span><font color="black" face="楷体">国能发科技〔2022〕81号</font></span><span></span></p>
+<p></p>
+<p>　　第一章 总 则</p>
+<p>　　第一条 为落实《关于促进首台（套）重大技术装备示范应用的意见》（发改产业〔2018〕558号）和《国家能源局关于促进能源领域首台（套）重大技术装备示范应用的通知》（国能发科技〔2018〕49号）等文件要求，规范能源领域首台（套）重大技术装备的评定和评价工作，制定本办法。</p>
+<p>　　第二条 能源领域重大技术装备是国之重器，事关综合国力和能源安全。能源领域首台（套）重大技术装备是指国内率先实现重大技术突破、拥有自主知识产权、尚未批量取得市场业绩的能源领域关键技术装备，包括前三台（套）或前三批（次）成套设备、整机设备及核心部件、控制系统、基础材料、软件系统等。</p>
+<p>　　第三条 本办法所称评定是指对申报的能源技术装备进行审查，确定能源领域首台（套）重大技术装备清单。本办法所称评价是指能源领域首台（套）重大技术装备依托工程投产运行一年后，对示范效果进行评价，提出评价意见。</p>
+<p>　　第四条 能源领域首台（套）重大技术装备评定和评价工作由国家能源局组织实施，主要包括申报、委托第三方机构评审、公示、公告、示范及效果评价。</p>
+<p>　　第二章 工作程序</p>
+<p>　　第五条 能源领域首台（套）重大技术装备原则上由用户企业牵头联合研制单位申报，尚未确定依托工程的技术装备，由研制单位根据技术装备突破情况申报。</p>
+<p>　　第六条 各省（自治区、直辖市）及新疆生产建设兵团能源主管部门负责组织本地区的申报工作，根据有关行业规划、依托工程建设条件、支持政策等确定推荐名单并进行公示后，统一上报国家能源局。中央企业相关技术装备通过依托工程所在省级能源主管部门和中央企业集团总部同步申报。</p>
+<p>　　第七条 国家能源局委托第三方机构组织开展能源领域首台（套）重大技术装备评审工作，评审工作过程如下：</p>
+<p>　　（一）第三方机构对申报材料进行形式审查，审查合格的项目进入专家评审环节。</p>
+<p>　　（二）第三方机构组织能源技术装备领域资深专家，组建不同专业领域的专家组，召开评审会，对申报的技术装备进行评审，形成评审意见。视需要可以组织企业答辩或实地考察。</p>
+<p>　　（三）评审会结束后，第三方机构负责形成书面评审意见，并以正式文件上报国家能源局。</p>
+<p>　　第八条 国家能源局根据行业规划、产业政策等有关文件要求，对第三方机构评审的技术装备及其依托工程可行性进行评定。</p>
+<p>　　第九条 国家能源局负责对评定结果进行公示。如有异议，应在公示期内以书面形式，实名向国家能源局反映，并提供所反映问题的佐证材料。异议提出者对所提供材料内容的真实性负责。</p>
+<p>　　第十条 决定受理的异议，由国家能源局转送原第三方机构，对异议内容进行调查核实，必要时应组织专家复审，复审专家组由原评审专家和相关专业小同行专家构成，视需要可以组织企业答辩或实地考察。国家能源局根据第三方机构意见，形成最终复审意见。</p>
+<p>　　第十一条 经复审认为异议不成立或不足以影响首台（套）评定结果的，维持原评定结果；认为异议成立或存在其他问题的，不予列入能源领域首台（套）重大技术装备清单。</p>
+<p>　　第十二条 经公示无异议，或相关异议处理程序结束后，国家能源局以公告形式，发布能源领域首台（套）重大技术装备清单，并负责定期更新。</p>
+<p>　　第三章 工作要求</p>
+<p>　　第十三条 能源领域首台（套）重大技术装备申报需要提供的材料包括：企业基本情况介绍、研发及售后保障能力、技术装备自主创新情况、技术装备适用范围、国内外技术装备发展现状及应用前景、主要技术规格参数和技术水平、运行安全风险评估、科技成果鉴定（或评价）材料、科技查新报告、自主知识产权证明等。对于尚未应用或应用时间少于半年的技术装备可不提供科技成果鉴定（或评价）材料，由具有资质的第三方权威机构出具的技术方案评审意见或产品检测（测试）报告代替。〔具体格式见技术装备申请报告（参考）〕</p>
+<p>　　第十四条 申报材料应按上述要求整理，内容完整、格式清晰，能够真实、准确、充分地反映申报单位和技术装备的有关情况。</p>
+<p>　　第十五条 能源领域首台（套）重大技术装备从以下方面评审：技术先进程度、技术复杂程度、市场推广前景、知识产权情况、社会和经济效益以及制造企业资质、研发与生产能力、质量与售后保障能力等。</p>
+<p>　　第十六条 能源领域首台（套）重大技术装备评审专家要求具有高级职称，且从事相关领域技术工作超过10年，专家组成员要涵盖所评审项目的所有相关专业方向，专家组人数不少于7人，并回避前期技术方案评审专家。</p>
+<p>　　第十七条 国家相关科技项目支持研制的能源技术装备和能源领域“短板”技术装备经评定优先纳入能源领域首台（套）重大技术装备清单。</p>
+<p>　　第十八条 对于能源领域亟需的重大技术装备，可根据技术装备研制进展“成熟一个，评定一个”。</p>
+<p>　　第四章 支持政策</p>
+<p>　　第十九条国家能源局将基于用户意愿，积极协调用户企业承担能源领域首台（套）重大技术装备示范任务。</p>
+<p>　　第二十条 能源领域首台（套）重大技术装备及其依托工程，含应用该技术装备前三台（套）或前三批（次）的其他能源项目，享受《关于促进首台（套）重大技术装备示范应用的意见》（发改产业〔2018〕558号）和《国家能源局关于促进能源领域首台（套）重大技术装备示范应用的通知》（国能发科技〔2018〕49号）中明确的相关支持政策。</p>
+<p>　　第二十一条 鼓励能源领域首台（套）重大技术装备示范单位利用商业保险、首台（套）重大技术装备保险补偿机制等，加强风险保障。</p>
+<p>　　第五章 监管和评价</p>
+<p>　　第二十二条 能源领域首台（套）重大技术装备依托工程承担单位应及时向国家能源局报告项目执行情况和影响项目实施的重大事项等。确定依托工程的技术装备，自能源领域首台（套）重大技术装备清单发布之日起，三年内依托工程未开工建设且未上报说明理由的，自动取消其首台（套）资格。如发现存在材料造假等虚假申报不良行为，国家能源局将取消其能源领域首台（套）重大技术装备资格，相关单位三年内不得再次申报。</p>
+<p>　　第二十三条 能源领域首台（套）重大技术装备依托工程投产运行一年后，用户单位应联合技术装备研制单位，委托具有资质的权威机构开展示范应用自评价，形成自评价报告，并通过原申报省级能源主管部门上报国家能源局。自评价内容包括：依托工程完成情况、示范效果、技术装备运行情况、安全可靠性评价等。</p>
+<p>　　第二十四条 国家能源局适时组织开展能源领域首台（套）重大技术装备示范效果评价，委托第三方机构组织专家，根据自评价报告，对能源领域首台（套）重大技术装备示范应用情况进行评价，作出最终评价意见。</p>
+<p>　　第二十五条 经评价示范成功的首台（套）重大技术装备列入“能源产业技术装备推广指导目录”，相关地方、企业可据此在后续能源项目建设中推广应用。</p>
+<p>　　第六章 附 则</p>
+<p>　　第二十六条 本办法由国家能源局负责解释。</p>
+<p>　　第二十七条 本办法自发布之日起施行，有效期为五年，《能源领域首台（套）重大技术装备评定和评价办法（试行）》同时废止。</p>
+<p>　<font color="navy"><strong>　附件：</strong></font></p>
+<p><a title="" href="../../1310657329_16618269854681n.doc" target="_blank"><font color="blue">　　1.能源领域首台（套）重大技术装备申请报告（参考）</font></a></p>
+<p><font color="blue">　<a href="../../1310657329_16618265347231n.doc" target="_blank"><font color="blue">　2.能源领域首台（套）重大技术装备申请材料承诺书</font></a></font></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310657329</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310657329")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310657329" border="0" /></noscript></div>   </body>
+</html>

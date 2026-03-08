@@ -1,0 +1,239 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="136525059.11.1002.0"/><meta name="pageid" content="11200.1157.0.0.1117575.0.0.0.0.0.116011.136525059"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="有力有序有效防范化解煤电产能过剩风险" />
+<meta name="PubDate" content="2017-08-14 16:13:41" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+有力有序有效防范化解煤电产能过剩风险---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+有力有序有效防范化解煤电产能过剩风险
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2017-08-14
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center" align="center"><font color="navy"><strong>——解读《关于推进供给侧结构性改革 防范化解煤电产能过剩风险的意见》</strong></font></p>
+<p></p>
+<p>    作为推进供给侧结构性改革的必然要求，防范化解煤电产能过剩风险，目标任务如何设定，工作如何推进，电力安全稳定供应如何保证，地方和企业可以获得哪些政策支持？</p>
+<p>    经国务院同意，7月26日，国家发展改革委、国家能源局等16部委联合印发了《<a href="http://www.nea.gov.cn/2017-08/14/c_136525062.htm" target="_blank"><font color="blue">关于推进供给侧结构性改革 防范化解煤电产能过剩风险的意见</font></a>》（以下简称《意见》），为煤电行业防范化解产能过剩风险、转型升级发展提供了行动指南。</p>
+<p></p>
+<p><strong>    煤电高效清洁发展水平显著提升，但面临形势不容乐观</strong></p>
+<p></p>
+<p>    近年来，我国煤电装机结构持续优化，节能减排水平大幅提升。截至2016年底，我国煤电总装机9.43亿千瓦，占电力总装机比例降至57%。截至2016年底，累计完成煤电超低排放和节能改造均超过4亿千瓦，其中，京津冀地区具备条件的煤电机组已全部完成超低排放改造。累计淘汰小火电机组超过1亿千瓦，煤电平均供电煤耗降至315克标煤/千瓦时，处于世界先进水平。</p>
+<p>    在看到煤电发展成绩的同时，我们需正视，受经济增速放缓、电力供需形势变化等因素影响，煤电发展形势不容乐观。</p>
+<p>    近年来，我国煤电发电小时数持续下降，今年上半年略高于去年同期，但依然运行在低位。</p>
+<p>    根据国家能源局发布的2020年煤电规划建设风险预警，全国大部分省份的风险预警等级为红色、橙色，预计“十三五”末全国电力供需总体宽松。</p>
+<p>    按照党中央、国务院决策部署，2016年以来，国家发展改革委、国家能源局坚持市场引导与政府调控并举，印发《关于促进我国煤电有序发展的通知》等文件，建立风险预警机制，制定实施“淘汰一批、取消一批、缓核一批、缓建一批”等措施并狠抓落实。经过一年多的努力，防范化解煤电产能过剩风险工作取得初步成效：</p>
+<p>    2016年，共取消不具备建设条件项目1240万千瓦，淘汰落后产能500万千瓦，当年投产煤电装机规模同比显著减少。</p>
+<p>    但目前，煤电纳入规划及在建规模依然较大，守住11亿千瓦的“十三五”规划底线，面临着很大的压力。此外，在煤电领域，违规建设项目仍有一定规模、部分落后机组淘汰难度大、自备电厂管理仍有待进一步规范，防范化解煤电产能过剩风险刻不容缓。</p>
+<p></p>
+<p><strong>    远期、近期目标如何分解？接下来怎么干？</strong></p>
+<p></p>
+<p>    远期目标——《意见》提出，“十三五”期间，全国停建和缓建煤电产能1.5亿千瓦，淘汰落后产能0.2亿千瓦以上，实施煤电超低排放改造4.2亿千瓦、节能改造3.4亿千瓦、灵活性改造2.2亿千瓦。到2020年，全国煤电装机规模控制在11亿千瓦以内，具备条件的煤电机组完成超低排放改造，煤电平均供电煤耗降至310克/千瓦时。</p>
+<p>    近期目标——按照2017年《政府工作报告》要求，国家发展改革委、国家能源局研究制定了落实“淘汰、停建、缓建煤电产能5000万千瓦以上”目标任务的实施方案。</p>
+<p>    在明确目标的基础上，《意见》就如何落实提出了六项主要任务：一是从严淘汰落后产能，推进煤电结构优化。二是清理整顿违规项目，维护正常建设秩序。三是严控新增产能规模，结合国家发布的风险预警和年度投产规模，暂缓核准、暂缓新开工建设、推迟投产一批煤电项目。四是加快机组改造提升，进一步提高煤电高效清洁发展水平，提升煤电机组和系统调节运行效率。五是规范自备电厂管理，按照与公用电厂同等对待原则，促进燃煤自备电厂高效清洁和规范管理。六是保障电力安全供应，加强电力预测预警分析，及时做好电力供需动态平衡。</p>
+<p>    《意见》强调，要充分发挥市场调节和宏观调控作用，因地制宜、有力有序有效推进防范化解煤电产能过剩风险工作。强调更多采用市场化、法制化手段进行调控，调控措施必须坚持分类施策，避免一刀切。</p>
+<p>    例如，涉及民生供热、脱贫攻坚的在建项目，要把民生问题、扶贫工作摆在重要位置。再如，有的在建项目发生投资额已经很大，强调发挥企业自主决策权，缓建项目可自主选择停建或继续建设，但建成后暂不并网发电，作为系统应急调峰储备电源。尽量降低对企业经营、设备制造建设等上下游产业和信贷资产造成不良影响。</p>
+<p>    对于“严肃处理违规项目”等调控目标“硬任务”，《意见》则明确规定：未核先建、违规核准、批建不符、开工手续不全等违规煤电项目一律停工、停产，并根据实际情况依法依规分类处理。对于《意见》印发后新出现的违规建设项目，各地、各有关方面将依法依规从严从重处理。</p>
+<p>    防范化解煤电产能过剩风险任务落实情况，已经列为落实党中央重大决策部署监督检查的重要内容。国家发展改革委、国家能源局将会同有关部门，建立健全部门间协同监管机制，充分运用地区自查、监管核查、部门督查、社会监督等形式，加大对防范化解煤电产能过剩风险工作的监督检查，真正把责任落实下去，把压力传导下去。</p>
+<p><strong>    坚守安全底线，保障电力安全稳定供应</strong></p>
+<p></p>
+<p>    防范化解煤电产能过剩风险，必须确保电力安全供应，这是防范化解煤电产能过剩风险工作的有机组成部分。</p>
+<p>    基于此，《意见》强调，要发布实施年度风险预警，强化预警结果的引导作用，促进地方和企业科学有序规划建设煤电项目。同时，《意见》明确，相关部门和单位要加强电力预测预警分析，定期监测评估电力规划实施情况，并适时进行调整。要及时做好电力供需动态平衡，采取跨省区电力互济、电量短时互补等措施，合理安排电网运行方式，确保电力可靠供应和系统安全稳定运行。</p>
+<p>    防范化解煤电产能过剩风险，事关社会稳定。《意见》强调，发电企业要主动承担主体责任，认真落实各项调控要求，妥善做好人员安置、债务处置等相关事宜。</p>
+<p>    去年以来，部分发电集团煤电板块持续整体亏损，煤电企业生产经营遇到较大困难。部分地区电力富裕较多、系统调峰能力不足，但由于背压机组非供暖季需停机，企业建设积极性不高。现役30万千瓦以下机组中，热电机组多承担着民生供暖和工业供热任务，纯凝机组有的发挥着支撑电源和保障电网安全运行的作用，进一步淘汰落后产能难度较大。</p>
+<p>    这些情况和问题交织出现，在推进防范化解煤电产能过剩风险工作中必须高度重视。</p>
+<p>    为充分调动地方和企业积极性，《意见》提出了推进电力体制改革、完善背压热电支持政策、实施差别化金融政策、盘活土地资源等多项配套政策措施。</p>
+<p>    例如，《意见》明确，将建立完善电力市场机制，研究通过电量补贴、地方财政补贴等支持政策，对承担非供暖季停发的背压热电机组给予合理补偿。在确保按时完成淘汰、停建、缓建煤电产能任务目标的前提下，列入关停计划的机组容量可跨省（区、市）统筹使用，按等容量原则与暂缓核准、建设项目的恢复挂钩，或按一定比例与在建项目挂钩。此外，《意见》还提出，符合条件的关停机组关停后可享受最多不超过5年的发电权，并可通过盘活土地资源获得一定收益等支持政策，促进淘汰煤电落后产能。</p>
+<p>    各地、各有关方面在《意见》的基础上，结合地方、部门实际，按照国家确定的电力体制改革方向，进一步出台有针对性的支持政策，有助于共同防范化解煤电产能过剩风险。</p>
+<p>    <strong><font color="#333399">相关链接：</font></strong><a href="http://www.nea.gov.cn/2017-08/14/c_136525062.htm" target="_blank"><font color="blue">印发《关于推进供给侧结构性改革 防范化解煤电产能过剩风险的意见》的通知</font></a></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001365250591</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001365250591")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001365250591" border="0" /></noscript></div>   </body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="135961382.13.3.0"/><meta name="source" content="新华社"/><meta name="pageid" content="11200.1157.0.0.1117575.0.0.0.0.0.11251.135961382"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="中电观察丨我国将持续推动能源信用体系建设" />
+<meta name="PubDate" content="2017-01-06 17:22:19" />
+<meta name="ContentSource" content="中国电力报" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+中电观察丨我国将持续推动能源信用体系建设---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+中电观察丨我国将持续推动能源信用体系建设
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2017-01-06
+</span>
+<span class="author">
+来源：中国电力报
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　持续推动能源信用体系建设 </p>
+<p>　　──《<a href="http://zfxxgk.nea.gov.cn/auto79/201612/t20161220_2369.htm" target="_blank"><font color="blue">能源行业信用体系建设实施意见（2016~2020年）</font></a>》政策解读 </p>
+<p>　　中国电力报 中电新闻网 见习记者 伍梦尧</p>
+<p>　　社会信用体系建设是完善社会主义市场经济体制、加强和创新社会治理的重要手段。然而，仅就我国能源行业的信用体系建设而言，其建设进程相对较为缓慢，多方面尚存在不足之处，行业信用环境有待进一步改善。</p>
+<p>　　为解决这一问题，日前，国家能源局印发 《能源行业信用体系建设实施意见（2016~2020年）》（以下简称《意见》），以加快推进能源行业信用体系建设。为更好地促进市场主体依法诚信经营，营造良好行业信用环境，本报邀请国家能源局资质中心相关负责人，对《意见》进行解读。</p>
+<p>　　<strong>问：请简单介绍《能源行业信用体系建设实施意见（2016~2020年）》出台的背景。</strong></p>
+<p>　　<strong>答：</strong>能源行业是国民经济的重要基础，是国家的重要经济命脉，也是社会信用体系建设的重要领域。然而，一直以来，能源行业信用体系建设缺乏统一规划和部署，相关工作任务不明晰，进度安排和职责分工也不明确，导致能源行业信用体系建设推进速度较慢。</p>
+<p>　　近年来，能源行业信用体系建设逐步开展，对违规失信行为展开治理，整治和规范市场秩序，加强行业自律。为加快能源行业信用体系的建设进程，为行业发展营造更为规范、健全的信用环境，国家能源局根据相关规定，研究出台了这一文件，以营造良好行业信用环境，促进市场主体依法诚信经营。</p>
+<p>　　<strong>问：能源行业信息体系建设工作的重点领域是如何确定的？</strong></p>
+<p>　　<strong>答：</strong>安全生产领域、工程建设领域、节能环保领域、交易领域、统计领域、企业管理领域既是 《社会信用体系建设规划纲要（2014~2020年）》提出的社会信用体系建设的重点领域，也是能源行业失信问题较多、亟须加强信用建设的领域。　　 </p>
+<p>　　因此，《意见》将这6个领域划为开展能源行业信用体系建设工作的重点领域，并通过加强组织领导、强化责任落实、加大人才和资金支持等保障措施，为能源行业信用体系建设提供有力的组织保障和人才资金支撑，促进能源行业健康、有序发展。</p>
+<p>　　<strong>问：《意见》的重点任务是针对哪些发展短板设定的？</strong></p>
+<p>　　<strong>答：</strong>为满足我国现有能源行业市场主体对信用评价的需求以及行业监管的需要，《意见》提出，完善信用评价体系，建立健全信用评价制度，指导开展信用评价工作，规范信用评价机构管理，积极应用信用评价结果，以缓解当前能源行业信用评价活动缺乏统一指导、不规范等问题。</p>
+<p>　　6项任务基本都是依据 《社会信用体系建设规划纲要（2014~2020年）》《国务院办公厅关于运用大数据加强对市场主体服务和监管的若干意见》《国务院关于建立完　 善守信联合激励和失信联合惩戒制度加快推进社会诚信建设的指导意见》等文件的有关要求提出。</p>
+<p>　　<strong>问：《意见》中不仅明确了“十三五”期间能源行业信用体系的建设目标，还对工作分阶段进行了部署。这一实施进度是如何确定的？</strong></p>
+<p>　　<strong>答：</strong>首先，《社会信用体系建设规划纲要 （2014~2020年）》的规划期为2014~2020年，因此《实施意见》便也以2020年为限，将2020年之前能源行业信用体系建设工作分两个阶段进行。</p>
+<p>　　由于能源行业信用体系建设基础相对比较薄弱，因此计划用2016~2018年的3年时间建立和夯实基础，并逐步实现全面深入推进；2019~2020年，根据国家提出的最新要求和能源行业信用体系建设的新形势继续进行巩固提升，以加快推进能源行业信用体系建设。</p>
+<p>    <strong><font color="#333399">相关链接：</font></strong><a href="http://zfxxgk.nea.gov.cn/auto79/201612/t20161220_2369.htm" target="_blank"><font color="blue">国家能源局关于印发《能源行业信用体系建设实施意见（2016-2020年）》的通知</font></a></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

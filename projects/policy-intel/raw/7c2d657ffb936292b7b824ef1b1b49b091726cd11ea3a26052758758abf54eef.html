@@ -1,0 +1,226 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="138998911.13.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.112865.138998911"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局2019年法治政府建设年度报告" />
+<meta name="PubDate" content="2020-04-22 16:37:59" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局2019年法治政府建设年度报告---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局2019年法治政府建设年度报告
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2020-04-22
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　2019年，我局坚持以习近平新时代中国特色社会主义思想为指导，全面贯彻党的十九大和十九届二中、三中、四中全会精神及中央全面依法治国委员会第一次、第二次会议要求，增强“四个意识”、坚定“四个自信”、做到“两个维护”，坚持运用法治思维和法治方式开展能源法治工作，切实将法治精神融入能源行业管理各环节、全过程，不断将法治政府建设向纵深推进。</p>
+<p>　　<strong>一、2019年局党政主要负责人履行推进法治建设第一责任人职责</strong></p>
+<p>　　国家能源局党组书记、局长章建华同志高度重视能源法治建设工作，坚持以身作则、以上率下，切实履行推进法治建设第一责任人职责，坚决执行党中央、国务院关于法治政府建设的决策部署，带头抓好我局推进法治政府建设各项工作。</p>
+<p>　　（一）坚持党对能源法治建设的领导。始终坚持以习近平全面依法治国新理念新思想新战略为根本遵循。坚持党领导能源立法、保证执法、带头守法，确保能源法治建设的正确方向。组织集体学习习近平总书记在中央政治局第十七次集体学习时重要讲话精神，以坚持和实施好中国特色社会主义国家制度和法律制度为目标，全面提升能源依法治理水平。召开党组理论学习中心组学习（扩大）会议，党组书记、局长章建华同志作了《深入学习贯彻党的十九届四中全会精神、推进能源治理体系和治理能力现代化》的专题党课辅导，提高党员干部依法治理的意识和能力。</p>
+<p>　　（二）切实履行推进能源法治建设第一责任人职责。建立健全能源行业依法治理工作机制。成立国家能源局法治建设领导小组，党组书记、局长章建华同志任组长，统筹协调国家能源局系统依法治理的顶层设计、系统布局、整体推进和督促落实。建立国家能源局局务会制度，将能源立法等法治建设重要事项纳入局务会审议范围，审议通过了能源立法规划相关文件。制定《国家能源局法治政府建设与责任落实工作规定》，局党组会议审议通过。</p>
+<p>　　（三）带头落实能源法治建设重大任务。坚决贯彻执行党中央、国务院关于法治政府建设的决策部署。召开局法治建设工作领导小组会议，研究全局法治建设面临的形势，围绕推进能源立法、提升依法治理效能、加强法治能力建设等方面，对下一阶段工作作出安排。召开局推进职能转变工作领导小组会议，研究深化“放管服”改革、压减办电时间、加强和规范事中事后监管、推进“证照分离”改革以及加强信用监管等专项工作。召开局系统首次公职律师座谈会，探索建立局系统内公职律师统筹协调机制，实现法律专业人才资源共享。</p>
+<p>　　<strong>二、2019年推进法治政府建设的主要举措和成效</strong></p>
+<p>　　（一）加强系统谋划，主动部署落实。一是制定能源依法治理时间表、路线图。印发《能源行业深入推进依法治理工作的实施意见》，结合能源依法治理实际，明确能源依法治理的指导思想、总体目标、工作原则、主要任务和保障措施，确保认真贯彻落实党中央、国务院关于全面依法治国的各项决策部署。二是健全依法治理工作机制。成立国家能源局法治建设领导小组，研究决定能源法治建设重大事项，审议能源立法重大问题，督促局系统严格执法，协调推进能源行业普法工作。召开局法治建设领导小组首次会议，对全局法治建设工作作出部署。</p>
+<p>　　（二）完善工作机制，推进能源立法。一是做好立法规划，科学安排立法进度。印发《关于贯彻落实〈能源立法规划（2016～2020）〉加强和改进能源立法工作的通知》，对重点立法任务作出安排。二是完善立法程序，提高立法水平。出台《国家能源局立法工作规定（2019年修订）》，对法律法规规章的立项、起草、上报等各环节作出新的规定，坚持科学立法、民主立法、依法立法。三是加强沟通协调，推进重点立法。形成《能源法（送审稿）》论证稿，充分听取相关部门、企业、行业协会学会意见，促进各方对送审稿相关条款达成共识。结合电力体制改革所需，对《电力法》修订开展研究论证。</p>
+<p>　　（三）规范执法程序，实施阳光执法。一是完善行政执法程序。出台《国家能源局关于全面推行行政执法公示制度执法全过程记录制度重大执法决定法制审核制度的实施方案》，全面推行行政执法“三项制度”，促进严格规范公正文明执法。二是持续加大违法违规行为查处力度。严肃查处违法违规行为，综合运用行政处罚、情况通报、监管约谈和“黑名单”等措施，着力解决行业反映强烈、人民群众普遍关心的突出问题，推进执法法律效果和社会效果的有机统一。</p>
+<p>　　（四）畅通诉求渠道，维护人民权益。一是以人民为中心处理行政复议应诉。全年依法办理行政复议案件15件、行政应诉案件6件，未发生行政复议决定被法院撤销的情况。改进办案程序和方式，对疑难复杂、社会争议较大案件进行现场调查取证。案件处理不仅依法依规，更强调“案结事了、定分止争”，促进案件当事人和解、维护合法权益，努力让人民群众在每一个案件中感受到公平正义。二是健全行政裁决机制。制定《国家能源局综合司关于健全行政裁决制度 加强行政裁决工作的通知》，健全行政裁决制度，加强行政裁决工作，切实将行政裁决作为完善社会矛盾纠纷多元化解机制的重要环节。</p>
+<p>　　（五）加强行业普法，营造法治氛围。一是明确普法重点任务。印发《2019年能源行业普法工作要点》，明确年度普法重点对象和责任分工，在能源行业形成学法知法用法的良好氛围。二是多措并举提高普法实效。加大宪法宣传力度，组织78名领导干部进行宪法宣誓。组织开展“我与宪法”优秀微视频征集展播活动，被全国普法办公室评为优秀组织奖。印发《关于定期组织工作人员旁听庭审的通知》，认真落实领导干部定期法治培训制度。组织领导干部赴北京市第二中级人民法院旁听法庭庭审，增强领导干部法治意识、提高依法行政能力。全面推广能源行业典型普法经验，选取优秀案例刊登在中国能源普法网站等宣传平台。</p>
+<p>　　（六）规范文件管理，提高决策水平。一是严格做好规范性文件合法性审核。制定《国家能源局行政规范性文件合法性审核工作规定》，对规范性文件合法性审核的范围、标准、程序等作出具体规定。认真开展规范性文件合法性审核，2019年完成45件规范性文件的合法性审核，从源头上防止违法文件出台，确保规范性文件没有违反宪法、法律、法规和规章，不减损公民、法人和其他组织合法权益或者增加义务。二是积极开展能源法规政策文件“立改废”。制定《国家能源局2019年规范性文件工作计划》，严控文件数量，严把文件质量。组织对我局和原电监会发布的规范性文件进行全面清理，形成需保留、废止、修改的文件目录。三是扩大听取意见范围。出台《国家能源局关于在制定行政法规规章行政规范性文件过程中充分听取企业和行业协会意见的通知》，充分听取企业和行业协会的意见建议，保障企业和行业协会、商会在行政决策中的知情权、参与权、表达权、监督权，保障依法、科学、民主决策。</p>
+<p>　　（七）优化营商环境，释放法治红利。一是贯彻落实《优化营商环境条例》。制定《关于做好〈优化营商环境条例〉贯彻实施的通知》，提出了认真领会学习、广泛开展宣传解读、全面清理现行规定、严格落实分工方案等要求，明确了贯彻落实条例的具体举措、完成时限、拟出台配套政策和责任单位，确保条例在能源领域有效执行。二是压缩“获得电力”时间。牵头负责压减办电时间，2019年 “全国各直辖市、省会城市实现低压小微企业用电报装‘三零’服务，将办电时间压缩至30个工作日以内”的任务目标已实现，累计完成小微企业接电约22.3万户，为用户节省投资约167亿元。“获得电力”指标排名全球第12位，两年来累计提升86位次，为中国营商环境全球排名跃居全球第31位、连续2年被世行评选为全球优化营商环境改善幅度最大的10个经济体之一作出贡献。</p>
+<p>　　<strong>三、2020年推进法治政府建设的主要安排</strong></p>
+<p>　　2020年，我局将围绕推进能源生产和消费革命，紧扣能源中心工作，全面推进能源法治建设，不断提升依法行政能力和水平，促进能源立法与发展改革相协调，努力实现能源治理体系和治理能力现代化，为构建清洁低碳、安全高效的能源体系提供法治保障。</p>
+<p>　　（一）全力推进能源立法。推进重点立法项目取得实质性突破。加强统筹协调，充分调动各方面积极性，凝聚各方共识，有序、有效、有力推进《能源法》《电力法》《国家石油储备条例》等重点立法项目取得突破性进展，加快政策文件“立改废”进程，健全能源法律制度体系，扫除改革障碍，巩固改革成果，更好发挥法治固根本、稳预期、利长远的保障作用。</p>
+<p>　　（二）持续提高依法治理水平。将能源依法治理贯彻到能源监督管理各环节。健全重大决策事项的规则和程序，完善重大决策专家论证、公众参与、合法性审核、集体讨论决定制度。全面落实行政执法责任制，按照执法程序严格执法，规范自由裁量权。规范行政执法行为，充分发挥社会监督作用，运用好12398能源监管热线，进一步畅通投诉举报渠道。</p>
+<p>　　（三）进一步推进能源行业普法。强化法治意识、提高法治能力。充分依托能源行业普法机制，严格落实定期法治培训制度和庭审旁听制度，推进普法与业务工作同研究、同部署、同落实，根据不同对象，区别对待，分类指导，增强法治宣传教育实效。</p>
+<p></p>
+<p style="TEXT-ALIGN: right" align="right">　　国家能源局</p>
+<p style="TEXT-ALIGN: right" align="right">　　2020年4月17日</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011124141389989111</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011124141389989111")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011124141389989111" border="0" /></noscript></div>   </body>
+</html>

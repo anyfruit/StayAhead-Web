@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局关于开展2017年电力行业“安全生产月”活动的通知</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局关于开展2017年电力行业“安全生产月”活动的通知 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2017-00067 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2017-05-22 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center">　　<img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" src="./W020170601533114998143.png" OLDSRC="W020170601533114998143.png" /></p><p align="center">　　<font style="font-size: 12pt">　　国能函安全[2017]12号 </font></p><p align="center">　　<font style="line-height: 200%; font-size: 12pt">　<strong><font style="font-size: 18pt">国家能源局关于开展2017年电力行业 </font></strong></font></p><p align="center">　　<font style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">　　“安全生产月”活动的通知 </strong></font></p><p align="left"><font style="line-height: 200%; font-size: 12pt">全国电力安全生产委员会成员单位，各有关单位： </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">为全面贯彻落实党中央、国务院关于加强安全生产工作的决策部署，进一步加大电力安全生产宣传教育工作力度，规范安全管理、强化安全意识，提高安全素质、有效防范事故，为党的十九大胜利召开创造良好的电力安全生产环境，根据《国务院安委会办公室关于开展2017年全国“安全生产月”和“安全生产万里行”活动的通知》（安委办〔2017〕15号，以下简称《通知》）要求，现就开展2017年电力行业“安全生产月”活动有关事项通知如下： </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">一、总体要求 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">以党的十八届六中全会和习近平总书记、李克强总理关于安全生产工作的重要指示批示精神为指导，以“全面落实电力企业安全生产主体责任”为主题，扎实开展系列宣传教育活动，为实现电力安全生产事故起数和伤亡人数“双下降”，保持电力安全生产持续稳定态势奠定坚实基础。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">二、活动内容 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">电力行业“安全生产月”将结合全国“安全生产月”活动，于2017年6月在全国电力安全生产委员会成员单位、各有关单位同步开展。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">（一）认真组织开展全国“安全生产月”的相关活动。各单位要严格按照《通知》要求，积极参与全国性、行业性、区域性的“安全生产月”和“安全生产万里行”活动，特别是主题宣讲进企业、“6·16”企业安全生产主体责任宣传咨询日、企业安全风险公告和隐患排查治理、生产安全事故警示教育、新闻发布和专家访谈等活动。各单位要结合本地</font><font style="line-height: 200%; font-size: 12pt">区、本单位实际，从严从实从细开展好各项活动，确保取得成效。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">（二）全面提升电力建设工程施工安全管理水平。国家能源局决定以“安全生产月”活动为契机，在6月份启动“电力建设工程施工安全年”活动，着力强化企业安全生产主体责任，夯实安全管理基础，倡导安全文化建设，构建安全长效机制，有效防范电力建设安全事故。各电力企业要认真开展主题宣讲、安全警示教育、风险管控及隐患排查治理、应急演练、班组安全建设等活动，增强安全生产责任感，提高安全生产素养，全面提升本单位安全生产水平。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">（三）开展安全生产主体责任主题宣讲活动。结合党中央、国务院关于安全生产的重要决策部署、《中共中央国务院关于推进安全生产领域改革发展的意见》和《安全生产法》，认真思考电力安全生产领域存在的突出矛盾和问题，广泛开展宣讲活动。国家能源局、各派出能源监管机构会同地方政府有关部门，组织成立安全生产志愿服务宣讲团走进重点电力企业，深入宣传全面落实安全生产责任制的意义和内涵；各电力企业负责人要深入基层，面向生产一线职工，交流探讨建立健全和依法履行企业安全生产主体责任的途径和方式方法。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">（四）充分利用新媒体开展主题宣传教育。中国电力报、中国电力新闻网要开设专栏，刊登领导同志的署名文章；邀请电力行业专家学者、电力企业安全生产工作负责人在网络媒体进行在线访谈，就如何落实好电力安全生产主体责任进行交流；各单位要组织收看电力安全生产事故警示教育宣传片、微电影、公益广告等，使安全意识入脑入心；国家能源局将在中电微信公共平台中组织开展安全生产知识竞赛，各电力企业应广泛动员职工积极参与。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">（五）扎实推进电力企业安全文化建设。各电力企业要以电力行业“安全生产月”活动为载体，注重安全文化建设，通过技术比武、安全生产知识大讲堂、事故分析报告会等形式，不断增强广大职工的安全意识，实现从“要我安全”到“我要安全”直至“我会安全”的全面转变，真正让安全成为一种既发扬优良传统、又适应发展要求的企业文化，并将这种安全文化切实转化为员工的行动自觉，以“软实力”提升“硬水平”。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">（六）开展防汛抗旱防灾减灾知识宣传活动。针对今年我国气候形势复杂、气候状况总体偏差、极端气象水文事件可能多发、区域性暴雨洪水可能重发、防汛抗旱任务十分艰巨的严峻形势，各电力企业要认真贯彻落实国家防汛抗旱总指挥部2017年第一次全体会议和国务院安委会办公室印发的《关于做好2017年汛期安全生产工作的通知》（安委办〔2017〕10号）精神，结合“安全生产月”活动，采取播放宣传片、摆放宣传展板等方式，向职工宣传灾害的预防逃生方法及安全撤离路线选择等防灾减灾知识，提高电力职工避灾自救和互救的基本技能。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">（七）加强电力企业风险分级管控和隐患排查治理双重预防机制建设工作。各电力企业要准确把握电力生产的特点和规律，宣传关口前移和系统控制的安全理念，保证风险管控及隐患排查治理落实到位。各电力企业要按照电力系统运行方式汇报分析会、以及《电力建设工程落实施工方案专项监管报告》《电力工程质量专项监管报告》等监管报告中披露的问题，及时整改并采取有针对性的管控措施，重大隐患要挂牌督办，建立销号制度。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">（八）加强电力安全生产事故警示通报。6月份召开全国电力可靠性指标发布会，组织电力企业交流可靠性管理先进经验；建立电力安全事故数据库，实现风险隐患智能化分析预警。编撰《全国电力安全事故和电力安全事件汇编（2016）》、发布电力安全事故快报以及月（季、年）度事故分析报告，强化事故事件警示作用，各电力企业要吸取教训、举一反三，并协助有关主流媒体深入生产一线班组进行宣传报道，选树先进，鞭策落后。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">（九）开展电力设施安全保护宣传活动。电力企业要会同地方各级电力管理部门，认真落实全国“三电”设施安全保护工作部际联席会议办公室有关要求，广泛开展保护电力设施的宣传教育活动，形成电力管理部门、公安部门、电力企业和人民群众共同维护电力设施安全的社会氛围，对成绩突出的单位和个人应予以宣传和奖励。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">（十）提高应急能力建设。研究推动北京市大面积停电联合应急演练，检验应急预案的科学性和可操作性，提高全社会综合应急能力和思想认识。编制完善《国家能源局电力突发事件第一阶段应急响应操作手册》，坚持“按职履责、分级负责，快速反应、信息互通”的工作原则，进一步建立健全重大突发事件应急响应工作机制。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">三、有关要求 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">为确保活动顺利开展，国家能源局分管领导担任电力行业“安全生产月”活动组织委员会主任，国家能源局电力安全监管司领导担任副主任，全国电力安全生产委员会各成员单位为组委会成员单位，组委会办公室设在国家能源局电力安全监管司，组织、指导、协调、督导电力行业开展“安全生产月”活动。各单位要严格按照《通知》要求，高度重视，精心组织，强化督导，加强宣传，扩大影响，使“安全生产月”活动落地生根、取得实效。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">请全国电力安全生产委员会各电力企业成员单位于5月26日前报送“安全生产月”活动方案及联络员推荐表。活动期间，请联络员于每周四前报送本单位本周内“安全生产月”活动开展情况，重大活动可随时报送。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">联系人：王晗 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">联系电话：010-66597421 传真：010-66022129 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">电子邮箱：<a href="mailto:wanghan@nea.gov.cn">wanghan@nea.gov.cn</a> </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">电力行业“安全生产月”专栏投稿 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">联系人：任春 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">联系电话：13331039138 传真：010-63415139 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">电子邮箱：<a href="mailto:chunrenmail@sina.com">chunrenmail@sina.com</a> </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">电力安全生产知识有奖竞赛 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">联系人：张振兴 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">联系电话：15801583191 传真：010-52238114 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">电子邮箱：<a href="mailto:1812154344@qq.com">1812154344@qq.com</a> </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">请全国电力安全生产委员会各成员单位于7月7日前将电力行业“安全生产月”活动总结（纸质文件和电子文本）报送国家能源局电力安全监管司。 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">联系人：张嘉琳 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">联系电话：010-66597427 传真：010-66022129 </font></p><p>　　<font style="line-height: 200%; font-size: 12pt">电子邮箱：<a href="mailto:lorelei1030@163.com">lorelei1030@163.com</a></font></p><p>　　<font style="font-size: 12pt">微信公共平台： </font></p><p align="center"><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" src="./W020170601533115008614.png" OLDSRC="W020170601533115008614.png" /><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" src="./W020170601533115008537.png" OLDSRC="W020170601533115008537.png" /><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" src="./W020170601533115015150.png" OLDSRC="W020170601533115015150.png" /></p><p>　<font style="font-size: 12pt">　<font style="line-height: 200%; font-size: 12pt">附件：<a href="./W020170601533115020052.docx" OLDSRC="W020170601533115020052.docx">电力行业“安全生产月”活动联络员推荐表</a> </font></font></p><p align="right"><font style="font-size: 12pt">　　</font><font style="line-height: 200%"><font style="font-size: 12pt">国家能源局 </font></font></p><p align="right"><font style="font-size: 12pt">　　2017年5月22日</font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

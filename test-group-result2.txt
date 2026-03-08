@@ -1,0 +1,9 @@
+=== Raw getUpdates response ===
+{"ok":true,"result":[]}
+=== Webhook info ===
+{"ok":true,"result":{"url":"","has_custom_certificate":false,"pending_update_count":0,"allowed_updates":["message","edited_message","channel_post","edited_channel_post","inline_query","chosen_inline_result","callback_query","shipping_query","pre_checkout_query","poll","poll_answer","my_chat_member","chat_join_request","chat_boost","removed_chat_boost","message_reaction","business_connection","business_message","edited_business_message","deleted_business_messages","purchased_paid_media"]}}
+=== After deleteWebhook ===
+{"ok":true,"result":true,"description":"Webhook is already deleted"}
+=== getUpdates after deleteWebhook ===
+{"ok":false,"error_code":409,"description":"Conflict: terminated by other getUpdates request; make sure that only one bot instance is running"}
+=== Done Sun Mar  1 21:48:51 EST 2026 ===

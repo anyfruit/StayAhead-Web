@@ -1,0 +1,262 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局综合司关于开展光伏发电专项监管工作的通知 国能综通监管[2018]11号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局综合司关于开展光伏发电专项监管工作的通知 国能综通监管[2018]11号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2018-00003 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2018-01-18 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="line-height: 175%; font-size: 18pt"><strong style="line-height: 175%">国家能源局综合司关于开展光伏 </strong></font></p><p align="center"><font style="line-height: 175%; font-size: 18pt"><strong style="line-height: 175%">发电专项监管工作的通知 </strong></font></p><p align="center"><font face="楷体,楷体_GB2312" style="line-height: 175%; font-size: 12pt">国能综通监管[2018]11号 </font></p><font style="line-height: 200%; font-size: 12pt"><p style="line-height: 200%; font-size: 12pt">各派出能源监管机构，各省（区、市）发展改革委（能源局），新疆生产建设兵团发展改革委（能源局）：</p></font><p><font style="line-height: 200%; font-size: 12pt">　　为规范光伏发电秩序，促进光伏行业健康发展，决定在全国各省份组织开展2017年度光伏发电专项监管工作。请各派出能源监管机构会同省级能源主管部门按照《光伏发电专项监管工作方案》认真组织落实。工作中如遇重大问题，请及时告我局市场监管司和新能源司。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　联系人：左源（市场监管司） 孔涛（新能源司） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　联系方式：010-66597334 010-68555048 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　附件：光伏发电专项监管工作方案 </font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">国家能源局综合司&nbsp;&nbsp;&nbsp; &nbsp;</font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">2018年1月18日&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </font></p><p><font style="line-height: 200%; font-size: 12pt">　　附件 </font></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong>光伏发电专项监管工作方案 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　为规范光伏发电秩序，促进光伏行业健康发展，按照相关法律法规、部门规章和规范性文件规定，制定本工作方案。 </font></p><p><font style="line-height: 200%; font-size: 12pt"><strong>　　一、工作目标 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　通过专项监管，全面掌握各省（区、市）2017年度光伏发电基本情况和存在的突出问题，提出监管要求和措施，推动光伏发电政策的贯彻落实，促进光伏行业健康可持续发展。 </font></p><p><font style="line-height: 200%; font-size: 12pt"><strong>　　二、监管依据 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　1、《中华人民共和国可再生能源法》（2009年修订版） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　2、《电力监管条例》（第432号国务院令） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　3、《国务院关于促进光伏产业健康发展的若干意见》（国发〔2013〕24号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　4、《国家能源局关于可再生能源发展“十三五”规划实施的指导意见》（国能发新能〔2017〕31号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　5、《国家能源局关于同意山西大同采煤沉陷区建设国家先进技术光伏示范基地的复函》（国能新能〔2015〕222号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　6、《国家能源局关于下达2016年光伏发电建设实施方案的通知》（国能新能〔2016〕166号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　7、《国家能源局关于推进光伏发电“领跑者”计划实施和2017年领跑基地建设有关要求的通知》（国能发新能〔2017〕54号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　8、《国家能源局关于公布2017年光伏发电领跑基地名单及落实有关要求的通知》（国能发新能〔2017〕76号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　9、《国家能源局关于下达2015年光伏发电建设实施方案的通知》（国能新能〔2015〕73号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　10、《国土资源部 国务院扶贫办 国家能源局关于支持光伏扶贫和规范光伏发电产业用地的意见》（国土资规〔2017〕8号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　11、《国家发展改革委 国务院扶贫办 国家能源局 国家开发银行 中国农业发展银行关于实施光伏发电扶贫工作的意见》（发改能源〔2016〕621号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　12、《国家能源局 国务院扶贫办关于下达第一批光伏扶贫项目的通知》（国能新能〔2016〕280号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　13、《国家能源局 国务院扶贫办关于下达“十三五”第一批光伏扶贫项目计划的通知》（国能发新能〔2017〕91号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　14、《国家能源局 国务院扶贫办关于“十三五”光伏扶贫计划编制有关事项的通知》（国能发新能〔2017〕39号） </font></p><p><font style="line-height: 200%; font-size: 12pt">　　15、国家关于光伏产业发展的其他法律法规和政策规定 </font></p><p><font style="line-height: 200%; font-size: 12pt"><strong>　　三、监管原则 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）全面评价，重点监管。全面评价本地区光伏发电基本情况，突出重点问题和重点项目，结合当地实际提出监管内容。其中，重点关注光伏领跑者项目、光伏扶贫项目以及新能源微电网示范项目中的分布式光伏项目。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）统筹协调，社会参与。根据专项监管工作方案制定与当地实际相适应的监管工作计划，并可委托技术咨询机构提供必要的技术支持。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（三）问题导向，务求实效。针对问题提出行之有效的监管措施和政策建议，推动解决专项监管中发现的突出问题，改善光伏发展环境。 </font></p><p><font style="line-height: 200%; font-size: 12pt"><strong>　　四、主要内容 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）基本情况。本地区光伏发电国家下达规模、实际并网装机规模和项目数量情况（截至2017年底）；光伏项目发电量、上网电量、弃光率情况等。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）并网接入情况。光伏项目配套电网建设投资和回购情况；光伏项目并网接入申请受理情况；为光伏扶贫项目开辟绿色通道提供支持情况等。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（三）相关价格及收费政策执行情况。光伏项目价格政策执行情况；地方政府出台的投资补助或补贴政策执行情况；土地使用费用征收范围与征收标准情况；收取土地预处理费及其他费用摊派情况等。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（四）电量收购、电费结算及补贴支付情况。电力消纳措施制定情况；电量全额保障性收购或最低保障小时数执行情况；电费结算和补贴支付情况等。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各派出能源监管机构会同省级能源主管部门可结合本地区实际，增加相应监管内容。 </font></p><p><font style="line-height: 200%; font-size: 12pt"><strong>　　五、时间进度 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）部署准备阶段（1月-3月）。各派出能源监管机构会同省级能源主管部门提出监管重点，制定本地区光伏发电专项监管工作计划。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）组织实施阶段（4月-6月）。各派出能源监管机构会同省级能源主管部门组织实施专项监管，全面汇总分析有关情况，查找突出问题，提出监管意见和建议，形成本地区光伏发电专项监管报告，于6月底前报送市场监管司和新能源司。各地区实施专项监管期间，市场监管司和新能源司选择1-2个省份进行重点督查。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（三）总结评价阶段（7月-9月）。各派出能源监管机构会同省级能源主管部门对存在问题的电力企业提出整改要求并督促整改。市场监管司会同新能源司汇总分析各地区光伏发电专项监管报告，完成2017年度全国光伏发电专项监管报告，适时向社会公开发布。新能源司会同市场监管司研究完善光伏电站开发市场环境监测评价体系，进一步加强光伏年度规模管理。 </font></p><p><font style="line-height: 200%; font-size: 12pt"><strong>　　六、工作要求 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）高度重视专项监管工作。各派出能源监管机构会同省级能源主管部门共同组织成立专项监管工作小组，由一名司局级领导担任组长。加强沟通配合，整合专业技术优势，形成监管合力，规范监管流程，依法依规组织开展专项监管工作。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）严格遵守中央八项规定，认真履行职责，严肃执法，廉洁奉公，不得干预受检单位正常的生产经营活动，不得向受检单位提出与检查工作无关的要求。</font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div><IFRAME border=0  name=search marginWidth=0 frameSpacing=0 
+                              marginHeight=0 
+                              src="http://www.nea.gov.cn/2017/201708bottom.htm" frameBorder=0 
+                              noResize width=100% height=120 scrolling=no 
+                              vspale="0"></IFRAME>
+
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

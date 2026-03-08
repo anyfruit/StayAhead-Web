@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="133885498.11.1002.0"/><meta name="pageid" content="11200.1157.0.0.1116451.0.0.0.0.0.11247.133885498"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>
+2014年11月全国电力安全生产情况---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2014年11月全国电力安全生产情况
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2014-12-29
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    2014年11月份，全国没有发生重大以上电力人身伤亡事故，没有发生电力安全事故，没有发生较大电力设备事故，没有发生电力系统水电站大坝垮坝、漫坝以及对社会造成重大影响的事件。</p>
+<p>    2014年11月，全国发生电力人身伤亡责任事故3起，死亡9人，同比减少1起，死亡增加5人。其中，电力生产人身伤亡事故2起，死亡2人，同比起数减少1起，死亡人数减少1人；电力建设人身伤亡事故1起，死亡7人，同比事故起数相同，死亡增加6人。</p>
+<p>    11月，全国发生一般电力设备事故1起，同比增加1起。没有发生电力安全事件。</p>
+<p>    电力生产人身伤亡事故为：</p>
+<p>    1．11月15日，中电投集团公司吉林省吉林市松花江热电公司工作人员在检查一期供汽管线膨胀节（距地面约3米高）漏汽缺陷时，膨胀节突然爆破，作业人员被气流冲出，发生坠落事故，造成1人死亡，1人轻伤。</p>
+<p>    2．11月29日，沈海科技开发有限公司在沈阳华润热电有限责任公司输煤皮带运行工作中，作业人员从燃料输煤皮带四段尾部地面不慎跌入下层皮带上，带入转向滚筒中，造成1人死亡。</p>
+<p>    电力建设人身伤亡事故为：</p>
+<p>    11月7日，中铁十三局在位于安徽淮南的中电投平圩第三发电有限责任公司扩建工程铁路厂前站及卸煤线施工过程中，在卸煤线上部结构混凝土浇筑时，混凝土和模板支撑、脚手架一起塌落，造成7人死亡、7人受伤的较大人身伤亡事故。</p>
+<p>    补报：9月10日，重庆市庆安电力安装工程有限公司在重庆电力公司石柱县供电有限责任公司10千伏龙泉至飞水岩主干线工程项目施工中，作业人员在架线时，发生触电事故，造成1人死亡。</p>
+<p>    电力设备事故为：</p>
+<p>    11月15日，中广核集团公司辽宁省红沿河核电有限公司3号主变C相重瓦斯保护、差动保护、差动速断保护动作，主变跳闸，反应堆停堆。经查，主变C相本体开裂，变压器油喷出，但未发生火情。初判经济损失超过100万元。初步分析事故原因为主变C相本体内部短路放电，产生烃类气体，导致主变器内瞬间压力过高，致使变压器外壳开裂。</p>
+<p></p>
+<p>    注：以上统计数据执行国务院599号令《电力安全事故应急处置和调查处理条例》、国务院493号令《生产安全事故报告和调查处理条例》、国能安全[2014]205号文《国家能源局关于印发&lt;电力安全事件监督管理规定&gt;的通知》和国能电安[2013]255号文《国家能源局关于印发单一供电城市电力安全事故等级划分标准的通知》。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="title-other title-other2014">
+<div class="title-othernew">相关链接</div>
+</div>
+<div class="clear"></div>
+<div class="hr_10"></div>
+<ul>
+<li><a href="http://www.nea.gov.cn/2014-11/14/c_133790173.htm">2014年10月全国电力安全生产情况</a><span class="date">( 2014-11-14)</span></li>
+<li><a href="http://www.nea.gov.cn/2014-10/27/c_133745513.htm">2014年9月全国电力安全生产情况</a><span class="date">( 2014-10-27)</span></li>
+<li><a href="http://www.nea.gov.cn/2014-09/25/c_133671358.htm">2014年8月全国电力安全生产情况</a><span class="date">( 2014-09-25)</span></li>
+<li><a href="http://www.nea.gov.cn/2014-08/29/c_133606270.htm">2014年7月份全国电力安全生产情况</a><span class="date">( 2014-08-29)</span></li>
+<li><a href="http://www.nea.gov.cn/2014-07/17/c_133490864.htm">2014年6月份全国电力安全生产情况</a><span class="date">( 2014-07-17)</span></li>
+<li><a href="http://www.nea.gov.cn/2014-06/20/c_133424358.htm">2014年5月份全国电力安全生产情况</a><span class="date">( 2014-06-20)</span></li>
+</ul>
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

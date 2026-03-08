@@ -1,0 +1,220 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="137381380.11.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11251.137381380"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="关于加强核电标准化工作的指导意见解读" />
+<meta name="PubDate" content="2018-08-10 14:44:30" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+关于加强核电标准化工作的指导意见解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+关于加强核电标准化工作的指导意见解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2018-08-10
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    为加快我国自主核电标准体系建设，全面支撑我国核电安全高效发展和国际合作，7月23日，国务院办公厅印发了《<a title="" href="http://www.gov.cn/zhengce/content/2018-08/09/content_5312785.htm" target="_blank"><font color="blue">关于加强核电标准化工作的指导意见</font></a>》（以下简称《指导意见》）。国家能源局科技司相关负责人就《指导意见》有关问题接受了记者的提问，从背景、意义、原则、重点工作及政策部署等方面进行了系统解读。</p>
+<p><strong><font color="blue">    问：《指导意见》出台的背景是什么？</font></strong></p>
+<p>    答：安全高效发展核电是我国能源战略的重要组成部分，核电标准化工作是促进核电技术和产业发展的重要抓手，对发展清洁能源产业，推进能源生产和消费革命，构建清洁低碳、安全高效能源体系具有重要意义。目前，我国核电运行规模世界第三，在建规模世界第一，按照我国核电中长期发展规划，到2020年我国核电在建、在运装机规模将达到8800万千瓦。核电行业快速发展，核电标准化工作也迎来了重要机遇期和关键窗口期。</p>
+<p>    近年来，我国核电标准化工作取得了阶段性进展，发布核电标准900余项，基本形成了覆盖核电全生命周期各个阶段的标准体系。此外，核安全相关标准认可和标准英文版翻译出版工作持续推进，“华龙一号”国家重大工程标准化示范顺利开展，核电标准化国际合作深入推进，不断推动我国自主核电品牌建设。</p>
+<p>    但在新形势下，核电标准化工作还存在不足。一是核电标准体系还不完善。由于多堆型、多技术路线并存，客观上增加了制定自主统一核电标准的难度，特别是与核安全密切相关的核岛机械设备领域，分别参考法国和美国标准制定了两套标准，没有形成自主统一的核岛机械设备标准。二是核电标准应用不理想。由于现有标准在完整配套、协调自洽等方面仍有不足，工程建设中尚未形成全面、系统采用我国自主核电标准的局面。三是国际认可度和影响力不够。国际上，核电领域普遍使用ISO、IEC以及美国、法国的标准，我国核电标准的国际认可度和影响力还有待提升。基于此，结合当前核电发展新形势、新要求，制定出台了本《指导意见》。</p>
+<p><font color="blue"><strong>    问：请介绍《指导意见》指导思想、基本原则和主要目标？</strong></font></p>
+<p>    答：《指导意见》的指导思想是：以习近平新时代中国特色社会主义思想为指导，全面贯彻党的十九大和十九届二中、三中全会精神，按照国务院印发的《深化标准化工作改革方案》部署，立足我国核电长远发展，坚持标准自主化与国际化相结合，凝聚共识，自主创新，加快建设一套自主、统一、协调、先进，与我国核电发展水平相适应的核电标准体系，充分发挥标准的规范、引领和支撑作用，推动核电技术和装备进步，促进我国核电安全和可持续发展。</p>
+<p>    《指导意见》按照“完善机制、加强实施、统筹规划、助力出口”的原则，分三个阶段提出发展目标：一是用1-2年时间，进一步完善和优化我国核电技术标准体系，提高标准自主化和协调性，形成一套自主统一的、与我国工业基础相匹配的核电标准。二是通过5年左右的努力，实现我国核电标准良好应用，国内自主核电项目采用我国核电标准的比例大幅提高，同时我国核电标准的国际影响力和认可度显著提升，能够全面支撑我国核电安全高效发展和国际合作。三是经过10年时间，能够跻身核电标准化强国前列，在国际核电标准化领域发挥引领作用。</p>
+<p><font color="blue"><strong>    问：《指导意见》中明确的要建设的我国核电标准具有哪些特点？</strong></font></p>
+<p>    答：我国核电标准建设要在现有核电标准的基础上，形成一套自主、统一、协调、先进，与我国核电发展水平相适应的核电标准体系。其中“自主”是指要与我国的工业基础相结合，把我国多年的核电建设工程经验和技术创新成果系统的反映到标准中，提升我国核电标准与我国工业基础的匹配度。“统一”是指能够覆盖我国当前各主要压水堆核电机型的技术需求，同时兼顾其他核电堆型，解决目前多套标准并存的问题。“协调”是指要做好核电标准之间的协调一致，一方面避免标准技术内容的交叉、重复，另一方面各类标准之间可以形成良好的配套和衔接，确保安全性，提高经济性，进一步提升核电标准的适用性。“先进”是指标准自主化与国际化相结合，充分借鉴和采用国际标准、国外先进标准，不独立于国际主流标准，也不排斥其他核电标准和国际贸易伙伴。同时，我国良好的工程实践经验还可以通过自主核电标准（核电标准是公开出版物）与国际核电同行共享，为世界民用核能的安全利用和技术发展做出贡献。</p>
+<p><font color="blue"><strong>    问：请介绍《指导意见》部署重点任务的主要考虑？</strong></font></p>
+<p>    答：《指导意见》立足国内核电技术水平，以行业发展需求为导向，考虑标准对国内自主核电工程的支撑作用，兼顾核电工程和装备出口的现实需求，以推动核电标准的实施应用、促进我核电安全和可持续发展为出发点和落脚点，旨在通过工程的应用反馈提升自主标准的质量水平，使标准更好的适应设计、制造、监管等各环节的应用需求。鉴于此，《指导意见》提出了五类共11项重点工作：一是优化完善核电标准体系。加快推进核岛机械设备标准技术路线统一，加强标准制修订工作，建立能源行业核电标准动态管理机制，提高标准质量。二是推动核电标准实施应用。积极完善与核安全相关标准的认可制度，健全实施反馈机制，实现标准实施-反馈-提升的良性循环。三是扩大核电标准国际影响。推动与核电贸易国建立双边、多边合作机制；加强与核电强国的标准技术交流与合作，推动标准互认、标准共建及技术交流等合作。四是强化核电标准能力建设。建立核电标准信息化工作平台，加强人才队伍建设，支撑核电标准长远发展。五是提升标准自主创新水平。全面开展标准化科研，加强科研成果转化，适时将技术创新成果转化为标准。</p>
+<p><font color="blue"><strong>    问：将采取哪些措施来保障核电标准化工作的组织实施？</strong></font></p>
+<p>    答：核电标准工作涉及各方面，将从以下四方面切实保障核电标准化工作的组织实施：一是建立核电标准化领导协调机制。在政策引导、资源保障、协同推进等方面加强统筹协调和督查落实。二是政府引导，形成政策合力。国家能源局、国家标准委、国家核安全局、国防科工局、财政部等各部门按照职责分工及时出台政策，组织推动行业形成核电标准化工作合力。三是企业配套，提升行业能力。核电相关企业、研究机构要将核电标准化作为重点工作进行部署。四是资金支持，保障工作开展。多渠道落实经费，形成对核电标准化工作的有效支持和保障。</p>
+<p>    下一步，将通过贯彻落实《指导意见》各项要求，扎实推进核电标准化工作，加快形成自主先进的核电标准，有力支撑我国由核电大国向核电强国的迈进。</p>
+<p>    <strong><font color="#333399">相关链接：</font></strong><a href="http://www.gov.cn/zhengce/content/2018-08/09/content_5312785.htm" target="_blank"><font color="blue">国务院办公厅关于加强核电标准化工作的指导意见</font></a></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

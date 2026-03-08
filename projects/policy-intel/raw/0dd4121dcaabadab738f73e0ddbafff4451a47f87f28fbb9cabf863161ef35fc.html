@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局关于建立可再生能源开发利用目标引导制度的指导意见 国能新能〔2016〕54号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局关于建立可再生能源开发利用目标引导制度的指导意见 国能新能〔2016〕54号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2016-00221 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2016-02-29 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong style="font-size: 18pt"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020160303556219318853.jpg" OLDSRC="W020160303556219318853.jpg" /></strong></font></p><p align="center"><font style="font-size: 12pt; line-height: 200%"><font face="楷体,楷体_GB2312">国能新能〔2016〕54号</font> </font></p><p align="center"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020160303556219321003.jpg" OLDSRC="W020160303556219321003.jpg" /></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong style="font-size: 18pt">国家能源局关于建立可再生能源开发利用</strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong style="font-size: 18pt">目标引导制度的指导意见</strong></font></p><p><font style="font-size: 12pt; line-height: 200%">各省（区、市）、新疆兵团发展改革委（能源局），各派出机构，国家电网公司、南方电网公司、中国华能集团公司、中国大唐集团公司、中国华电集团公司、中国国电集团公司、国家电力投资集团公司、中国神华集团公司、中国长江三峡集团公司、华润集团公司、中国节能环保集团公司、中国广核集团公司、水电水利规划设计总院、电力规划设计总院、国家可再生能源中心： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　根据《中华人民共和国可再生能源法》、《国务院关于加快培育和发展战略性新兴产业的决定》、《国家能源发展战略行动计划》（2014-2020年）以及推动能源生产和消费革命的总要求，为促进可再生能源开发利用，保障实现2020、2030年非化石能源占一次能源消费比重分别达到15%、20%的能源发展战略目标，现就建立可再生能源开发利用目标引导制度提出以下意见： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　一、充分认识建立可再生能源开发利用目标的重要性。可再生能源代表未来能源发展的方向，是减排温室气体和应对气候变化的重要措施，建立可再生能源开发利用目标引导制度对推动能源生产和消费革命，建立清洁低碳、安全高效的现代能源体系具有重大的战略意义。制定各省（区、市）可再生能源开发利用目标，引导能源发展规划编制及实施，并建立相应监测和评价体系，有利于优化能源结构，有利于在能源规划、建设、运行中统筹可再生能源发展，有利于确保节能减排、提高非化石能源比重以及可持续发展目标的实现。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二、建立明确的可再生能源开发利用目标。国家能源局根据各地区可再生能源资源状况和能源消费水平，依据全国可再生能源开发利用中长期总量目标，制定各省（区、市）能源消费总量中的可再生能源比重目标和全社会用电量中的非水电可再生能源电量比重指标，并予公布。鼓励各省（区、市）能源主管部门制定本地区更高的可再生能源利用目标。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三、制定科学的可再生能源开发利用规划。各省（区、市）能源发展规划应将可再生能源的开发利用作为重要发展指标，明确本地区能源消费总量中可再生能源比重目标、全社会用电量中非水电可再生能源电量比重指标，并以此为依据编制本行政区域的可再生能源开发利用规划，深入研究分析本行政区内可再生能源资源特点，明确本行政区内可再生能源的开发布局、重点工程及保障可再生能源充分利用的有效措施，与国家能源局衔接后报请本级人民政府批准并严格执行。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　四、明确可再生能源开发利用的责任和义务。各省级能源主管部门会同本级政府有关部门制定落实本行政区域可再生能源开发利用规划的工作机制，督促各地区加强可再生能源开发利用工作。根据国家能源局制定的本行政区域的全社会用电量中非水电可再生能源电量比重指标，对本行政区域各级电网企业和其他供电主体（含售电企业以及直供电发电企业）的供电量（售电量）规定非水电可再生能源电量最低比重指标，明确可再生能源电力接入、输送和消纳责任，建立确保可再生能源电力消纳的激励机制。各主要发电投资企业应积极开展可再生能源电力建设和生产，国家能源局对权益火电发电装机容量超过500万千瓦的发电投资企业的可再生能源电力投资和生产情况按年度进行监测评价。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　五、建立可再生能源开发利用监测和评价制度。各省级能源主管部门要建立健全本地区可再生能源开发利用监测体系，会同统计部门对本行政区域可再生能源利用量、可再生能源占能源消费总量比重、非水电可再生能源电量比重等指标按年度监测，定期上报国家能源局。各电力交易机构、各电网企业、各发电企业按月向全国可再生能源信息管理系统报送相关数据。国家能源局对报送数据进行核实后，按年度公布监测和评价结果。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　计入监测和评价口径的可再生能源包括纳入国家能源统计体系的各类可再生能源电力、热力和燃料。未计入国家能源统计体系的可再生能源（如太阳能热水、地热能、农村沼气等）利用量暂作为补充参考，在国家建立准确的统计体系后再纳入可再生能源利用量。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　六、研究完善促进可再生能源开发利用的体制机制。不断完善促进可再生能源开发利用的体制机制，建立可再生能源电力绿色证书交易机制。可再生能源电力绿色证书是各供（售）电企业完成非水电可再生能源发电比重指标情况的核算凭证。国家能源局会同其他有关部门依托全国可再生能源信息管理系统组织建立可再生能源电力绿色证书登记及交易平台，对可再生能源电力的经营者（含个人）按照非水电可再生能源发电量核发可再生能源电力证书，作为对可再生能源发电量的确认以及所发电量来源于可再生能源的属性证明。可再生能源电力绿色证书可通过证书交易平台按照市场机制进行交易。根据全国2020年非化石能源占一次能源消费总量比重达到15%的要求，2020年，除专门的非化石能源生产企业外，各发电企业非水电可再生能源发电量应达到全部发电量的9%以上。各发电企业可以通过证书交易完成非水可再生能源占比目标的要求。鼓励可再生能源电力绿色证书持有人按照相关规定参与碳减排交易和节能量交易。可再生能源电力绿色证书具体管理办法另行制定。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　七、分步开展可再生能源开发利用目标引导工作。请各省级能源主管部门做好2015年可再生能源开发利用完成情况的统计工作，并将统计结果于2016年3月底前报送国家能源局。国家能源局在研究制定“十三五”可再生能源规划过程中，提出各省级行政区域能源消费总量中可再生能源比重目标。各省级行政区域全社会用电量中非水电可再生能源电力消纳量比重指标随文印发。请各省级能源主管部门依据上述指标编制本行政区域能源发展规划及可再生能源发展规划。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　附件： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　1.2020年各省（自治区、直辖市）行政区域全社会用电量中非水电可再生能源电力消纳量比重指标 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　2.非水电可再生能源电力消纳量比重指标核算方法 </font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">国家能源局&nbsp;&nbsp; &nbsp;&nbsp;</font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">2016年2月29日&nbsp; &nbsp;</font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+<li id="id_appendix1"><a href="./P020160303556221107017.doc">附件一：2020年各省（自治区、直辖市）行政区域全社会用电量中非水电可再生能源电力消纳量比重指标.doc</a></li>
+<li><a href="./P020160303556221208431.doc">附件二：非水电可再生能源电力消纳量比重指标核算方法.doc</a></li>
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

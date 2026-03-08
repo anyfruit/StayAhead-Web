@@ -1,0 +1,214 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="134872205.12.3.0"/><meta name="pageid" content="11200.1157.0.0.1117575.0.0.0.0.0.111523.134872205"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局新能源司负责人就电改推动可再生能源并网消纳答记者问" />
+<meta name="PubDate" content="2015-12-01 10:19:43" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+国家能源局新能源司负责人就电改推动可再生能源并网消纳答记者问---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局新能源司负责人就电改推动可再生能源并网消纳答记者问
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2015-12-01
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center" align="center"><font color="navy"><strong>电改推动可再生能源并网消纳——国家能源局新能源司负责人答记者问</strong></font></p>
+<p>
+<p>    （一）此轮电改对于促进新能源和可再生能源开发利用有何意义？</p>
+<p>    答：近年来，并网消纳问题始终是制约我国可再生能源发展的主要障碍。今年以来新能源消纳形势更加严峻，新能源与常规能源之间的运行矛盾不断加剧。大量的弃风、弃光现象既造成了可再生能源资源的巨大浪费，削弱新能源行业发展动力和后劲，也严重影响国家加快生态文明建设战略的实施和能源结构的调整步伐。在目前情况来看，除了技术因素外，出现并网消纳问题更多是体制机制原因。</p>
+<p>    中发9号文明确提出解决可再生能源保障性收购、新能源和可再生能源发电无歧视无障碍上网问题是当前电力体制改革的重要任务。从一定程度上讲，是否能够有效解决弃风弃光弃水问题将是考量本次电改成效的重要目标之一。近期出台的6个电力体制改革配套文件也将落实可再生能源全额保障性收购放到了一个比较重要的位置，为从根本上解决弃风弃光弃水问题提供了政策基础，是保障今后可再生能源产业持续健康发展的重要措施。</p>
+<p>    （二）此次电改配套文件具体是如何考虑新能源和可再生能源并网消纳问题的?</p>
+<p>    答：一是建立清洁能源优先发电制度。《关于有序放开发用电计划的实施意见》提出“建立优先发电制度。优先安排风能、太阳能、生物质能等可再生能源保障性发电，优先发电容量通过充分安排发电量计划并严格执行予以保障”。在发电计划和调度中将优先安排可再生能源发电，逐步放开常规火电等传统化石能源的发电计划，并将加强可再生能源电力外送消纳，提高跨省跨区送受电中可再生能源电量比例。二是建立适应可再生能源大规模发展、促进可再生能源消纳的市场机制。《关于推进电力市场建设的实施意见》提出“形成促进可再生能源利用的市场机制。规划内的可再生能源优先发电，优先发电合同可转让，鼓励可再生能源参与电力市场，提高可再生能源消纳能力。”同时，将建立电力用户参与的辅助服务分担机制，积极开展跨省跨区辅助服务交易，提高可再生能源消纳能力。三是加强和规范燃煤自备电厂管理，提高系统运行灵活性。《关于加强和规范燃煤自备电厂监督管理的指导意见》要求自备电厂参与提供调峰等辅助服务，并推动可再生能源替代燃煤自备电厂发电。四是在售电侧改革中促进分布式可再生能源的发展。允许拥有分布式可再生能源电源的用户和企业可从事市场化售电业务。</p>
+<p>    （三）在保障可再生能源消纳方面下一步还会有什么政策措施?</p>
+<p>    答：为贯彻中发9号文件精神，并落实《可再生能源法》关于可再生能源发电全额保障性收购的有关要求，我们将依据此次出台的配套文件，编制出台《可再生能源电力全额保障性收购管理办法》，拟通过落实可再生能源优先发电制度，结合市场竞争机制，实现可再生能源发电的全额保障性收购。文件中将明确保障原则、保障范围和对可再生能源限发电量的补偿机制，通过经济手段和市场机制促进可再生能源发电的优先上网。</p>
+<p>    根据目前我国行业发展现状，单纯通过行政手段或市场机制都无法根本解决新能源并网消纳问题。在存在新能源限电情况的地区，我们拟通过发电计划方式优先安排一部分新能源保障性发电量，保障新能源项目合理收益的基本利用小时数。其余超出保障性范围的新能源发电量鼓励参于市场交易，通过市场竞争机制保障优先上网。这样，既保障了新能源项目的基本收益，也将促进新能源产业的发展进步。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

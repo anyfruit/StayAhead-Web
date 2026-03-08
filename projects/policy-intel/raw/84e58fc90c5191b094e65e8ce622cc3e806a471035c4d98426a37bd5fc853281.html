@@ -1,0 +1,139 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head><meta name="source" content="新华网"> <meta name="publishdate" content="2025-06-09"> <meta name="contentid" content="202506095adb835ba0214f4eb7a140bbdf2a6af5"> <meta name="subject" content=""> <meta name="catalogs" content="01009005000"> <meta name="author" content=""> <meta name="publishedtype" content="1"> <meta name="filetype" content="0"> <meta name="pagetype" content="1"> <meta name="templateId" content="b5427b58c834414690d6e6f7dca0826e"> <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> <meta name="SiteName" content="国家能源局"> <meta name="SiteDomain" content="www.nea.gov.cn"> <meta name="SiteIDCode" content="bm62000002号"> <div data="datasource:202506095adb835ba0214f4eb7a140bbdf2a6af5" datatype="content"><meta name="ArticleTitle" content="政策解读丨绿电直连政策创新：重塑电力系统生态，赋能双碳目标攻坚"></div> <div data="datasource:202506095adb835ba0214f4eb7a140bbdf2a6af5" datatype="content"><meta name="PubDate" content="2025-06-09 18:09:37"></div> <div data="datasource:202506095adb835ba0214f4eb7a140bbdf2a6af5" datatype="content"><meta name="ContentSource" content="国家能源局"></div> <meta name="description" content="国家能源网"> <meta name="keywords" content="国家能源网"> <title data="datasource:202506095adb835ba0214f4eb7a140bbdf2a6af5" datatype="content">
+            政策解读丨绿电直连政策创新：重塑电力系统生态，赋能双碳目标攻坚---国家能源局
+        </title> <link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet"> <link href="http://www.nea.gov.cn/detail/css/cb_videoPlayer.css" rel="stylesheet"> <script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script> <script language="javascript">
+        $(document).ready(function () {
+
+            var lefttmp = new Image();
+            lefttmp.src = "http://www.xinhuanet.com/photo/static/arr_left.cur";
+            var righttmp = new Image();
+            righttmp.src = "http://www.xinhuanet.com/photo/static/arr_right.cur";
+            leng = $("a", $("#div_currpage")).length;
+
+            if (leng != 0)
+            //curr里有a标签==稿件不止一页
+            {
+
+                //看一共有多少个a标签
+                leng = leng - 1;
+                var nextLin = $("a", $("#div_currpage"))[leng].href; //对于多页的情况，取得下一页的地址
+                var oneword = location.href + "#";
+                if (nextLin == oneword) {
+                    leng = leng - 1;
+                    nextLin = $("a", $("#div_currpage"))[leng].href;
+                }
+                var currurl = location
+                    .href; //当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+
+                var underpd = currurl.substring(currurl.indexOf("c_") + 2, currurl.indexOf(".htm"));
+                if (underpd.indexOf("_") == -1) {
+
+                    prevLink = location.href; //如果是文章首页，则左键仍是替换到本页面
+                    nextLink = $("a", $("#div_currpage"))[0].href; //下一页的赋值
+                    setTimeout("window.opener=null;window.location.href='" + nextLink + "'", 60000); //30秒跳转到下一页
+                } else
+                //是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+                {
+                    //当前页分页号判断
+                    var currnum = currurl.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlineindex = currurl.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    //下一页的分页号
+                    var nextnum = nextLin.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlinenext = nextLin.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length - 1;
+
+                    var temp = currurl.substring(underlineindex, currnum); //当前页的分页号
+                    var nexttemp = nextLin.substring(underlinenext, nextnum); //最后a标签的分页号
+                    var boolx = parseInt(temp, 10) > parseInt(nexttemp, 10);
+
+                    if ((boolx) || (undernum == 1)) //末页
+
+                    {
+
+                        if ($("img", $("a", $("#content"))).length == 0) //没有带链接的图片
+
+                        {
+                            prevLink = nextLin;
+                            if (undernum == 1) {
+                                nextLink = nextLin;
+                            } else {
+                                nextLink = prevLink.substr(0, (prevLink.lastIndexOf("_"))) + ".htm";
+                            }
+                            setTimeout("window.opener=null;window.location.href='" + nextLink + "'",
+                                60000); //30秒跳转到下一页
+                        } else //末页正文图片有链接
+                        {
+                            prevLink = nextLin;
+                            nextLink = $("a", $("#content"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        }
+
+                    } else //不是末页
+                    {
+
+                        prevLink = $("a", $("#div_currpage"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        nextLink = nextLin; //把正文最后一个带链接的链接地址赋给下一页
+                    }
+
+                }
+            } else
+            //只有一页
+            {
+                prevLink = location.href;
+                nextLink = location.href;
+            }
+
+            document.onkeydown = pageEvent;
+
+            function pageEvent(evt) {
+                evt = evt || window.event;
+                var key = evt.which || evt.keyCode;
+                if (key == 37) location = prevLink;
+                if (key == 39) location = nextLink;
+            };
+
+            var lefturl = prevLink;
+            var righturl = nextLink;
+            var imgurl = righturl;
+
+            $("#content img").each(function () {
+                var width = $(this).width();
+                var thisImage = $(this);
+                //alert("01");
+                $(thisImage)[0].onmousemove = function () {
+
+                    if (event.offsetX < width / 2) {
+
+                        this.style.cursor = 'url(' + lefttmp.src + '),auto';
+                        imgurl = lefturl;
+                    } else {
+
+                        this.style.cursor = 'url(' + righttmp.src + '),auto';
+                        imgurl = righturl;
+                    }
+
+                }
+
+                $(thisImage)[0].onmouseup = function () {
+                    top.location = imgurl;
+
+                }
+            });
+
+        });
+    </script></head> <body><script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script> <div class="main-colum"><div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> &gt; 正文</div> <div class="channel-page"><div class="article-title" data="datasource:202506095adb835ba0214f4eb7a140bbdf2a6af5" datatype="content"><div class="hr_10"></div> <div class="titles">
+                        政策解读丨绿电直连政策创新：重塑电力系统生态，赋能双碳目标攻坚
+                    </div> <div class="hr_10"></div> <span class="times">
+                        发布时间：2025-06-09
+                    </span> <span class="author">
+                        来源：国家能源局
+                    </span> <span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span> <div class="arrow"></div></div> <div class="article-box"><div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div id="detail" data="datasource:202506095adb835ba0214f4eb7a140bbdf2a6af5" datatype="content"><div class="article-content"><span id="detailContent"><p style="text-align: center;"><span style="color: #000080;"><strong>绿电直连政策创新：</strong></span></p><p style="text-align: center;"><span style="color: #000080;"><strong>重塑电力系统生态，赋能双碳目标攻坚</strong></span></p><p>&emsp;&emsp;近日，国家发展改革委、国家能源局联合印发《关于有序推动绿电直连发展有关事项的通知》文件（以下简称“文件”），以电力体制改革思维破解高比例新能源消纳难题，为加快构建新型电力系统、加速实现“双碳”目标提供了精准政策工具。</p><p><span style="color: #000080;"><strong>&emsp;&emsp;一、突破传统电网架构模式，构建源荷直连的电力新生态</strong></span></p><p>&emsp;&emsp;从“网为枢纽”到“源荷协同”的范式转型。传统电力系统依赖“源-网-荷”三级架构，电站型电源需经公共电网中转后供电用户，这是由传统电源技术模式所决定的，远离负荷中心的电源通过升压接入电网、经电网传输后再降压供电是科学的。但这种模式在保障系统安全运行的同时，也导致了电网投资的增加与调度压力的累积。随着新能源技术与智能电网技术的成熟，新能源与负荷集群的空间耦合度显著提升，新能源直连也不再有技术障碍。文件明确允许新能源直连用户，这一突破能防止因电网环节的容量限制对新能源发电和用户用电需求形成双向制约，从而提升新能源的消纳率，也能通过直连缩短电力流路径，有效降低网损。</p><p>&emsp;&emsp;新型电力系统重塑结构的关键突破。文件打破“电站型电源必须并网”的传统思维束缚，建立“绿色用能需求”和“技术经济性优先”的接入决策机制，允许符合要求的市场主体自主选择绿电直连模式，推动电力系统从“刚性网络”向“柔性互联”进化。这与“双碳”目标下新能源占比提升的需求高度契合，为进一步大规模发展和消纳新能源提供了制度保障。</p><p>&emsp;&emsp;<span style="color: #000080;"><strong>二、深化电力体制改革，填补绿色电力直接供应制度的政策空白</strong></span></p><p>&emsp;&emsp;“管住中间、放开两头”的改革深化。文件是对2015年中发9号文确立的“管住中间、放开两头”改革框架的深化落地。过去配电改革聚焦增量配电网、微电网等“网络型供电”，本次创新提出“点对点直连”模式，专门解决单一高端制造用户、数据中心等大型市场主体的个性化绿电需求，并且对项目最高电压等级规定为220kV（330kV），进一步放宽了绿电直连项目适用范围。文件填补了配电改革针对用户侧“最后一公里”的政策空白，未来配电改革将形成增量配电网、智能微电网以及单一用户绿电直连的完整体系，形成以灵活配电体制消纳高比例新能源的多元供电格局。</p><p>&emsp;&emsp;能源配置效率的制度升级。绿电直连项目通过源荷物理直连，一方面减少电网线路传输、变电站主变降压等中间环节的输变电损耗，另一方面配合电力现货市场制度下的余电交易机制，用制度创新的方式实现绿电直连项目“物理直连消纳、市场交易消纳”双重效率提升。</p><p>&emsp;<span style="color: #000080;"><strong>&emsp;三、响应绿色用能诉求，激发用户侧调节资源新价值</strong></span></p><p>&emsp;&emsp;满足“绿电溯源”的市场需求。针对高端制造、跨国企业等各类用户对绿色电量清晰物理溯源的刚性需求，文件提出构建“物理直连+数据溯源”机制，通过合理配置计量表计记录直供电量，为用户提供可追溯的绿电消费凭证，助力企业满足ESG评级、碳足迹管理等绿电物理清晰溯源的需求。</p><p>&emsp;&emsp;用户侧灵活性资源的深度激活。建立“以荷定源+双向互动”调节机制：一方面，根据直连用户负荷大小确定合理的新能源建设规模，并通过用户生产计划和用电方式的调整参与直连新能源的发电互动，如在新能源大发时段主动增加生产负荷提升新能源消纳；另一方面，现货市场制度下的余电上网政策能有效激励用户合理配置储能、挖掘自身灵活性资源，主动做好电量能量管理与优化，有效缓解新型电力系统的调节压力。</p><p>&emsp;&emsp;<span style="color: #000080;"><strong>四、优化市场营商环境，激发新型主体市场活力</strong></span></p><p>&emsp;&emsp;绿电直连模式的精准落地。破除绿电直连“发用电主体必须统一”的误区，允许绿电直连项目电源侧与用户侧独立投资或合资投资等多种形式，避免对项目投资模式的过度制约，减少项目的非技术性成本。创新提出当用户和电源不是同一主体时，通过签订多年期购电协议或合同能源管理协议建立供售电业务连接，显著降低市场准入门槛。特别规定新能源发电项目豁免电力业务许可证，精简审批流程，这与《优化营商环境条例》要求高度契合，为绿电直连项目扫除制度障碍。</p><p>&emsp;&emsp;新型经营主体的市场赋能。延续《国家能源局关于支持电力领域新型经营主体创新发展的指导意见》等文件精神，明确并网型绿电直连项目平等的市场主体地位，允许以聚合形式整体参与电力市场，通过现货市场、辅助服务市场等机制获取收益，形成“新能源就地消纳+市场收益反哺”的良性循环，推动新型经营主体从“政策依赖”向“市场驱动”转型。</p><p>&emsp;&emsp;<span style="color: #000080;"><strong>结语：构建“双碳”目标下的电力系统新生态</strong></span></p><p>&emsp;&emsp;文件出台标志着我国电力体制改革在“框架构建”基础之上，又聚焦“精准突破”，通过新能源“源荷直连”模式创新，既破解了新型电力系统建设中的电网投资与新能源消纳压力难题，又满足了市场主体多元化用能需求，激活了新能源更大规模的发展潜力。这一政策创新不仅是电力系统的一次结构性变革，更是“双碳”目标导向下能源治理现代化的生动实践，为新型电力系统的构建奠定了坚实的市场与制度基础。（中国能源研究会配售电研究中心副主任 吴俊宏）</p></span></div></div> <div class="back-top"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div> <div class="article-other"><div class="hr_10"></div> <div class="hr_10"></div> <div class="clear"></div></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div></div> <script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/detail/js/pager.js"></script> <script src="http://www.nea.gov.cn/detail/js/cb-video.js"></script> <script>
+        $(function () {
+            /* 分页调用 */
+            parsePagingFun({
+                // preText: 'prev',//上一页
+                // nextText: 'next',//下一页
+                id: 'detailContent', //正文分页id
+                num: 8 //显示页码数个数
+            })
+
+        })
+    </script><script src="//imgs.news.cn/webdig/xinhua_webdig.js" language="javascript" type="text/javascript" async></script></body></html>

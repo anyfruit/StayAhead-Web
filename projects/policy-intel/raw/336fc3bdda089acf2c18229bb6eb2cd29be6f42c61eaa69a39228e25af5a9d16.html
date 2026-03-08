@@ -1,0 +1,253 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="136742811.13.33.0"/><meta name="pageid" content="11200.1157.0.0.1117575.0.0.0.0.0.11247.136742811"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局综合司关于2017年二季度电力辅助服务有关情况的通报" />
+<meta name="PubDate" content="2017-11-10 17:06:27" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局综合司关于2017年二季度电力辅助服务有关情况的通报---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局综合司关于2017年二季度电力辅助服务有关情况的通报
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2017-11-10
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    按照《国家能源局综合司关于做好电力辅助服务季度情况报送工作的通知》（国能综监管〔2017〕222号）工作安排，国家能源局对各派出能源监管机构报送的2017年二季度电力辅助服务有关数据和情况进行了汇总分析。现将有关情况通报如下：</p>
+<p>   <strong> 一、2017年二季度全国电力辅助服务基本情况</strong></p>
+<p>    2017年二季度，共收到各派出能源监管机构报送的全国除西藏、蒙西地区外30个省（区、市、地区）电力辅助服务情况数据，涉及电力辅助服务补偿的发电企业数量共2725家，发电机组装机容量共14亿千瓦，补偿费用共28.19亿元，占上网电费总额的0.76%（详见附件）。</p>
+<p>    从电力辅助服务补偿总费用来看，二季度电力辅助服务补偿费用最高的三个区域依次为西北、华东和华北区域，西北区域电力辅助服务补偿费用在上网电费总额的占比最高，为4.91%，华中区域占比最低,为0.2%（见图1）。</p>
+<p align="center"><img id="{62AE74FF-2E1C-44E5-8BFF-A037C945D8ED}" title="" style="HEIGHT: 248px; WIDTH: 583px" border="0" src="136742811_15103034019991n.png" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p style="TEXT-ALIGN: center">    <strong>图1 2017年二季度各区域电力辅助服务补偿费用情况</strong></p>
+<p>    从电力辅助服务补偿费用的结构上看，调峰补偿费用总额6.56亿元，占总补偿费用的23%；自动发电控制（以下简称AGC）补偿费用总额5.64亿元，占比20%；备用补偿费用总额10.84亿元，占比39%；其他补偿费用5.14亿元，占比18%（见图2）。</p>
+<p align="center"><img id="{36A5D75F-7E03-4A6C-9988-8722394998DE}" title="" style="HEIGHT: 309px; WIDTH: 462px" border="0" src="136742811_15103034710051n.png" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p style="TEXT-ALIGN: left" align="left">    从分项电力辅助服务补偿费用来看，调峰、AGC和备用补偿费用占电力辅助服务补偿总费用的绝大部分比例，但各区域的补偿费用结构也有自身明显特征。其中，调峰补偿力度以西北、东北最高，AGC补偿力度以西北、华北最高，备用补偿力度以西北、南方最高。总体来看，西北区域的辅助服务补偿力度最大（见图3）。</p>
+<p style="TEXT-ALIGN: center" align="center"><img id="{811F8A11-3384-40E3-8D7E-01BA883FF11F}" title="" style="HEIGHT: 535px; WIDTH: 721px" border="0" src="136742811_15103036182351n.png" align="center" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p style="TEXT-ALIGN: center" align="center">    <strong>图3 2017年二季度各区域各项电力辅助服务补偿费用情况</strong></p>
+<p><strong>   </strong><font face="楷体"> 注：西北区域调频为AGC加一次调频，其他区域调频为AGC。</font></p>
+<p>    从电力辅助服务补偿费用来源来看，主要来自分摊费用，合计24亿元，跨省区辅助服务补偿分摊发生费用合计0.2亿元，新机差额资金合计1.2亿元，考核等其他费用合计2.7亿元，无分摊减免费用（见图4）。</p>
+<p align="center"><img id="{8AC9E524-F44C-4827-88D6-DAEDA3AEA605}" title="" style="HEIGHT: 343px; WIDTH: 594px" border="0" src="136742811_15103037019431n.png" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p style="TEXT-ALIGN: left" align="left">     <strong> 二、2017年二季度各区域电力辅助服务规则执行情况</strong></p>
+<p>    自2006年原国家电监会颁布《并网发电厂辅助服务管理暂行办法》、《发电厂并网运行管理规定》以来，六家区域派出能源监管机构分别结合本区域内电源、负荷和电网结构等实际情况，制定了相应的“两个细则”，形成了各具特色的补偿机制，并结合电力市场实际情况不断修订完善。其中，东北区域为解决制约可再生能源消纳的调峰问题，开展了东北区域电力辅助服务市场专项改革试点工作；华北区域加大调峰补偿力度，建立了调峰补偿新机制；华北、华东和南方区域增设了自动电压控制服务（以下简称AVC）补偿；西北区域除AGC补偿外，对一次调频也予以补偿。</p>
+<p>    （一）各区域电力辅助服务补偿费用情况</p>
+<p>    各区域辅助服务分项补偿费用如图所示，各项费用比例构成各有特色。其中，调峰是“三北”地区的共同需求，以应对供暖和可再生能源消纳的双重压力，在华北、东北和西北区域的辅助服务补偿费用中占据相当大的比例（见图5）。</p>
+<p>    华北区域由于发电自动化控制水平较高，电力辅助服务补偿费用占比最多的为AGC补偿，其次为调峰和AVC补偿，体现了保障首都供电安全对电能质量的高标准需求。</p>
+<p>    东北区域由于供热机组比例大、供热期长、风电装机占比高，电力辅助服务补偿费用主要为调峰补偿费用。</p>
+<p>    西北区域由于装机容量增长较快，区内负荷有限，外送需求不足，同时区域内能源类型比较丰富，使得各种辅助服务均占有一定比例，调峰、AGC和备用补偿费用比例基本持平，体现出一种多能互补的态势。</p>
+<p>    华东区域由于江浙沪地区以火电为主的电源结构在消纳区外来电和可再生能源时面临的调峰压力，本地备用容量也存在部分富余，电力辅助服务补偿费用以调峰、AGC补偿为主，但备用补偿占比也较为明显。</p>
+<p>    华中和南方区域由于两区域内水电装机容量占比较高，备用补偿费用在本区域各项费用中为最高。</p>
+<p align="center"><img id="{9B8C98A3-58EC-4C05-BA1C-A5A838A73860}" title="" style="HEIGHT: 625px; WIDTH: 528px" border="0" src="136742811_15103038223331n.png" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p style="TEXT-ALIGN: left" align="left">    （二）各区域电力辅助服务补偿费用来源情况</p>
+<p>    各区域电力辅助服务补偿费用主要来源于机组分摊费用，在其他费用来源上略有差异。华东区域一部分费用来自网外跨区水电分摊落地省份的辅助服务费用。东北区域网外分摊和网外收取的费用在各省之间互抵。西北、华东和东北区域因没有新机并网，故2017年二季度无新机差额款项。</p>
+<p>    （三）华北区域电力辅助服务补偿情况</p>
+<p>    华北区域尤其是京津唐、山西的AGC补偿力度较大。其中，京津唐因保障首都供电任务需要，对可靠性要求较高，辅助服务补偿力度也更大；山西由于面向京津唐供电，其辅助服务补偿力度也基本与京津唐持平（见图6）。</p>
+<p align="center"><img id="{ED25DF05-A941-4C45-8A2B-9402D2791D7B}" title="" style="HEIGHT: 497px; WIDTH: 599px" border="0" src="136742811_15103038874881n.png" align="center" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p>   （四）东北区域电力辅助服务补偿情况</p>
+<p>    东北区域受供暖和可再生能源消纳压力，主要辅助服务补偿费用为调峰补偿，而AGC补偿主要则发生在工业负荷相对集中的辽宁省（见图7）。</p>
+<p align="center"><img id="{F224002E-BCA4-4327-9712-A1C5579149E9}" title="" style="HEIGHT: 476px; WIDTH: 601px" border="0" src="136742811_15103040484211n.png" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p style="TEXT-ALIGN: left" align="left">       （五）西北区域电力辅助服务补偿情况</p>
+<p>    西北区域各省总费用差异较大。由于新疆、甘肃的可再生能源发电装机容量明显高于其他省份，两地的调峰补偿力度较大；青海省由于集中了黄河流域的大型水电，承担了为整个区域调节的任务，但由于仅在省内发电企业间分摊费用，未实现区域总体补偿，造成单位装机容量辅助服务补偿费用相对较高（见图8）。</p>
+<p align="center"><img id="{00788038-07F4-4A40-B40E-50549072EC94}" title="" style="HEIGHT: 498px; WIDTH: 602px" border="0" src="136742811_15103041830861n.png" align="center" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p>    （六）华东区域电力辅助服务补偿情况</p>
+<p>    华东区域外来电落点较为集中，电源类型比较丰富，各省市之间体现出明显的差异和互补性。福建以调峰费用为主，而浙江则以AGC补偿为主。浙江和福建的辅助服务补偿标准较高；江苏省由于本地平衡情况较好，辅助服务补偿力度相对较小。与其他区域不同，除了五省市外，华东区域还单独对网调机组进行辅助服务补偿和考核（见图9）。</p>
+<p align="center"><img id="{09E165CE-9483-424B-8845-97528AE1C6FE}" title="" style="HEIGHT: 517px; WIDTH: 588px" border="0" src="136742811_15103042982141n.png" align="center" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p>   （七）华中区域电力辅助服务补偿情况</p>
+<p>    华中区域的河南、湖北以备用补偿为主，重庆以调峰为主，其他省市以AGC补偿为主。河南受负荷增长放缓、煤价走高，以及外来电等多方面的影响，采取了机组轮停冷备的方式实现调峰，体现在备用补偿费中。重庆负荷峰谷差明显，又作为四川水电的落地点之一，本地电源调峰压力较大，补偿力度也明显高于区域内其他省份（见图10）。</p>
+<p align="center"><img id="{0C4B6AD3-CFE2-47D4-80CC-38F70D3C34AD}" title="" style="HEIGHT: 525px; WIDTH: 596px" border="0" src="136742811_15103043605611n.png" align="center" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p>   （八）南方区域电力辅助服务补偿情况</p>
+<p>    南方区域除广东、广西以AVC补偿为主外，其他省份尤其是云南省，由于水电装机规模较大，以备用补偿为主。总体来看，南方区域装机容量与补偿费用的总体趋势相近，补偿力度在各省（区）基本一致（见图11）。</p>
+<p align="center"><img id="{ED05B425-9143-4B0C-973C-66B8A44D4B33}" title="" style="HEIGHT: 499px; WIDTH: 587px" border="0" src="136742811_15103044093291n.png" align="center" sourcedescription="编辑提供的本地文件" sourcename="本地文件" /></p>
+<p>    附件：<a href="../../136742811_15103044695641n.docx" target="_blank"><span>2017年二季度电力辅助服务补偿基本情况表</span></a></p>
+<p style="TEXT-ALIGN: right" align="right"> </p>
+<p style="TEXT-ALIGN: right" align="right">国家能源局综合司   </p>
+<p style="TEXT-ALIGN: right" align="right">    2017年11月1日   </p>
+<p> </p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001367428111</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001367428111")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001367428111" border="0" /></noscript></div>   </body>
+</html>

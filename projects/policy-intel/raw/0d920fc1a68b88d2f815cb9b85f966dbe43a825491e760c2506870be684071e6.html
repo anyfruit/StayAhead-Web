@@ -1,0 +1,228 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310173335.12.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11247.1310173335"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="二季度《电力行业公共信用综合评价季度分析报告》发布 信用优级电力企业数量进一步提升" />
+<meta name="PubDate" content="2021-09-07 15:41:43" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+二季度《电力行业公共信用综合评价季度分析报告》发布 信用优级电力企业数量进一步提升---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+二季度《电力行业公共信用综合评价季度分析报告》发布 信用优级电力企业数量进一步提升
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2021-09-07
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　日前，国家能源局发布2021年二季度《电力行业公共信用综合评价季度分析报告》（以下简称《分析报告》），对电力行业总体信用状况、持证企业信用状况及电力集团企业信用状况进行分析。《分析报告》显示，今年二季度，我国电力企业总体信用状况良好，与一季度相比，信用优级电力企业数量新增2404家。同时，一季度30家良级企业在二季度成为差级企业（持证企业23家），需引起高度重视。</p>
+<p>
+<p><strong>　　输电类持证企业信用优级数量占比最高</strong></p>
+<p>
+<p>　　为落实国家社会信用体系建设要求，今年以来，国家能源局开始持续发布电力行业公共信用综合评价季度分析报告，以进一步预警行业信用风险，提升市场信用水平。</p>
+<p>　　据国家能源局电力业务资质管理中心相关负责人介绍，本次发布的季度报告通过大数据技术，对归集共享的55793家电力企业遵守法定义务和履行约定义务等信用信息进行了公共信用综合评价分析。其中，正面记录模块占比30%，主要是反映受评主体经营能力和守信状况的指标项，包括经营状况、发展创新、守信激励3项一级指标；负面记录模块占比70%，主要是反映受评主体存在违法违规、违约失信等不良记录的指标项，包括司法裁决、行业监管、商务诚信3项一级指标。</p>
+<p>　　《分析报告》指出，今年二季度，我国电力企业总体信用状况良好，多处于优级（8099家）和良级（43450家）范围内，占比达到92.40%。差级企业（1083家）占比1.94%，多为被列入失信被执行人、安全生产黑名单、重大税收违法案件当事人等联合惩戒黑名单的严重失信企业。</p>
+<p>　　在持证企业信用状况分析方面，本次纳入分析的企业共41833家，信用状况差异较大，输电类持证企业的优级企业占比最高，占比达到54.76%，发电类持证企业的差级企业占比最高，占比达到2.41%。</p>
+<p>　　据《分析报告》，今年二季度，南方能源监管局、华北能源监管局、江苏能源监管办等所辖区域优级企业数量较多，浙江能源监管办、福建能源监管办、华东能源监管局等所辖区域优级企业占比较高，具有示范引导和学习借鉴效应。</p>
+<p>　　今年二季度，电力集团及其所属企业信用状况表现突出。《分析报告》指出，在涉及的16家电力集团及其所属6286家企业中，被评为优级和良级的企业共有6044家，占全部电力集团所属企业总量的96.15%；优级企业占比前三名的集团依次为国家电网、中核集团、国家开发投资集团；优级和良级两项之和占比前五名的集团依次是国家开发投资集团、中核集团、长江三峡集团、中广核集团、国家电力投资集团；差级企业18家，较一季度减少1家。</p>
+<p>
+<p><strong>　　瞄准“优级”，电力行业信用状况不断提升</strong></p>
+<p>
+<p>　　简单的统计数字背后，也蕴含着我国能源电力领域信用状况的发展趋势。</p>
+<p>　　相较今年一季度，我国电力行业优级企业数量在二季度有了大幅提升，新增优级企业2404家，资质许可和A级纳税人明显增加。</p>
+<p>　　分类来看，二季度输电类持证企业中优级企业数量占比仍然最高，但占比较一季度减少了11.91%；承装（修、试）类持证企业中优级企业数量占比较一季度增加了6.08%，并且企业总量较一季度增加了1179家，《分析报告》指出优级企业要继续保持良好的增长态势；发电类持证企业的差级企业占比虽然较一季度略有下降，但在四类持证企业中占比仍然最高，超过2.40%，建议进一步加强监督引导。</p>
+<p>　　与一季度比较来看，电力集团及其所属企业中的优级企业数量增加了187家，正面记录中除资质许可信息增加外，其他正面得分情况较一季度均略有下降；负面记录方面较一季度均有所下降。良级企业数量和占比较一季度均有所减少，正面记录中A级纳税人记录较一季度增加了11.94%。中级企业正面记录中知识产权、资质许可、A级纳税人记录较一季度均有所增加，负面记录中除行政检查违规记录其他均呈下降态势。差级企业正面记录中除知识产权信息外均有所增加，负面记录中除被执行人记录外均有下降。</p>
+<p>　　《分析报告》明确，电力企业要严格落实国家社会信用体系建设有关要求，遵守法定义务，履行约定义务，强化信用风险管控，积极拓展评价结果应用，切实提升信用水平，营造诚实守信市场氛围。</p>
+<p>
+<p><strong>　　监管机构要盯牢突出信用问题</strong></p>
+<p>
+<p>　　《分析报告》显示，从总体情况来看，二季度电力企业信用问题突出表现在：因拖欠工资、拖欠款项且拒不履行生效法律文书确定义务，14家企业被列入失信被执行人次数达50次以上；10家企业列入被执行人次数达100次以上；15家企业列入重大税收违法案件当事人黑名单；因节能环保、安全生产、工程建设等方面存在违法行为和其他严重失信行为，16家企业受到行政处罚次数达50次以上；10家企业存在工商信息变更记录5次以上；因买卖合同、劳动劳务合同、建设建筑合同、金融借款合同等违约败诉，40家企业合同违约记录次数达50次以上等。</p>
+<p>　　监管机构对重点关注企业，要及时开展提醒、约谈，特别是对持证企业的中级、差级企业，要提高检查频次，列为重点检查对象，实施严格监管；对新申请许可的，要强化风险意识，认真查询相关企业的信用信息，实行从严审查。</p>
+<p>　　</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

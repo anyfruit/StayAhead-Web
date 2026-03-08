@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---冀北等6省（地区）电网企业输配电成本监管报告 国家能源局监管公告2016年第9号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">冀北等6省（地区）电网企业输配电成本监管报告 国家能源局监管公告2016年第9号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2016-00320 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2016-04-28 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="font-size: 15pt; line-height: 150%"><strong style="font-size: 15pt; line-height: 150%">国家能源局 </strong></font></p><p align="center"><font style="font-size: 15pt; line-height: 150%"><strong style="font-size: 15pt; line-height: 150%">监管公告</strong></font></p><p align="center"><font style="font-size: 15pt; line-height: 150%"><strong style="font-size: 15pt; line-height: 150%">2016年第9号</strong></font></p><p align="center"><font style="font-size: 15pt; line-height: 150%"><strong style="font-size: 15pt; line-height: 150%">（总第42号）</strong></font></p><p align="center"><font style="font-size: 15pt; line-height: 150%"><strong style="font-size: 15pt; line-height: 150%">冀北等6省（地区）电网企业 </strong></font></p><p align="center"><font style="font-size: 15pt; line-height: 150%"><strong style="font-size: 15pt; line-height: 150%">输配电成本监管报告 </strong></font></p><p align="center"><font style="font-size: 12pt; line-height: 150%"><strong style="line-height: 150%">二〇一六年四月 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　为进一步强化电网企业输配电成本监管，规范成本核算及成本管理行为，推进输配电价改革，依据《国家能源局关于印发2015年市场监管重点专项监管工作计划的通知》（国能监管〔2015〕183号），国家能源局于2015年8月至10月组织对冀北、黑龙江、陕西、福建、湖南、贵州等6家电网企业开展了输配电成本专项监管，形成本报告。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　一、基本情况 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（一）输配电成本总额 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　2014年，6家电网企业输配电成本总额合计1030.77亿元，同比增长6.55%，输配电成本总额增长率最高的是福建省电力公司，同比增长9.50%，最低的是黑龙江省电力公司，同比增长1.17%。6家电网企业输配电成本总额情况详见表1。 </font></p><p align="center"><font style="font-size: 12pt; line-height: 200%">表1：6家电网企业输配电成本总额情况表 </font></p><p align="center"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020160614382125433700.jpg" OLDSRC="W020160614382125433700.jpg" /></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（二）单位输配电成本 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　2014年，6家电网企业平均单位输配电成本185.67元∕千千瓦时，同比增长5.18%，单位输配电成本最高的是湖南省电力公司，为189.19元/千千瓦时，最低的是贵州省电力公司，为112.18元/千千瓦时。2014年单位输配电成本除了黑龙江省电力公司同比下降0.82%外，其余5家电网企业均是增长，其中，增长率最高的是冀北电力公司，同比增长8.81%，增长率最低的是贵州电网公司，同比增长1.36%。6家电网企业单位输配电成本情况详见表2。 </font></p><p align="center"><font style="font-size: 12pt; line-height: 200%">表2：6家电网企业单位输配电成本情况表</font></p><p align="center"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020160614382125446950.jpg" OLDSRC="W020160614382125446950.jpg" /></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（三）输配电成本项目构成 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　2014年，6家电网企业输配电成本构成中折旧费用占比最高，为31.84%，其他成本项目占比依次为职工薪酬25.22%、其他费用15.27%、财务费用7.40%、修理费7.37%、委托运行维护费6.02%、材料费5.45%、输电费1.42%。6家电网企业输配电成本构成情况详见图1。 </font></p><p align="center"><font style="font-size: 12pt; line-height: 200%">　　图1：6家电网企业2014年输配电成本构成图 </font></p><p align="center"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020160614382125444121.jpg" OLDSRC="W020160614382125444121.jpg" /></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（四）输配电成本主要项目同比变动情况 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　2014年，6家电网企业输配电成本项目中，材料费、修理费、折旧费同比增长较快，增长率分别为37.15%、16.82%、11.69%，输配环节财务费用同比增长6.04%，职工薪酬、输电费、其他费用小幅增长，增长率分别为1.98%、0.58%、0.13%。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（五）总体评价 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　总体看来，6家电网企业能够贯彻执行《中华人民共和国会计法》、《企业会计准则》和《输配电成本核算办法》等法律法规及文件要求，遵循统一会计科目、信息标准及业务流程，会计核算基本规范。同时，积极采取有效措施，规范财务行为，强化预算管控，加强成本费用的审核与监督，能够按照监管机构要求及时报送财务信息，在财务和成本管理方面取得了一定的成效。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　二、存在问题 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　专项监管发现，6家电网企业在会计政策执行、成本管理、资产管理、企业内控、关联交易、监管信息报送等方面仍存在一些问题。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（一）会计政策执行方面 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　一是部分企业发生的成本费用未按照《输配电成本核算办法（试行）》规定进行分摊。《输配电成本核算办法（试行）》规定“电网经营企业应当分业务核算，合理划分输配电业务成本与电网企业经营的其他业务成本之间的界限”、“对于同时经营输配电业务和其他业务的企业，应将发生的需由各项业务共同承担的费用，选择合理的分配方法分别记入输配电成本和其他业务成本”。冀北、黑龙江、陕西、福建、湖南电力公司未将共同费用分摊。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><strong>　　专栏1： </strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　1.黑龙江省电力公司下属黑龙江省电力科学研究院既对电网企业提供技术服务，还对发电企业等外部单位提供技术服务。2013年、2014年，该院未按照输配电业务和其他业务进行分摊。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　2.陕西省电力公司下属电力中心医院及职培中心没有分摊对外提供诊疗、培训等服务对应的成本费用（人工、折旧费等）。西安供电公司将部分房屋出租给集体企业，2014年获取租赁收入541.73万元，计入其他业务收入，但相关租赁资产折旧、维修等费用全部计入输配电成本，未进行分摊。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二是达到预定可使用状态的资产未及时转增资产。《企业会计准则》规定，达到预定可使用状态时将在建工程转入固定资产并提取折旧。冀北、黑龙江、福建、贵州电网企业部分在建工程完工结算和转资产不及时。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><strong>　　专栏2： </strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　1.黑龙江省电力公司截止2014年12月，已投运尚未正式转固定资产的工程222项，总金额13.63亿元。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　2.福建省电力公司用电信息采集系统配套光纤通信网络项目等多项工程金额共计793.59万元，未及时办理竣工结算手续，转资不及时。福建福清供电公司改造220kV城头变10kV城屿628线吉兆分线海底电缆等5项工程已投运，结算金额503.95万元，未及时转固定资产。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　3.贵州电网公司委托远光公司研发软件，发生成本273万元，软件于2011年7月已经投入使用，但直至2014年12月才转至无形资产核算并摊销。贵州电网公司安顺供电局2014年已投运未转固定资产的在建工程4项，按照输电线路对应电压等级综合折旧率计算，少计提折旧35.75万元。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三是会计科目使用不规范。部分核算材料费、修理费、其他费用的会计科目不规范。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><strong>　　专栏3: </strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　1.福建省电力公司下属检修公司物业服务费254.7万元，列支在“生产成本/其他运营费用/其他/其他”科目中核算。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　2.贵州电网公司安顺供电局2014年生产运行、维修等所耗用的消耗性材料、直接为输配电服务的装置性材料费60.8万元应在“生产成本/输配电成本/材料费”明细项目进行归集核算，但却核算在“生产成本/输配电成本/修理费”科目内。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（二）成本核算方面 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　一是将内部发电厂的部分成本费用列入输配电成本。湖南省电力公司所属的柘溪、东江、凤滩等内部发电厂武警执勤补助、个别机组折旧维护费本应计入发电成本，但计入输配电成本。仅2014年，湖南省电力公司支付内部发电厂武警公安消防执勤补助148万元，全部计入输配电成本。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二是代维资产成本列入受托单位输配电成本。冀北、湖南电力公司受国家电网公司委托代维代运部分电网资产，收取的委托运维费列入本单位收入，为这些电网资产支出的代维代运费用（包括技改、大修产生的成本费用）列入本单位输配电成本，未与共用网络输配电成本进行区分。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><strong>　　专栏4： </strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　1.冀北电力公司运行和维护国家电网公司输变电资产，2013年、2014年分别取得受托运行维护费收入3.36亿元、3.35亿元，这部分输变电资产的相关运维费用计入了冀北电力公司输配电成本。2013-2014年国家电网公司下达冀北电力公司对总部资产进行技改、大修计划等6.96亿元，资金由国家电网公司负担，但相应的人力等成本却计入了冀北电力公司输配电成本。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　2.2014年湖南省电力公司收到国家电网公司、国家电网公司华中分部、浙江省电力公司、江苏省电力公司等单位代维资产运行维护费资金共计约1.86亿元。代维代运产生的成本计入了湖南省电力公司输配电成本。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三是应资本化的支出列入输配电成本。存在将应资本化的工程项目支出、研发项目支出、固定资产采购支出等费用化的现象。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong><font face="楷体,楷体_GB2312">专栏5： </font></strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　1. 2014年12月，陕西省电力公司集中支付中国电力顾问集团公司、中国电力顾问集团公司西北设计院、安徽电力工程监理公司等五家单位与工程项目相关的评审、监理、设计等费用1599.81万元，直接计入输配电成本，未进行资本化。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　2.贵州电网公司安顺供电局2014年12月将支付贵州黔冠实业发展有限责任公司的职工食堂维修费用78.8万元，作为福利费列支，未按照要求计入资产成本或长期资产。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　四是与输配电业务无关的费用列入输配电成本。陕西、湖南省电力公司本部及系统内部单位将个别与输配电业务无关的费用列支在输配电成本中。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　<font face="楷体,楷体_GB2312">专栏6： </font></strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　1.陕西省电力公司2013-2014年，为子公司西安万年饭店有限公司垫付消防系统改造等费用累计432.96万元，全部计入输配电成本。陕西省电力公司将无偿提供给子公司万年饭店使用的房屋折旧费1032.39万元列入输配电成本。陕西信通分公司将集体企业“管控模块和业务应用平台研发及实施”项目177万元，计入输配电成本。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　2.湖南省电力公司将1995年用于所属电站发电庆典开支的7万元长期挂账。2014年作为费用报账处理，直接计入输配电成本。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　3.湖南省电力公司邵阳供电公司将电力综合大楼出租给邵阳紫鑫酒店文化管理有限公司。2014年租金收入300万元，支出税费及折旧费合计341万元，全部计入输配电成本。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（三）成本管理方面 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　一是个别成本项目年底发生额占全年总数的比例较高。冀北、黑龙江、福建电力公司个别成本项目年底支出占该项目全年费用的比重较高。如：2013、2014年，福建省电力公司管理咨询费全年费用分别为8613.38万元、2722.49万元，当年12月支出7209.39万元、2476.28万元，占比分别达到83.70%、90.96%。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二是成本跨期入帐。提前列支个别成本，导致当年输配电成本不准确。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<font face="楷体,楷体_GB2312">专栏7： </font></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　1.冀北电力公司唐山供电公司2014年开平、城郊南、古冶低电压治理以及县域、农网、路南、路北等9项10kV（部分含0.38kV）杆号牌治理工程，开竣工报告分别显示2014年12月15日开工，17日或19日竣工，12月份成本598.73万元已入账。经查，直至2015年9月份上述工程仍未实施。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　2.2014年10月12日，贵州电网公司遵义供电局与安瑞祺（北京）国际风险管理顾问有限公司签订咨询服务合同。在该项目未正式出具报告的情况下，遵义供电局提前确认成本，多计2014年度输配电成本24.8万元。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　3.贵州电网公司贵州电力试验研究院与中国能源建设集团广东电力设计研究院签订的设计合同《规模化小水电群与风光气发电联合运行控制关键技术研究以及示范（工程设计部分）》， 2014年12月31日，在该项目未按期完成示范工程施工图纸和施工预算审查的情况下，贵州电力试验研究院提前确认成本，多计2014年度输配电成本115.6万元。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三是成本列支依据不充分。个别单位直接列支的成本无合同文件及合法票据。2014年11月，陕西省电力公司下属山阳县供电分公司发生了4笔检修费均为124市区I导线更换工程的民工费，共计14.62万元。经查，无工程开竣工报告及工程结算清单，施工合同无具体施工内容及价格明细，无具体签订日期。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（四）固定资产管理方面 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　一是固定资产卡片信息不完整。陕西省电力公司下属西安、安康供电公司存在固定资产卡片信息中未标注固定资产使用状况，无法区分是自用资产还是对外出租资产，且部分房屋未办理相关产权证，房屋权属无法区分。贵州电网公司本部个别固定资产卡片无使用年限及残值率信息。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二是固定资产折旧计提不准确。贵州电网公司遵义供电局镇浞线π接入110kV浞水变电站35kV线路，资产原值为101.7万元，入账时间为2010年，折旧年限17年，但实际折旧年限不足5年，增加了该资产折旧期间每年的输配电成本。贵州平坝乐平110kV变35kV线路资产暂估入账时间为2012年12月，价值63.06万元，2014年12月竣工决算时重新按照此类资产的折旧年限计提折旧，而非按照剩余折旧年限计提折旧，延长了折旧年限两年。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（五）成本控制方面 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　一是部分省份配电网投资能力不足。部分电网企业盈利能力弱，累计亏损严重，配网建设投资能力和运维费用不足，难以满足负荷增长需要，低电压现象较为突出。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　<font face="楷体,楷体_GB2312">　专栏8: </font></strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　湖南省电力公司邵阳供电分公司2012年-2014年共投入资金28316万元，治理低电压用户48万余户。但因配网投入不足、运行运维费用缺口较大，目前直管直供区域有753个行政村， 945个台区还存在不同性质的“低电压”现象，低压线损超过15%的高损台区562个。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二是个别电网工程单项工程费用决算超概算或决算编制不规范。福建省电力公司浙北-福州特高压工程，变电站的“监理费”、“设备监造费”、“安装工程费”以及线路部分“监理费”合同金额超工程概算956.92万元。冀北电力公司部分电网工程单项费用决算编制不规范，承钢220kV输变电工程决算报告中建筑部分单项费用决算金额超概算91%，承德西-承德双回500kV线路等8个电网工程决算报告中将多项费用归集至一项费用，造成部分单项费用决算额超出概算5倍至20倍不等。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三是合同执行不严，调增工程造价。冀北电力公司检修分公司与北京送变电公司以总价承包方式签订500kV源霸1线紧凑型线路舞动治理工程检修施工合同2360.10万元，合同中明确价格不再调整，后河北筑业工程咨询有限公司审定金额为2725.99万元。检修公司根据审计结果与北京送变电公司签订补充合同，增加费用365.89万元，从而增加工程造价。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（六）企业内控方面 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　一是部分单位会计基础管理工作有待提升。福建省电力公司机关，泉州、南平供电公司，物资公司存在票据入账不及时、差旅报销不规范不及时、物品领用单填写有遗漏等问题。2013年、2014年福建省电力公司“生产成本/输配电成本/其他运营费用/中介费”科目中，农电生产作业风险管控工作规范研究及编制咨询委托等7份合同的合同签订时间、发票开具时间、通知付款时间三者接近及部分发票开具时间早于合同签订时间和部分年初提供服务、年底签订合同。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二是往来账款长期挂账，清理不及时。影响资产账目的完整性、准确性。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　<strong><font face="楷体,楷体_GB2312">　专栏9： </font></strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　1.福建省电力公司 “其他应收款”科目存在部分往来账长期挂账现象，“应付账款\应付购电费\创冠环保（晋江）有限公司”截止2014年底余额为-500.84万元。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　2.贵州电网公司拨付给安顺、贵阳、都匀供电局的征地费共941万元长期挂其他应收款，账龄为5年以上，直至2014年清算完毕才结转入在建工程516万元和拨付所属资金425万元。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（七）关联交易方面 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　关联交易合同不规范。存在缺少合同必备条款、事后追补合同，提前支付工程款等现象。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong><font face="楷体,楷体_GB2312">专栏10： </font></strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　1.冀北电力公司昌黎县供电公司于2014年9月30日与秦皇岛福电实业集团有限公司（秦皇岛供电公司下属集体企业）签订2014年35kV变电修缮施工费等12项检修合同，合计612.59万元，约定工程竣工后28日内支付款项。冀北昌黎公司称上述项目均在2014年10月10日开工，12月9日完工，但昌黎公司提前于2014年11月22日将上述施工费用支付给福电实业集团有限公司。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　2.陕西省电力公司山阳供电分公司2014年12月支付集体企业电力服务公司的劳务派遣费（营业厅人员工资、管理费、加班费）41.93万元，但双方签订的劳务派遣合同签订不规范，内容不完整，人员数量及劳务费标准无约定，应付职工薪酬标准不明确。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　3.福建省电力公司与国网信通亿力科技有限责任公司签订财务集约化信息化指标提升咨询服务实施服务等4项合同，存在合同无编号、无签订日期、未约定支付日期，或未约定具体施工工期及开工、竣工时间等问题。存在提前服务或开工，事后追补合同，合同条款违反合同法等情况。福建省电力公司关联企业合同安全保证金、质保金预算执行双重标准。泉州供电公司220kV仙苑变24B1等17组220kV隔离开关大修等8项工程，存在未约定工程质量保证金或未按合同约定缴纳安全保证金情况。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（八）监管信息报送方面 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　一是资产变化重大事项报送不及时。2013年陕西省电力公司清算下属电力信息运维有限公司（账面净值6504.75万元）未按照《输配电成本监管暂行办法》第八条规定向监管机构专项报告资产变化重大事项。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二是监管信息报送不及时。福建省电力公司对监管统计报送工作重要性认识不足，统计报表报送工作未落实到位，报表缺报、漏报问题较为严重。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三是信息报送数据不准确。2014年湖南省电力公司在电力监管统计系统中报送的输配电成本明细表数据与年度财务会计报告数据不符，且差异较大，影响了信息报送质量和监管工作效率。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　三、监管意见 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（一）整改要求 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　针对6家电网企业检查中存在的问题，提出以下整改意见。各有关电网企业于2016年6月底前将整改材料上报国家能源局。同时，要找准问题症结，完善管理制度，建立健全标本兼治的长效机制，坚决杜绝问题的反复与反弹。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　1.规范成本核算行为，严格执行会计准则。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　一是电网企业要严格执行《企业会计准则》、《输配电成本核算办法》等有关规定，进一步完善成本管理制度。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　黑龙江、福建、贵州等电网企业要按照《企业会计准则》规定，将达到预定可使用状态的资产及时转资；福建、贵州</font><font style="font-size: 12pt; line-height: 200%">等电网企业要规范会计科目使用。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二是电网企业要加强会计基础工作管理，严格财务报销制度，进一步规范业务流程和成本核算行为，严格按照分业务核算原则准确核算输配电成本，正确处理资本性支出与费用性支出，确保输配电成本信息真实、准确、完整。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　陕西、福建、贵州等电网企业要加强会计基础工作，纠</font><font style="font-size: 12pt; line-height: 200%">正会计核算不规范，往来款长期挂账、成本列支依据不充分等行为。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　2.严格输配电成本核算，准确归集各类成本。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　一是要分业务核算，不得将其它业务环节或与输配电业务无关的成本归集在输配电成本科目。共同费用应选择合理的分配方法，合理分摊。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　湖南省电力公司要将发电环节发生的支出从输配电成本之中剔除；黑龙江、陕西等省电力公司要按规定将共同费用在输配电成本和其他业务成本之间进行合理分配；陕西、湖南等省电力公司要将与输配电业务无关的业务成本从输配电成本之中剔除。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　二是严格区分资本性支出与费用性支出。对于符合资本化条件的固定资产购建支出等，应当及时予以资本化。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　陕西、贵州等电网企业要将应予资本化的费用进行资本化，不得在输配电成本中直接列支。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三是加强成本归集的时效性，确保输配电成本的真实、准确。严格按照会计政策确认各期成本，避免跨期入账行为，对已完工资产及时进行资本化，杜绝成本提前或推后入账的行为。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　冀北、贵州等电网企业要遵循权责发生制原则，避免成本跨期入账。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　3.加强企业内部管控，合理合规列支输配电成本。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　加强工程项目管理，有效控制工程投资。加强工程施工过程管理，保证工程招标、合同签订、工程施工、项目评审、竣工验收等环节的完整性；提高工程设计、概算、决算编制质量，从各个环节严格控制项目总投资；未经批准不得擅自超概算，严格工程项目决算管理，杜绝随意变更合同。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　冀北、福建等电网企业要加强工程项目管理，杜绝工程决算超概行为。冀北电力公司要严格执行工程合同，避免随意调增工程造价的行为。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　4.加强资产管理，准确界定输配电有效资产范围。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　加强资产日常管理，探索按功能属性、资产来源、资产</font><font style="font-size: 12pt; line-height: 200%">用途等对资产进行分类登记，准确区分自有资产与代管资</font><font style="font-size: 12pt; line-height: 200%">产，生产性资产、福利性资产与投资经营性资产，在用资产与退役资产等不同资产界限；从实际出发，合理确定折旧率等指标，加强对资产的分类折旧管理；准确界定输配电有效资产范围，对已明确不属于输配电有效资产范围的资产需单独进行管理。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　陕西、贵州等电网企业要完善固定资产卡片信息；贵州电网公司要严格按照会计准则计提固定资产折旧。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　5.规范关联交易行为，确保交易公允透明。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　电网企业要深入落实中发9号文件精神，遵循市场经济规律，规范推进电力系统集体企业改革改制，关联交易要严格遵守相关法规，规范交易行为，确保关联交易的公允性和透明度；关联企业应主动接受外部监管，规避违规风险。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　冀北、陕西、福建等电网企业要规范与关联企业的合同签订、合同执行行为。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　6.依法报送监管信息，不得漏报迟报。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　电网企业要按照《电力监管条例》、《电力企业信息报</font><font style="font-size: 12pt; line-height: 200%">送规定》等要求，及时、准确、完整向电力监管机构报送相</font><font style="font-size: 12pt; line-height: 200%">关信息。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　陕西省电力公司要将企业经营中的重大事项及时向电力监管机构报告，福建、湖南等电网企业要高度重视统计报表报送工作，及时准确完整向电力监管机构报送相关信息。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（二）监管建议 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　1.抓紧修订完善《输配电成本核算办法（试行）》和配套规范性文件。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　《输配电成本核算办法（试行）》实施十年来，有力促进了输配电成本监管。但是随着电力体制改革深入推进和电网企业经营发展，其条款内容已经不适应当前监管需要。建议对其进行修订完善，合理设置“生产成本/输配电成本”以下的三级科目，准确定义科目范畴，严格成本归集相关规定，禁止列入与输配电业务无关的成本，增加罚则相关内容。同时，修订完善或制定配套规范性文件，增强核算办法的刚性、权威性和可操作性。此外，输配电成本监管相关法规制度建设，要适应输配电价改革需要，与输配电价定价成本监审相关规定对接互补。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　2.加强法规建设，规范推进改革，从体制机制上消除问题根源。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　省级电网企业存在关联企业数量多、关联业务量大等情况。建议制定相关法规制度，加强关联企业与关联交易的监管。推进电力市场化改革，加强电网企业输配电成本监审，建立规则明晰、水平合理、监管有力、科学透明的独立输配电价体系。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　3.加强监管力量建设，提高监管能力。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　随着电力体制改革深入推进，输配电成本监管及其它业务监管的重要性日益突出，监管任务日益繁重。现有监管力量与监管资源，不适应形势发展需要。建议加强监管力量建设，增设监管机构与人员编制，从监管法规建设等方面改进监管资源条件，切实提高监管能力。 </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

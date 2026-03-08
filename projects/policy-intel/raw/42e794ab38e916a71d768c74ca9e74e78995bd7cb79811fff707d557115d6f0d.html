@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局综合司关于开展2016年煤电超低排放和节能改造安全生产检查工作的通知</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局综合司关于开展2016年煤电超低排放和节能改造安全生产检查工作的通知 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2016-00312 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2016-05-19 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" oldsrc="W020160526397879371123.jpg" src="./W020160526397879371123.jpg" />　　</p><p align="right"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">国能综安全[2016]302号&nbsp;&nbsp;&nbsp;&nbsp; </font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><font style="font-size: 18pt"><strong>国家能源局综合司关于开展2016年煤电超低排放 </strong></font></font></p><p align="center"><font style="font-size: 18pt"><strong>和节能改造安全生产检查工作的通知</strong> </font></p><p><font style="font-size: 12pt; line-height: 200%"><font style="font-size: 12pt">各派出机构，全国电力安委会企业成员单位： </font></font></p><p><font style="font-size: 12pt">　　为进一步加强燃煤电厂超低排放和节能改造项目安全管理，有效防止煤电超低排放和节能改造过程中发生人身伤亡事故，国家能源局决定组织开展2016年全国电力行业煤电超低排放和节能改造安全生产检查工作。现将有关事项通知如下： </font></p><p><font style="font-size: 12pt">　<strong>　一、检查时间及检查对象 </strong></font></p><p><font style="font-size: 12pt">　　从即日开始，至2016年12月底，在全国范围内对开展超低排放和节能改造项目施工的燃煤电厂进行安全生产检查。 </font></p><p><font style="font-size: 12pt"><strong>　　二、检查内容 </strong></font></p><p><font style="font-size: 12pt">　　本次检查内容以《煤电超低排放和节能改造项目现场安全检查手册》（以下简称《手册》）所列检查条款为主要内容，但不限于《手册》所列检查条款，各单位可结合改造工程项目实际情况在《手册》的基础上完善本单位的检查内容，《手册》具体见附件。 </font></p><p><font style="font-size: 12pt"><strong>　　三、检查方式 </strong></font></p><p><font style="font-size: 12pt">　　本次检查工作采取电力企业自查整改与派出机构督查相结合的方式进行。各电力企业组织所属燃煤电厂按照《手册》内所列检查条款（不限于）开展自查整改工作。各派出机构根据具体情况适时抽查辖区内企业，对企业自查情况进行复查。 </font></p><p><font style="font-size: 12pt">　　国家能源局将根据实际情况，对部分电力企业自查情况进行督查。 </font></p><p><font style="font-size: 12pt"><strong>　　四、检查要求 </strong></font></p><p><font style="font-size: 12pt">　　（一）高度重视，加强领导。要充分认识煤电超低排放和节能改造工作的重要性，做好改造期间的安全管理工作，高度重视改造项目安全生产检查工作，切实落实安全生产责任。要精心组织检查工作，制定检查方案，以《手册》为基础，并结合企业实际情况完善检查内容，确保检查工作取得实效。 </font></p><p><font style="font-size: 12pt">　　（二）全面梳理，仔细整改。发电企业要围绕《手册》所列检查内容逐项梳理，多层次、全方位排查改造项目安全管理工作存在的问题，确保不留死角；要针对排查过程发现的安全隐患和管理漏洞及时整改，落实整改责任、整改资金、整改措施、整改预案和整改期限，确保不留隐患。 </font></p><p><font style="font-size: 12pt">　　（三）认真总结，不断提高。要认真总结检查工作，根据检查过程中发现的突出矛盾和典型问题，完善燃煤电厂超低排放和节能改造项目安全管理体系，加强安全生产标准化建设，不断提高燃煤电厂超低排放和节能改造项目安全管理的工作水平。 </font></p><p><font style="font-size: 12pt">　　各派出机构和全国电力安委会企业成员单位请于2016年11月1日前将本单位10月底前检查情况总结报送国家能源局电力安全监管司。 </font></p><p><font style="font-size: 12pt">　　联系电话：010-66597372 </font></p><p><font style="font-size: 12pt">　　传真电话：010-66597462 </font></p><p><font style="font-size: 12pt">　　电子邮件：fdsafety@163.com </font></p><p><font style="font-size: 12pt">　　<font style="font-size: 12pt; line-height: 200%">附件：煤电超低排放和节能改造项目现场安全检查手册 </font></font></p><p align="right"><font style="font-size: 12pt; line-height: 200%"><font style="font-size: 12pt">国家能源局综合司&nbsp;&nbsp;&nbsp; &nbsp;</font></font></p><p align="right"><font style="font-size: 12pt">2016年5月19日&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+<li id="id_appendix1"><a href="./P020160526397881297943.doc">煤电超低排放和节能改造项目现场安全检查手册</a></li>
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

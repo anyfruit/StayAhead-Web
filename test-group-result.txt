@@ -1,0 +1,7 @@
+=== Test started at Sun Mar  1 21:46:06 EST 2026 ===
+Gateway stopped
+{"ok":true,"result":{"message_id":32,"from":{"id":8517789226,"is_bot":true,"first_name":"\u8ff7\u4f60\u732a","username":"mininipiggbot"},"chat":{"id":-1003740642459,"title":"\u732a\u4e4b\u5bb6","is_forum":true,"type":"supergroup"},"date":1772419570,"text":"\ud83d\udc37 \u6d4b\u8bd5\u4e2d\uff01\u8bf7\u56de\u590d\u8fd9\u6761\u6d88\u606f\uff08@mininipiggbot \u4f60\u597d\uff09","entities":[{"offset":15,"length":14,"type":"mention"}]}}
+Polling for updates...
+ok=False count=0
+=== Test done at Sun Mar  1 21:46:14 EST 2026 ===
+Gateway restarted

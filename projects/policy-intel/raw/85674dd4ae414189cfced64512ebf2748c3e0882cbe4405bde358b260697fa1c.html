@@ -1,0 +1,225 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="134999938.12.3.0"/><meta name="pageid" content="11200.1157.0.0.1117575.0.0.0.0.0.11247.134999938"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="2015年12月全国电力安全生产情况" />
+<meta name="PubDate" content="2016-01-12 08:26:42" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+2015年12月全国电力安全生产情况---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2015年12月全国电力安全生产情况
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2016-01-12
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    2015年12月份，全国没有发生较大以上电力人身伤亡事故，没有发生较大以上电力设备事故，没有发生电力系统水电站大坝垮坝、漫坝以及对社会造成重大影响的事件。</p>
+<p>    12月份，全国发生电力人身伤亡事故6起，死亡7人，同比增加3起，死亡人数增加4人。其中，电力生产人身伤亡事故5起，死亡5人，同比增加3起，死亡人数增加3人；电力建设人身伤亡事故1起，死亡2人，同比起数相同，死亡人数增加1人。</p>
+<p>    12月份，发生直接经济损失100万元以上的一般电力设备事故1起，同比增加1起。未发生电力安全事件，同比起数相同。</p>
+<p><strong>    电力人身伤亡事故</strong></p>
+<p>    12月6日，华电能源哈尔滨热电有限责任公司燃料分场1名工作人员在前往处理皮带跑偏情况时，违章穿越铁路机车车厢，被车厢撞击挤压，经抢救无效死亡。</p>
+<p>    12月17日，山东正泰工业设备安装有限公司在华电国际邹县发电厂4号机组湿式除尘器改造中，夜间施工作业引发火灾，施工塔吊倒塌，塔吊司机坠落，经抢救无效死亡。</p>
+<p>    12月26日，河南新纪元工程公司1名作业人员在华能巢湖发电有限责任公司锅炉清扫过程中高空坠落，经抢救无效死亡。</p>
+<p>    12月28日，广西水利电业集团公司所属崇左市水利电业有限公司江州供电营业所1名作业人员在进行0.4千伏线路维护时，擅自爬上已倾斜的电线杆，因电线杆倾倒将其跌落地面，经抢救无效死亡。</p>
+<p>    12月30日，云南新兴航钢结构工程技术有限公司在中能建葛洲坝集团机电建设有限公司乌东德水电站金属结构制造厂厂房安装施工过程中，作业人员在钢架上拉檩条时，强风将厂房钢构架吹倒，4名作业人员被压在钢架下，造成2人死亡。</p>
+<p>    12月31日，华电扬州发电公司1名劳务派遣人员途经72号皮带前往71号输煤皮带进行清理工作时，因滑跌被72号皮带带入，导致死亡。</p>
+<p><strong>    电力设备事故</strong></p>
+<p>    12月7日，国家电投云南国际电力投资有限公司所属云南滇能禄劝电磷开发有限公司甲岩水电站3号机组开机做AVC厂内闭环试验时，在穿越振动区升负荷过程中，3号机振动、摆度增加，导叶剪断销剪断，导叶限位销断裂，导叶失控，紧急落进水口闸门停机。3号机组活动导叶、转轮等部件损坏严重，损失187.6万元。</p>
+<p></p>
+<p><font face="楷体">      注：以上统计数据执行《电力安全事故应急处置和调查处理条例》（国务院599号令）、《生产安全事故报告和调查处理条例》（国务院493号令）、《国家能源局关于印发&lt;电力安全事件监督管理规定&gt;的通知》（国能安全〔2014〕205号文）和《国家能源局关于印发单一供电城市电力安全事故等级划分标准的通知》（国能电安〔2013〕255号文）。</font></p>
+<p><font face="楷体"></font> </p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: right" align="right">电力安全监管司     </p>
+<p style="TEXT-ALIGN: right" align="right">  2016年1月8日     </p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

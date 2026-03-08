@@ -1,0 +1,250 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310658644.12.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.115562.1310658644"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局综合司关于征集电力可靠性管理优秀实践案例的通知" />
+<meta name="PubDate" content="2022-09-02 17:54:30" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局综合司关于征集电力可靠性管理优秀实践案例的通知---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局综合司关于征集电力可靠性管理优秀实践案例的通知
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2022-09-02
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>各派出机构，中核集团、国家电网、南方电网、中国华能、中国大唐、中国华电、国家电投、三峡集团、国家能源集团、国投、华润集团、中广核：</p>
+<p>　　为贯彻落实《电力可靠性管理办法（暂行）》（国家发展和改革委员会令第50号），推动全国电力可靠性管理提升，经研究，现面向全国开展电力可靠性优秀实践案例征集活动。具体事项通知如下。</p>
+<p>　　<strong><font color="navy">一、总体要求</font></strong></p>
+<p>　　贯彻落实党中央、国务院相关战略部署，以“全面强化电力可靠性管理，推动电力工业高质量发展”为主题，通过优秀实践案例征集活动，营造《电力可靠性管理办法（暂行）》浓厚宣贯氛围，征集并遴选一批电力可靠性管理优秀实践案例，鼓励和引导电力企业全面提升电力可靠性水平，为加快建设能源强国、全力保障能源安全作出积极贡献。</p>
+<p>　　<font color="navy"><strong>二、主题与内容</strong></font></p>
+<p>　　本次案例征集活动涵盖电力系统可靠性、发电可靠性、</p>
+<p>　　输变电可靠性、供电可靠性、用户可靠性等环节，征集内容包括但不限于以下方面：</p>
+<p>　　（一）电力系统可靠性</p>
+<p>　　维护电力可靠供应和电力系统安全稳定运行，大力推动电力系统供应和安全风险闭环管理，全力保障电力系统充裕性和安全性，助推新型电力系统建设、加强新能源消纳管理等方面的先进经验和做法。</p>
+<p>　　（二）发电可靠性</p>
+<p>　　贯彻构建清洁低碳、安全高效的能源体系，推动常规发电机组节能减排、深度调峰灵活性改造，加强发电设备可靠性和涉网安全管理、加强新能源发电功率预测、优化重要设备检修模式等方面的先进经验和做法。</p>
+<p>　　（三）输变电可靠性</p>
+<p>　　完善重要电力设备全寿命周期管理机制，加强电力设备选型，推广先进技术应用，建立核心组部件溯源管理机制，优化开展状态检修、以风险分析为基础的维修（RBM）、以可靠性为中心的检修（RCM）等检修模式，提高设备运行可靠性、加强密集输电通道安全风险管控等方面的先进经验和做法。</p>
+<p>　　（四）供电可靠性</p>
+<p>　　供电企业贯彻落实党中央、国务院脱贫攻坚、乡村振兴战略、优化营商环境、新一轮农村电网升级改造和巩固提升、整治漠视侵害人民群众利益、保障民生用电等决策部署中的先进经验和成效；完善配电网结构、整治频繁停电、构建快速抢修复电机制、提升电能质量等方面的先进经验和做法。</p>
+<p>　　（五）用户可靠性</p>
+<p>　　供电企业指导电力用户根据国家有关规定和标准开展配用电工程建设与运行维护，消除设备隐患，预防电气设备事故，加强重要电力用户供电电源和自备应急电源配置、运行方面的先进经验和做法；协助政府部门、电力用户做好重要时期保电工作的先进经验和做法。</p>
+<p>　　<strong><font color="navy">三、案例申报要求</font></strong></p>
+<p>　　申报案例由开展电力可靠性具体实践所在单位牵头，可以联合体方式申报。申报案例应具备以下条件：</p>
+<p>　　1. 真实性。选送案例要来自电力企业的工作实践，禁止虚构和杜撰。</p>
+<p>　　2. 创新性。选送案例要重点突出，有针对性，方法上有改进，工作上有创新。</p>
+<p>　　3. 实效性。选送案例应得到单位和从业人员的广泛认同，对电力可靠性工作具有明显的推动作用。</p>
+<p>　　4. 典型性。选送案例要具有一定的代表性，对其他电力企业具有借鉴意义和推广应用价值。</p>
+<p>　　<strong><font color="navy">四、征集流程</font></strong></p>
+<p>　　（一）申报方式</p>
+<p>　　中央企业由总部汇总所辖企业申报案例后统一报送，地方电力企业单独报送。</p>
+<p>　　（二）遴选流程</p>
+<p>　　1. 形式审查。国家能源局电力可靠性管理和工程质量监督中心受理电力企业申报材料后，对申报材料是否符合要求进行形式审查。</p>
+<p>　　2. 专家评审。评审重点包括技术先进性、安全可靠性、清洁低碳性、高效节能性以及产生的经济效益、社会效益等。</p>
+<p>　　（三）宣传推广</p>
+<p>　　1. 国家能源局电力可靠性管理和工程质量监督中心将在门户网站设立专题页面，对优秀案例进行宣传。</p>
+<p>　　2. 本次征集的优秀案例将形成案例集，供全国电力企业改进工作时借鉴参考。</p>
+<p>　　3. 通过全国电力可靠性工作会议等途径交流相关优秀案例。</p>
+<p>　<strong><font color="navy">　五、有关事宜</font></strong></p>
+<p>　　请各派出机构及时将文件转发各有关地方电力企业。请各申报单位于2022年11月15日前将推荐优秀案例汇总表、优秀案例申报书（盖章）和相关资料一式三份及电子版（光盘刻录）寄送至国家能源局电力可靠性管理和工程质量监督中心。</p>
+<p>　　地址：北京市西城区复兴门外地藏庵南巷一号电研大厦国家能源局电力可靠性管理和工程质量监督中心，邮编：100045。</p>
+<p>　　联系人：顾衍璋，010-88072922</p>
+<p>
+<p>　<font color="navy"><strong>　附件：</strong></font></p>
+<p><a title="" href="../../1310658644_16621101931921n.docx" target="_blank"><font color="blue">　　1.电力可靠性管理优秀实践案例汇总表</font></a></p>
+<p><a title="" href="../../1310658644_16621102491591n.docx" target="_blank"><font color="blue">　　2.电力可靠性管理优秀实践案例申报书</font></a></p>
+<p>
+<p>
+<p>
+<p style="TEXT-ALIGN: right" align="right">　　国家能源局综合司</p>
+<p style="TEXT-ALIGN: right" align="right">　　2022年8月18日</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310658644</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310658644")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310658644" border="0" /></noscript></div>   </body>
+</html>

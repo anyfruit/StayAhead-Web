@@ -1,0 +1,211 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310643620.12.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.115562.1310643620"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="《核电厂操纵人员培训和再培训大纲编制规范》政策解读" />
+<meta name="PubDate" content="2022-07-19 19:29:22" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+《核电厂操纵人员培训和再培训大纲编制规范》政策解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+《核电厂操纵人员培训和再培训大纲编制规范》政策解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2022-07-19
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　近日，国家能源局印发了<a href="http://zfxxgk.nea.gov.cn/2022-06/30/c_1310657531.htm" target="_blank"><font color="blue">《核电厂操纵人员培训和再培训大纲编制规范》（国能发核电规〔2022〕60号）</font></a>（以下简称《编制规范》）。现就《编制规范》的出台背景和主要内容等解读如下：</p>
+<p>　　<strong>一、出台背景</strong></p>
+<p>　　核电厂操纵人员是在主控室操纵控制系统的运行人员，是对核电安全稳定运行具有关键作用的核心岗位。核电厂操纵人员职业发展路径一般为“现场操作员—操纵员—高级操纵员—值长”。考取操纵员执照前，一般具备3—4年现场工作经验，并完成操纵员培训，考取高级操纵员执照前，应在操纵员岗位上工作两年以上，并完成高级操纵员培训。</p>
+<p>　　《核电厂操纵人员培训和再培训大纲》是核电厂重要的程序文件，由核电厂编制，报核电厂操纵人员资格审查委员会（以下简称资审委）审定后实施。2009年资审委秘书处印发《&lt;压水堆核电厂操纵人员培训和再培训大纲&gt;的编制和审查规范》。10多年来，我国核电取得长足发展，核电机组数量和操纵人员数量都大幅增加，为适应新形势新要求，按照最新核安全法规，对上一版规范进行修订，形成了《核电厂操纵人员培训和再培训大纲编制规范》。</p>
+<p>　　<strong>二、主要内容</strong></p>
+<p>　　《编制规范》共6章26条。第一章总则，说明了编制依据、适用范围和职责；第二章培训大纲格式与内容，规定了大纲主要章节和具体内容；第三章培训内容与学时，规定了操纵人员各阶段的培训内容和学时。第四章培训与考核方式，规定了各项培训的形式、考核方式和合格标准；第五章培训大纲审查与升版，规定了培训大纲审查、升版的有关要求。第六章附则，规定了有效期等。</p>
+<p>　　主要改进有：一是明确培训内容和学时要求。按照“现场操作员—操纵员—高级操纵员—值长”的操纵人员职业发展路径，对各阶段应接受的培训作出完整、系统的规定，明确具体培训内容和学时。其中，现场操作员培训18个月、操纵员培训940学时、主控室操纵员岗前培训3个月、高级操纵员培训160学时、值长岗前培训6个月。二是优化培训课程设置。将基本安全培训分为通用和个性化两部分，通用部分适用于所有核电厂，个性化部分与机组特点有关；将基础理论培训分为基础理论和系统与运行两部分，其中基础理论侧重于核电基本原理，系统与运行侧重于核电厂系统和设备工作原理，有利于推进共性培训课程标准化，促进不同核电厂间培训课程等效和互认。三是突出培训重点。为提高操纵人员理论分析能力，有针对性地增加反应堆物理、热工水力培训内容和学时。明确高级操纵员模拟机培训应侧重于多重和复杂故障的练习，提高处理复杂工况的能力。四是强化再培训。根据《民用核设施操作人员资格管理规定》，操纵人员执照有效期由2年延长至5年。为适应这一新变化，保持操纵人员技能水平，将再培训要求提高到每年108学时，同时规定未按培训大纲要求每年参加再培训或再培训不合格的，核电厂应取消其岗位授权，避免长时间不参训的人员上岗。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310643620</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310643620")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310643620" border="0" /></noscript></div>   </body>
+</html>

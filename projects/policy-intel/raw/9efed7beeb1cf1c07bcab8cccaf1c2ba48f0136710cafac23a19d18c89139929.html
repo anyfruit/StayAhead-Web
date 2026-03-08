@@ -1,0 +1,625 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="138587263.11.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.138587263"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="2019年三季度事故分析报告" />
+<meta name="PubDate" content="2019-11-27 17:29:37" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+2019年三季度事故分析报告---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2019年三季度事故分析报告
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2019-11-27
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1" face="宋体"><strong>　　一、总体情况</strong></font></span></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">　　2019年</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">三</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">季度，全国没有发生</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">重</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">大以上电力人身伤亡事故，没有</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">发生</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">电力设备事故，没有发生电力系统水电站大坝垮坝、漫坝</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">事故</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">以及对社会造成重大影响的事件。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">　　三</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">季度，全国发生电力人身伤亡事故12起</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">、</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">死亡14人</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，事故</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">起数同比</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">增加</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2起</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">、</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">死亡人数</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">同比增加</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">4人</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，其中，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">电力生产人身伤亡事故10起，死亡10人，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">事故起数同比增加</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">6</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">起，死亡人数同比增加</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">6</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">；</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">电力建设人身伤亡事故</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">起</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，死亡4人</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，事故起数同比减少</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">4</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">起，死亡人数同比减少</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">。</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">未</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">发生直接经济损失100万元以上的电力设备事故，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">同比持平</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">。发生电力安全事件3</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">起</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">同比增加</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">3起。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　（一）</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">按事故单位统计：</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">三季度</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，全国有9家电力企业发生人身伤亡事故</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">家电力企业发生</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">电力安全事件</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，其中，国投电力控股股份有限公司发生</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">起较大人身伤亡事故，死亡3人。</span></font></font></font></p>
+<div style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体" align="center">
+<table style="BORDER-TOP: medium none; BORDER-RIGHT: medium none; WIDTH: 419.45pt; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: medium none; BORDER-LEFT: medium none" cellspacing="0" border="1">
+<tbody>
+<tr style="HEIGHT: 42.5pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; WIDTH: 419.45pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="559" colspan="4" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span>发生人身伤亡事故排序</span></font></font></p>
+</td>
+</tr>
+<tr style="HEIGHT: 42.5pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold; COLOR: rgb(0,0,0)">序号</span></font></font></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold">全国电力安委会企业成员单位</span></font></font></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold; COLOR: rgb(0,0,0)">死亡人数</span></font></font></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span>事故起数</span></font></font></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.85pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: rgb(0,0,0) 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: left; MARGIN-LEFT: 0pt; TEXT-INDENT: 63.95pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">国投电力</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">3</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.85pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: rgb(0,0,0) 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: left; MARGIN-LEFT: 0pt; TEXT-INDENT: 63.95pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">南方电网</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.85pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: rgb(0,0,0) 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">3</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: left; MARGIN-LEFT: 0pt; TEXT-INDENT: 63.95pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">华能集团</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.85pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: rgb(0,0,0) 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">4</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: left; MARGIN-LEFT: 0pt; TEXT-INDENT: 63.95pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">内蒙古电力</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.85pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: rgb(0,0,0) 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">5</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: left; MARGIN-LEFT: 0pt; TEXT-INDENT: 63.95pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">国家电网</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.85pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: rgb(0,0,0) 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; WORD-BREAK: break-all; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(51,51,51)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">6</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; WORD-BREAK: break-all; TEXT-ALIGN: left; MARGIN-LEFT: 0pt; TEXT-INDENT: 63.95pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(51,51,51)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">国家能源集团</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.85pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: rgb(0,0,0) 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">7</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: left; MARGIN-LEFT: 0pt; TEXT-INDENT: 63.95pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">中核集团</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.85pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: rgb(0,0,0) 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">8</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: left; MARGIN-LEFT: 0pt; TEXT-INDENT: 63.95pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">华润电力</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: rgb(0,0,0) 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: rgb(0,0,0) 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; MARGIN-TOP: 10.95pt; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 32.15pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold"><font style="FONT-SIZE: 12pt" size="1" face="宋体"> </font></span></p>
+<div style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体" align="center">
+<table style="BORDER-TOP: medium none; BORDER-RIGHT: medium none; WIDTH: 348.6pt; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: medium none; BORDER-LEFT: medium none" cellspacing="0" border="1">
+<tbody>
+<tr style="HEIGHT: 42.5pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; WIDTH: 348.6pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="464" colspan="3" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span>发生电力安全事件排序</span></font></font></p>
+</td>
+</tr>
+<tr style="HEIGHT: 42.5pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold; COLOR: rgb(0,0,0)">序号</span></font></font></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold">全国电力安委会企业成员单位</span></font></font></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span>事件起数</span></font></font></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.85pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: justify; MARGIN-LEFT: 0pt; TEXT-JUSTIFY: inter-ideograph; TEXT-INDENT: 79.9pt" align="justify"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">国家能源集团</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.85pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: justify; MARGIN-LEFT: 0pt; TEXT-JUSTIFY: inter-ideograph; TEXT-INDENT: 79.9pt" align="justify"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">中广核</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; VERTICAL-ALIGN: middle; TEXT-ALIGN: center; MARGIN-LEFT: -0.05pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; VERTICAL-ALIGN: bottom; MARGIN-LEFT: 0pt; LINE-HEIGHT: 30pt; TEXT-AUTOSPACE: ; TEXT-INDENT: 32pt"><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>（二）</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">按</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">监管机构辖区</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">分布统计：</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">三季度，9个派出机构所辖区域发生电力人身伤亡事故，2个派出机构所辖区域发生电力安全事件，其中，四川监管办所辖区域发生1起较大人身伤亡事故，死亡3人。</span></font></font></font></p>
+<div style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体" align="center">
+<table style="BORDER-TOP: medium none; BORDER-RIGHT: medium none; WIDTH: 419.45pt; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: medium none; BORDER-LEFT: medium none" cellspacing="0" border="1">
+<tbody>
+<tr style="HEIGHT: 33.75pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; WIDTH: 56.7pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="75" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold"><font style="FONT-SIZE: 12pt" size="1" face="宋体"> </font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; WIDTH: 362.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="483" colspan="3" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span>辖区发生人身伤亡事故能源监管机构排序</span></font></font></p>
+</td>
+</tr>
+<tr style="HEIGHT: 33.75pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold; COLOR: rgb(0,0,0)">序号</span></font></font></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold; COLOR: rgb(0,0,0)">派出能源监管机构</span></font></font></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold; COLOR: rgb(0,0,0)">死亡人数</span></font></font></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span>事故起数</span></font></font></p>
+</td>
+</tr>
+<tr style="HEIGHT: 28.1pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">四川监管办</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">3</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 28.1pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">华北监管局</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">3</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">3</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 28.1pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">3</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">东北监管局</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 28.1pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">4</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">西北监管局</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 28.1pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">5</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">华中监管局</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 28.1pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">6</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">南方监管局</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 28.1pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">7</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">湖南监管办</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 28.1pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">8</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">云南监管办</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 28.1pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">9</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" colspan="2" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">贵州监管办</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; TEXT-ALIGN: center; TEXT-AUTOSPACE: " align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1" face="宋体"> </font></span></p>
+<div style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体" align="center">
+<table style="BORDER-TOP: medium none; BORDER-RIGHT: medium none; WIDTH: 348.6pt; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: medium none; BORDER-LEFT: medium none" cellspacing="0" border="1">
+<tbody>
+<tr style="HEIGHT: 35.7pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none; WIDTH: 348.6pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="464" colspan="3" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold">辖区发生电力安全事件能源监管机构</span></font></font></p>
+</td>
+</tr>
+<tr style="HEIGHT: 35.7pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold; COLOR: rgb(0,0,0)">序号</span></font></font></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold; COLOR: rgb(0,0,0)">派出能源监管机构</span></font></font></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: windowtext 1pt solid; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span>事件起数</span></font></font></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.25pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">南方监管局</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 36.25pt">
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 51pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: windowtext 1pt solid; PADDING-RIGHT: 0.75pt" valign="middle" width="68" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">2</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 226.75pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="302" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">西北监管局</font></span></p>
+</td>
+<td style="FONT-SIZE: 12pt; BORDER-TOP: medium none; BORDER-RIGHT: windowtext 1pt solid; WIDTH: 70.85pt; BORDER-BOTTOM: windowtext 1pt solid; PADDING-BOTTOM: 0pt; PADDING-TOP: 0.75pt; PADDING-LEFT: 0.75pt; BORDER-LEFT: medium none; PADDING-RIGHT: 0.75pt" valign="middle" width="94" nowrap="">
+<p style="FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 16pt; TEXT-INDENT: 0pt" align="center"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; COLOR: rgb(0,0,0)"><font style="FONT-SIZE: 12pt" size="1" face="宋体">1</font></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; TEXT-AUTOSPACE: "><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1" face="宋体"> </font></span></p>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; MARGIN-LEFT: 0pt; TEXT-AUTOSPACE: ; TEXT-INDENT: 32pt"><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>（三）</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">按事故原因统计：</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">三季度，人的不安全行为造成</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">7</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">起事故，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">7</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡；物的不安全因素造成</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">起事故，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">3</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡；环境因素造成</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">4</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">起事故，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">4</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡。</span></font></font></font></p>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 30pt; TEXT-INDENT: 28.1pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold">电力人身伤亡事故不同原因死亡人数</span></font></font></p>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 32.15pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><img id="{ADAFE442-10A6-4284-BEE3-C0D58FD4E751}" src="138587263_15748468547731n.jpg" width="479" height="218" /><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold"> </span></font></font></font></p>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; MARGIN-LEFT: 32pt; TEXT-AUTOSPACE: ; TEXT-INDENT: 0pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1" face="宋体"> </font></span></p>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; MARGIN-LEFT: 0pt; TEXT-AUTOSPACE: ; TEXT-INDENT: 32pt"><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>（四）</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">按事故类别统计：</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">三季度，高处坠落造成</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">6</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡，触电造成7人死亡，物体打击造成1人死亡。</span></font></font></font></p>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; LINE-HEIGHT: 30pt; TEXT-INDENT: 28.1pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold">电力人身伤亡事故不同类别死亡人数</span></font></font></p>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; TEXT-ALIGN: center; MARGIN-LEFT: 0pt; TEXT-INDENT: 32pt" align="center"><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><img id="{3C1C866C-071E-4786-B87D-CBB363F1CE47}" src="138587263_15748468547751n.jpg" width="481" height="229" /><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; FONT-WEIGHT: bold"> </span></font></font></font></p>
+<p style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体; MARGIN-LEFT: 0pt; LINE-HEIGHT: 29pt; TEXT-INDENT: 32pt"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1" face="宋体"> </font></span></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><strong><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">　　二、</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">三</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">季度电力安全生产简况</span></strong></font></font></font></p>
+<p><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 12pt" size="1" face="宋体">　　（一）电力生产人身伤亡事故</font></span></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　1．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">7月18日，内蒙古电力（集团）有限责任公司巴彦淖尔电业局发生人身</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">死亡</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">事故，1人死亡。巴彦淖尔电业局作业人员在乌拉特后旗110千伏三贵口变电站进行35千伏电容器诊断试验工作</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">过程中</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1名工作人员违章作业，误碰带有残余电荷的电容器，设备放电发生人身触电，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">经抢救无效死亡。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　2．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">7月25日，南方电网贵州电网有限公司遵义播州供电局发生人身</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">死亡</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">事故，1人死亡。贵州电网有限公司遵义播州供电局变电管理所在对一处35千伏母线电压互感器绝缘件故障处理时，工作负责人误入断路器间隔发生触电，造成1人死亡。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　3．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">8</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">日，南方电网云南电网有限责任公司楚雄鹿城供电局发生人身死亡事故，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡。楚雄鹿城供电局</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">名作业人员，在完成更换</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">10</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">千伏跌落式熔断器抢修工作后，发现避雷器存在缺陷，在攀爬查看过程中发生人身触电，造成</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　4．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">8</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">15</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">日，国家电网西藏电力有限公司日喀则供电公司发生人身伤亡事故，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡。外包单位四川鑫顺实业有限公司作业人员在日喀则供电公司所属</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">110</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">千伏吉定变电站</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">10</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">千伏开关室进行外墙粉刷工作时，作业人员在移动脚手架过程中误碰带电设备，造成</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人触电，其中</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人经抢救无效死亡。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　5．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">8</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">16</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">日，华能集团呼伦贝尔安泰热电有限责任公司东海拉尔发电厂发生人身死亡事故，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡。负责东海拉尔发电厂保温拆除安装及脚手架搭设的外委施工队伍金润电力工程有限公司的</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">3</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">名施工人员，未经许可提前进入工作现场</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">3</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">号炉炉膛内进行悬挂照明和拆除炉膛脚手架作业的准备工作。其中</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">名施工人员进入现场后走向非工作区，从</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">30</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">.</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">5</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">米</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">3</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">号炉旋风分离器入口掉到</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">12</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">米返料器，经抢救无效死亡。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　6．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">8</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">18</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">日，广东华润电力（海丰）有限公司发生人身死亡事故，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡。西北电力建设第三工程有限公司华润海丰工程项目部人员现场检查</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">号炉EE</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">3</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">粉管涌粉情况，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">名作业人员从脚手架上跌落至锅炉炉前</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">15</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">.</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">5</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">米运转平台，跌落高度约</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">12</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">米，经抢救无效死亡。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　7．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">9月9日，华能黑龙江发电有限公司所属华能鹤岗发电有限公司发生人身死亡事故，1人死亡。外包单位潍坊智胜塑钢有限公司在华能鹤岗发电有限公司进行烟囱防腐改造工程时，1名外包单位作业人员在整理绳索时突然晕厥，从0.9米高的桶上跌落，头部碰到烟囱承重钢梁，经抢救无效死亡。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　8．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">9</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">11</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">日，中核集团湖南新华供电</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">有限公司所属花垣县</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">供电</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">有限责任</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">公司发生人身死亡事故，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡。中核集团花垣</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">县</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">供电</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">有限责任</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">公司作业人员在从事电力用户低压计量装置安装作业时触电，造成</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　9．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">9月23日，国家能源集团国华能源投资有限公司所属国华巴彦淖尔（乌拉特中旗）风电有限公司乌兰风电场发生人身死亡事故，1人死亡。外包单位中国能源建设集团中国葛洲坝集团有限公司所属中国葛洲坝集团电力有限责任公司在承建的国华巴彦淖尔乌兰风电项目35千伏集电线路363线#05塔进行消缺作业时，1名葛洲坝集团外委人员误登362线#05塔触电，经抢救无效死亡。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　10．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">9</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">25</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">日，宁夏电投西夏热电有限公司发生人身死亡事故，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡。外包单位长春市永泰电力设备自动化有限公司</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">名挂车摘钩作业人员，在宁夏电力投资集团有限公司所属宁夏电投西夏热电有限公司卸煤区域进行铁路翻车机挂钩摘钩作业过程中，挂钩撞击胸腹部，造成</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">人死亡。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　（二）</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">电力建设人身伤亡事故</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　1．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">7月6日，四川雅砻江流域水电开发有限公司发生人身死亡事故，3人死亡。</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">中国水利水电第十四工程局有限公司</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">和</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">中国水利水电第十六工程局有限公司</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">组成的四川雅砻江两河口水电站14·16联合体的劳务分包单位云南喜州建设工程有限公司，在两河口水电在建工程项目进水口5号进水塔检修闸门井</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">海拔</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2864高程进行模板提升架提升作业过程中，钢丝绳断裂，作业人员和指挥人员共计4人随提升架一起跌落至</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">海拔</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2825</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">高程</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">隔离平台，造成3人死亡</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　2．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">7月30日，内蒙古电力（集团）有限责任公司鄂尔多斯电业局发生人身</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">死亡</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">事故，1人死亡。新疆欣恒电力工程有限公司承揽内蒙古鄂尔多斯电业局鄂托克旗配电网建设改造劳务分包工程，1名作业人员在作业时因着急完成其承担的其他工作，在未履行任何手续和未采取任何措施的情况下，到其他带电线路安装故障指示器，登上带电线杆后触电死亡。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">　　（三）</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">电力安全事件</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　1．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">7</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">24</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">日，国家能源集团海南国电乐东发电有限公司发生电力设备损坏事件。</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">7</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">24</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">日</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">6</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">时</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">11</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">分</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">43</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">秒，国电乐东发电有限公司（装机容量</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">×</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">350</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">兆瓦）</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">号主变压器遭受雷击损坏，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">号主变高压侧</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2202</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">开关、</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">号发电机灭磁开关跳闸，导致</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">号机组停运，减少出力</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">160</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">兆瓦。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　2．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">9</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">月</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">17</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">日</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">20</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">时</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">08</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">分，中广核广东台山核电合营有限公司</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">（装机容量为</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2×1750兆瓦</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">）</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">发生一起机组非计划停运事件。珠海至中山的</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">500</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">千伏香国乙线发生单相短路故障，保护正确切除故障。因中广核台山核电合营有限公司机组超加速保护逻辑抗干扰能力不足，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">导致蒸汽压力过低触发停堆保护，</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">引起</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1号</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">机组非计划停运，厂内损失出力</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">1730</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">兆瓦。系统频率从</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">50</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">.</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">003</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">赫兹下降至</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">49</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">.</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">913</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">赫兹。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　3．</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">9月21日，国家能源集团神华国能集团有限公司所属陕西德源府谷能源有限公司发生一起全厂对外停电事件。陕西德源府谷能源有限公司（装机容量为2×600兆瓦）1号机组按照电网调度命令于9月16日23</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">时</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">50</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">分</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">解列，转入检修状态，工期为68天。9月21日7</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">时</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">32</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">分</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">，2号机组因电缆沟盖板断裂，压断损伤断路器跳闸信号电缆，导致跳闸信号误发，引起ETS保护动作停机，减少出力590兆瓦。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><strong><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　三、</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">监管要求</span></strong></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">　　三季度事故起数和死亡人数较去年同比均有所增加，1</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">2</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">起人身伤亡事故中，7起是违反作业规程、走错带电间隔、擅自扩大工作范围以及未严格执行“两票”</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">制度</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">造成，占比达到了5</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">8</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">%，反映出人的不安全行为仍是当前电力安全生产工作急需治理的重点，特别是部分单位安全管理人员思想麻痹、专业能力存短板、责任心不强、安全政绩观错位，导致安全生产工作方面的形式主义和官僚主义难以根绝。结合本季度事故特点，特提出要求如下。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　（一）</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">认真排查人为因素造成的安全隐患。</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">各单位要加强入厂人员身体状况和家庭情况的登记，对隐患人员实行建档管理。班前班中要对隐患人员进行重点监督，发现身体不适、精神状况异常的，要合理安排工作，及时采取沟通谈话、疏解情绪或岗位调整等措施。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　（二）</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">有效管控作业现场触电风险。</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">各单位要建立健全带电线路、带电设备作业的组织措施、安全措施和应急预案，定期检查电机、开关、线路的接地和保护设置齐全，漏电保护器工作正常。现场带电设备和线路要装设醒目的警示标识，避免交叉作业误碰和人员无知导致触电。严格执行操作票、工作票以及落实各项安全措施后方可开工，强化电气作业期间的安全监护，确保作业所需各项安全工器具和防护用品准备齐全。加强触电事故急救知识专题培训，特别是心肺复苏急救法的普及推广，确保一旦发生触电事故，能够采取及时正确的施救，减少人员伤亡和财产损失。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　（三）</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">强化特种设备管理。</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">特种设备进场前，施工单位应检查相关产品质量合格证明、安装及使用维修说明、监督检验证明等文件是否齐全。施工单位应当对现场特种设备进行经常性日常维护保养，定期自行检查，并建立特种设备安全技术档案。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　（四）</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">严格落实外包工程安全管理责任。</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">各发包单位要切实履行安全监管职责，将外包队伍纳入本企业安全一体化管理，合理设置资质要求，防范借用资质现象，杜绝转包，严格控制层层分包。认真核实工程负责人、专业技术及管理人员身份符合投标承诺，施工期间必须全程监护、连续监督。工程承包单位要落实施工安全主体责任，组织施工队伍学习发包单位各项安全管理规定，参加三级安全教育和考试，合格后方能作业。教育施工人员牢固树立“无工作票不干、无监护人不干、不清楚危险点不干、安全措施不落实不干”的“四不干”安全意识，发包与承包单位履行好各自职责，齐抓共管，有效降低外包工程安全风险。</span></font></font></font></p>
+<p><font face="宋体"><font style="FONT-SIZE: 12pt"><font style="FONT-SIZE: 12pt" size="1"><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体"><span>　　（五）</span></span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">扎实开展安全教育培训。</span><span style="FONT-SIZE: 12pt; FONT-FAMILY: 宋体">各单位要针对不同群体，探索切合实际的安全教育培训方式。对待已经发生的问题不得“以罚代管”，要以普及安全心理学、安全行为学知识为抓手，促使一线作业人员意识到自身性格、情绪、注意力、能力、同事之间配合对确保人身安全的重要性。大力开展良好行为习惯养成教育，创造条件推进体验式安全教育，严把转岗培训关，避免安全教育培训流于形式。</span></font></font></font></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001385872631</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001385872631")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001385872631" border="0" /></noscript></div>   </body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1212374834.11.3.0"/><meta name="pageid" content="11200.11179.0.0.1117575.0.0.0.0.0.11322.1212374834"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="电力安全生产监管典型执法案例（26—28）" />
+<meta name="PubDate" content="2024-06-24 17:59:19" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+电力安全生产监管典型执法案例（26—28）---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+电力安全生产监管典型执法案例（26—28）
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2024-06-24
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p></p>
+<p><strong>　　案例26：华中能源监管局对重庆某电厂行政处罚案</strong></p>
+<p>　　2023年9月，华中能源监管局在对重庆某电厂开展现场检查时发现，其贮灰场安全评估报告在2023年6月到期后未按期完成评估工作，检查组现场下发《整改通知书》，并要求该电厂于2023年10月31日前完成整改工作，但该电厂实际于2023年12月8日才完成整改。2023年12月，华中能源监管局对该电厂正式立案调查，并于2024年1月下达了《行政处罚决定书》。</p>
+<p>　　经调查认定，重庆某电厂上述对隐患治理不力的行为，违反了《电力安全生产监督管理办法》第八条第五款规定。综合考虑该电厂能够在案件调查过程中积极配合调查并尽快完成整改，依据《电力安全生产监督管理办法》第三十五条，华中能源监管局对该电厂主要负责人作出予以警告的行政处罚决定。</p>
+<p><strong>　　案例27：浙江能源监管办对某火电建设公司行政处罚案</strong></p>
+<p>　　2024年1月，浙江能源监管办在对某火电建设公司镇海搬迁工程检查时发现，该企业在施工中存在“脚手架部分作业点无高处作业安全防护措施、无临边防护措施、脚手架立杆垫块未设置或设置不规范、上下安全通道未设置、脚手片未铺设”等多项违法行为。1月，浙江能源监管办对该企业正式立案调查，并于2月下达了《行政处罚决定书》。</p>
+<p>　　经调查认定，某火电建设公司上述行为违反了《中华人民共和国安全生产法》第三十六条规定，以及《防止电力建设工程施工安全事故三十项重点要求》《电力建设安全工作规程 第1部分：火力发电厂》《施工脚手架通用规范》有关国家和行业标准，且该违法行为在施工现场多处发生，带来较大安全隐患和事故风险，属于情节严重应当从重处理的情形。依据《中华人民共和国安全生产法》第九十九条规定，以及《国家能源局行政处罚裁量权基准》第九条规定，按照从重情形，浙江能源监管办对该企业作出罚款5万元的行政处罚决定。</p>
+<p><strong>　　案例28：福建能源监管办对某发电公司行政处罚案</strong></p>
+<p>　　2024年1月，福建能源监管办在对某发电公司开展安全生产现场“四不两直”督导检查时，发现该企业存在以下问题：一是主要负责人安全生产工作职责落实不到位，具体包括“未落实本单位全员安全生产责任制、未组织制定企业操作规程、未组织制定企业安全培训计划、未组织制定并实施应急预案”等；二是未对承包单位安全生产统一协调、管理，将生产经营单位应当对承包单位尽到的安全管理责任委托给运维服务单位，并由运维服务单位与第三方签订安全生产管理协议。1月，福建能源监管办对该企业正式立案调查，并于4月下达了《行政处罚决定书》。</p>
+<p>　　经调查认定，某发电公司及其主要负责人上述行为分别违反了《中华人民共和国安全生产法》第四十九条规定、第二十一条规定。依据《中华人民共和国安全生产法》第九十四条、第一百零三条规定，以及《国家能源局行政处罚裁量权基准》第九条规定，福建能源监管办对该企业及其法定代表人、总经理分别处以5万元、5万元、1万元罚款。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011124071212374834</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011124071212374834")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011124071212374834" border="0" /></noscript></div>   </body>
+</html>

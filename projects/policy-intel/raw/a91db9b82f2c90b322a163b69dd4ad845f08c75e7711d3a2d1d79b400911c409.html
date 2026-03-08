@@ -1,0 +1,257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310612529.11.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.1310612529"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局综合司关于印发《2022年电力行业班组安全建设专项监管工作方案》的通知" />
+<meta name="PubDate" content="2022-06-02 20:29:37" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局综合司关于印发《2022年电力行业班组安全建设专项监管工作方案》的通知---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局综合司关于印发《2022年电力行业班组安全建设专项监管工作方案》的通知
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2022-06-02
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p></p>
+<p style="TEXT-ALIGN: center" align="center"><strong><font style="FONT-SIZE: 16pt" size="1">国家能源局综合司关于印发《2022年电力行业班组安全建</font></strong></p>
+<p style="FONT-SIZE: 16pt; TEXT-ALIGN: center" align="center"><strong><font style="FONT-SIZE: 16pt" size="1">设专项监管工作方案》的通知</font></strong></p>
+<p style="TEXT-ALIGN: center" align="center"><font face="楷体">国能综通安全〔2022〕54号</font></p>
+<p></p>
+<p>各省（自治区、直辖市）能源局，有关省（自治区、直辖市）及新疆生产建设兵团发展改革委，北京市城市管理委，各派出机构，全国电力安委会各企业成员单位，中国电力企业联合会，中国电力建设企业协会，中国水利电力质量管理协会，各有关单位：</p>
+<p>　　2021年，国家能源局首次在电力行业组织开展了班组安全建设专项监管工作，有效地提升了电力行业班组安全管理水平，保证了电力安全生产形势的总体稳定，取得了良好的效果。为进一步加强电力行业班组安全建设，提升电网、发电、施工等班组人员的安全意识和履职能力，夯实安全生产工作基础，国家能源局决定2022年继续在电力行业组织开展班组安全建设专项监管工作。现将《2022年电力行业班组安全建设专项监管工作方案》印发给你们，请认真抓好落实。</p>
+<p>　　联系人：易俗 010-81929648</p>
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: right" align="right">　　国家能源局综合司</p>
+<p style="TEXT-ALIGN: right" align="right">　　2022年5月27日</p>
+<p></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>2022年电力行业班组安全建设专项监管</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>工作方案</strong></p>
+<p></p>
+<p>　　为进一步提升电网、发电、施工等班组人员的安全意识和履职能力，夯实电力安全生产工作基础，国家能源局决定在电力行业组织开展班组安全建设专项监管工作。为保证工作有序推进，现制定如下工作方案。</p>
+<p>　<strong>　一、指导思想</strong></p>
+<p>　　以习近平新时代中国特色社会主义思想为指导，全面贯彻落实党中央、国务院关于安全生产工作的决策部署，牢固树立安全发展理念，秉承“安全是技术、安全是管理、安全是文化、安全是责任”治理理念，以强化安全意识、规范安全行为、提升事故防范能力、养成安全习惯为目标，以落实电力生产、施工反事故措施为抓手，推动构建自我约束、持续改进的班组安全建设长效机制，全面提升电力行业安全生产水平，为党的二十大胜利召开营造良好的安全氛围。</p>
+<p>　<strong>　二、工作依据</strong></p>
+<p>　　（一）《中华人民共和国安全生产法》；</p>
+<p>　　（二）《国家发展改革委 国家能源局关于推进电力安全生产领域改革发展的实施意见》（发改能源规〔2017〕1986号）；</p>
+<p>　　（三）《国家能源局关于印发&lt;电力安全文化建设指导意见&gt;的通知》（国能发安全〔2020〕36号）；</p>
+<p>　　（四）国家能源局关于印发《防止电力生产事故的二十五项重点要求》的通知（国能安全〔2014〕161号）</p>
+<p>　　（五）国家能源局关于印发《电力安全生产专项整治三年行动方案》的通知（国能发安全〔2020〕33号）</p>
+<p>　　（六）国家能源局关于印发《电力安全生产“十四五”行动计划》的通知（国能发安全〔2021〕62号）</p>
+<p>　　（七）《国家能源局综合司关于印发&lt;电力安全监管“双随机、一公开”执法检查实施细则&gt;的通知》（国能综通安全〔2019〕90号）；</p>
+<p>　　（八）《电力建设工程施工安全管理导则》（NB/T 10096-2018）；</p>
+<p>　　（九）《关于印发电力行业班组安全建设现场核查参考清单的通知》（全国电力安委办文件）</p>
+<p>　　（十）原国家安监总局、原电监会关于发电、电网、电力建设工程安全生产标准化的相关文件；</p>
+<p>　　（十一）其它相关法律法规和国家、行业标准。</p>
+<p>　　<strong>三、重点工作内容</strong></p>
+<p>　　<font face="楷体">（一）加强班组安全技术建设</font></p>
+<p>　　推动电力企业加强班组安全技术建设，利用技术创新提升安全生产水平；结合实际有针对性地加强班组员工技能培训，提升岗位履职能力；推广基于物联网等技术的智能安全工器具和实时在线防止电气误操作系统应用，利用视频和大数据进行人员身份识别、行为识别、定位识别，加强作业现场管控，最大程度杜绝或减少违章行为。</p>
+<p>　　<font face="楷体">（二）加强班组安全管理</font></p>
+<p>　　推动电力企业建立健全各项安全规章制度体系，重点强化生产、施工反事故措施等有关规定和要求在班组层面的落实；持续推进以安全风险分级管控和隐患排查治理双重预防机制为核心的本质安全建设，强化对电力安全生产隐患整治的分级分类督办；将外协队伍、劳务派遣和实习人员纳入班组统一管理，开展全员安全生产教育和培训；加强班组安全工作绩效考核，促进各项管理制度有效落实。</p>
+<p>　　<font face="楷体">（三）加强班组安全文化建设</font></p>
+<p>　　推动电力企业大力弘扬“和谐守规”电力安全生产文化，将“人民至上、生命至上”理念深度融入班组安全文化建设；开展安全文化大讨论，牢固树立“事故可防可控”观念；推进电力安全文化制度建设、品牌企业创建等重点工作；探索利用工业互联网、大数据、人工智能技术，形成与新技术融合的电力安全文化新形态。</p>
+<p>　　<font face="楷体">（四）强化班组安全责任落实</font></p>
+<p>　　推动电力企业建立健全全员安全生产责任制，明确班组各岗位的责任人员、责任范围和考核标准等内容，将企业安全目标落实到班组，将安全责任落实到具体岗位、具体人员；结合国家法律法规和企业实际，建立动态的安全履职责任清单和权力清单，完善电力事故事件责任追究制度，以严格的监督考核保证班组安全生产责任制的落实。</p>
+<p>　<strong>　四、工作安排</strong></p>
+<p>　　<font face="楷体">（一）企业推进阶段</font></p>
+<p>　　电力企业参照安全生产有关法律法规要求，以电力行业生产、施工反事故措施的落实为主要抓手，结合企业实际，组织开展电力安全建设示范班组创建、安全生产人员岗位履职能力测评、安全知识培训与竞赛等相关工作。</p>
+<p>　<font face="楷体">　（二）现场核查阶段</font></p>
+<p>　　国家能源局各派出机构和地方政府电力管理部门结合年度安全生产检查等工作，以适当的方式对电力企业班组安全建设工作进行现场核查；国家能源局将会同电力企业集团总部相关部门组成督查组，以“四不两直”的方式对电力企业班组安全建设工作进行现场督查。</p>
+<p>　　<font face="楷体">（三）总结提高阶段</font></p>
+<p>　　1. 各电力企业和国家能源局各派出机构、各省级电力管理部门于10月14日前分别将工作开展情况和现场核查情况总结报国家能源局。</p>
+<p>　　2. 根据各单位工作开展情况和现场核查情况，国家能源局组织编制《2022年度电力行业班组安全建设工作情况通报》。</p>
+<p><strong>　　五、工作要求</strong></p>
+<p>　　（一）电力企业在班组安全建设工作中，要注意贴近实际，结合生产、施工反事故措施中对于班组作业的有关规定和要求，有针对性地开展班组安全建设，不断提升本单位的安全管理水平，提升员工的履职能力。</p>
+<p>　　（二）地方政府电力管理部门和国家能源局各派出机构要结合本地区实际，加强指导；要客观、如实地反映各单位班组安全创建工作取得的成效以及存在的问题和短板，督促电力企业切实把班组安全建设落到实处，抓出实效。</p>
+<p>　　（三）相关行业协会可建立企业间班组安全建设交流平台，交流和推广各单位班组安全建设典型经验和做法，促进行业整体水平的提升。</p>
+<p>　　（四）专项监管工作开展中应严格遵守当地政府关于疫情防控的相关要求。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310612529</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310612529")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310612529" border="0" /></noscript></div>   </body>
+</html>

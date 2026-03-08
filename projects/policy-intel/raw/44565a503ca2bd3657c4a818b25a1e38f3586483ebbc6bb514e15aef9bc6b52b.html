@@ -1,0 +1,139 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head><meta name="source" content="新华网"> <meta name="publishdate" content="2025-09-16"> <meta name="contentid" content="2025091642ad648c308b45df8d31078249b5ea62"> <meta name="subject" content=""> <meta name="catalogs" content="01009005000"> <meta name="author" content=""> <meta name="publishedtype" content="1"> <meta name="filetype" content="0"> <meta name="pagetype" content="1"> <meta name="templateId" content="b5427b58c834414690d6e6f7dca0826e"> <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> <meta name="SiteName" content="国家能源局"> <meta name="SiteDomain" content="www.nea.gov.cn"> <meta name="SiteIDCode" content="bm62000002号"> <div data="datasource:2025091642ad648c308b45df8d31078249b5ea62" datatype="content"><meta name="ArticleTitle" content="国家能源局有关负责同志就《关于印发&lt;电力现货连续运行地区市场建设指引&gt;的通知》答记者问"></div> <div data="datasource:2025091642ad648c308b45df8d31078249b5ea62" datatype="content"><meta name="PubDate" content="2025-09-16 17:21:40"></div> <div data="datasource:2025091642ad648c308b45df8d31078249b5ea62" datatype="content"><meta name="ContentSource" content="国家能源局"></div> <meta name="description" content="国家能源网"> <meta name="keywords" content="国家能源网"> <title data="datasource:2025091642ad648c308b45df8d31078249b5ea62" datatype="content">
+            国家能源局有关负责同志就《关于印发&lt;电力现货连续运行地区市场建设指引&gt;的通知》答记者问---国家能源局
+        </title> <link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet"> <link href="http://www.nea.gov.cn/detail/css/cb_videoPlayer.css" rel="stylesheet"> <script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script> <script language="javascript">
+        $(document).ready(function () {
+
+            var lefttmp = new Image();
+            lefttmp.src = "http://www.xinhuanet.com/photo/static/arr_left.cur";
+            var righttmp = new Image();
+            righttmp.src = "http://www.xinhuanet.com/photo/static/arr_right.cur";
+            leng = $("a", $("#div_currpage")).length;
+
+            if (leng != 0)
+            //curr里有a标签==稿件不止一页
+            {
+
+                //看一共有多少个a标签
+                leng = leng - 1;
+                var nextLin = $("a", $("#div_currpage"))[leng].href; //对于多页的情况，取得下一页的地址
+                var oneword = location.href + "#";
+                if (nextLin == oneword) {
+                    leng = leng - 1;
+                    nextLin = $("a", $("#div_currpage"))[leng].href;
+                }
+                var currurl = location
+                    .href; //当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+
+                var underpd = currurl.substring(currurl.indexOf("c_") + 2, currurl.indexOf(".htm"));
+                if (underpd.indexOf("_") == -1) {
+
+                    prevLink = location.href; //如果是文章首页，则左键仍是替换到本页面
+                    nextLink = $("a", $("#div_currpage"))[0].href; //下一页的赋值
+                    setTimeout("window.opener=null;window.location.href='" + nextLink + "'", 60000); //30秒跳转到下一页
+                } else
+                //是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+                {
+                    //当前页分页号判断
+                    var currnum = currurl.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlineindex = currurl.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    //下一页的分页号
+                    var nextnum = nextLin.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlinenext = nextLin.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length - 1;
+
+                    var temp = currurl.substring(underlineindex, currnum); //当前页的分页号
+                    var nexttemp = nextLin.substring(underlinenext, nextnum); //最后a标签的分页号
+                    var boolx = parseInt(temp, 10) > parseInt(nexttemp, 10);
+
+                    if ((boolx) || (undernum == 1)) //末页
+
+                    {
+
+                        if ($("img", $("a", $("#content"))).length == 0) //没有带链接的图片
+
+                        {
+                            prevLink = nextLin;
+                            if (undernum == 1) {
+                                nextLink = nextLin;
+                            } else {
+                                nextLink = prevLink.substr(0, (prevLink.lastIndexOf("_"))) + ".htm";
+                            }
+                            setTimeout("window.opener=null;window.location.href='" + nextLink + "'",
+                                60000); //30秒跳转到下一页
+                        } else //末页正文图片有链接
+                        {
+                            prevLink = nextLin;
+                            nextLink = $("a", $("#content"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        }
+
+                    } else //不是末页
+                    {
+
+                        prevLink = $("a", $("#div_currpage"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        nextLink = nextLin; //把正文最后一个带链接的链接地址赋给下一页
+                    }
+
+                }
+            } else
+            //只有一页
+            {
+                prevLink = location.href;
+                nextLink = location.href;
+            }
+
+            document.onkeydown = pageEvent;
+
+            function pageEvent(evt) {
+                evt = evt || window.event;
+                var key = evt.which || evt.keyCode;
+                if (key == 37) location = prevLink;
+                if (key == 39) location = nextLink;
+            };
+
+            var lefturl = prevLink;
+            var righturl = nextLink;
+            var imgurl = righturl;
+
+            $("#content img").each(function () {
+                var width = $(this).width();
+                var thisImage = $(this);
+                //alert("01");
+                $(thisImage)[0].onmousemove = function () {
+
+                    if (event.offsetX < width / 2) {
+
+                        this.style.cursor = 'url(' + lefttmp.src + '),auto';
+                        imgurl = lefturl;
+                    } else {
+
+                        this.style.cursor = 'url(' + righttmp.src + '),auto';
+                        imgurl = righturl;
+                    }
+
+                }
+
+                $(thisImage)[0].onmouseup = function () {
+                    top.location = imgurl;
+
+                }
+            });
+
+        });
+    </script></head> <body><script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script> <div class="main-colum"><div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> &gt; 正文</div> <div class="channel-page"><div class="article-title" data="datasource:2025091642ad648c308b45df8d31078249b5ea62" datatype="content"><div class="hr_10"></div> <div class="titles">
+                        国家能源局有关负责同志就《关于印发&lt;电力现货连续运行地区市场建设指引&gt;的通知》答记者问
+                    </div> <div class="hr_10"></div> <span class="times">
+                        发布时间：2025-09-16
+                    </span> <span class="author">
+                        来源：国家能源局
+                    </span> <span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span> <div class="arrow"></div></div> <div class="article-box"><div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div id="detail" data="datasource:2025091642ad648c308b45df8d31078249b5ea62" datatype="content"><div class="article-content"><span id="detailContent"><p>&emsp;&emsp;国家发展改革委、国家能源局近期发布<strong><a href="https://www.nea.gov.cn/20250912/ebbfd999a23b440781f4e5a033abaf9e/c.html" target="_blank" rel="noopener">《关于印发&lt;电力现货连续运行地区市场建设指引&gt;的通知》</a></strong>（以下简称《指引》），国家能源局有关负责同志接受采访，回答记者提问。</p><p><strong>&emsp;&emsp;一、《指引》印发的背景是什么？</strong></p><p><strong>&emsp;&emsp;答：</strong>近年来，电力现货市场建设实现重大突破，山西、广东、山东、甘肃、蒙西、湖北和浙江七省（区）现货市场转入正式运行，南方区域电力市场和八省现货市场转入连续结算试运行，年底前其余省（区、市）现货市场也将陆续转入连续结算试运行，现货市场将基本实现全覆盖，电力市场优化资源配置、促进新能源消纳利用、保障电力供应安全的作用进一步显现。为深入贯彻党的二十届三中全会关于深化能源体制改革、建设全国统一电力市场的相关部署，进一步加强电力市场各交易品种衔接，引导电力现货连续运行的省（区、市）优化市场设计，进一步实现电力市场建设创新突破，我们组织编制了《指引》，加快构建主体多元、竞争充分、功能完备的电力市场。</p><p><strong>&emsp;&emsp;二、《指引》的适用范围和编制思路是什么？</strong></p><p><strong>&emsp;&emsp;答：</strong>《指引》适用于电力现货市场已转入正式运行和连续结算试运行的省（区、市）电力市场，其他地区可参考借鉴。在编制过程中，我们坚持市场主导、因地制宜、统筹有序、安全可靠的基本原则，聚焦当前省电力市场建设中面临的重点和共性问题，从引导规范、鼓励推广、前瞻探索三个方面，对各地市场建设分类给出指导性意见。其中，对现货连续运行地区已达成共识的成熟举措进行复制推广，后续省份无需重复探索试错；对部分地区已开展的取得一定成效的试点举措，鼓励其他地区结合自身情况参考借鉴；同时，着眼全国统一电力市场中远期建设目标，聚焦深层次问题，鼓励连续运行地区深化市场机制探索、先行先试。</p><p><strong>&emsp;&emsp;三、《指引》主要包括哪些内容？</strong></p><p><strong>&emsp;&emsp;答：</strong>《指引》共九条，分为两部分。</p><p>&emsp;&emsp;第一部分为一体化设计竞争有序、高效协同电力市场机制。具体包括五个方面：一是优化现货交易机制，提出新能源全面入市下的现货市场机制优化方向，完善各类市场经营主体参与现货市场机制；二是加快完善中长期交易机制，动态调整中长期交易签约比例，逐步实现较短时间尺度中长期与现货限价范围贴近；三是因地制宜健全电力辅助服务市场体系，完善调频辅助服务市场，探索建立备用、爬坡辅助服务市场，扩大参与辅助服务市场主体范围；四是研究建立基于可靠容量的补偿机制，面向各类调节性电源建立可靠容量的评估机制和补偿机制，条件成熟时探索建立容量市场；五是打造规范透明的零售市场，丰富零售市场交易方式、促进批发市场与零售市场价格传导并不断提升零售市场透明度。</p><p>&emsp;&emsp;第二部分为电力市场规范运营的机制要求，具体包括四个方面：一是完善市场干预与处置机制，建立电力市场力监测与管控机制，规范电力市场干预机制；二是持续提升市场运营能力，完善电力市场信息披露机制，加强市场运营业务流程标准化管理，持续提升市场技术支持系统水平；三是强化电力市场秩序监管，维护公平竞争市场秩序、营造良好外部环境并加强监管方式创新；四是强化组织保障，明确地方主管部门、派出机构、市场运营机构组织保障要求。</p><p><strong>&emsp;&emsp;四、《指引》的主要制度设计有哪些？</strong></p><p><strong>&emsp;&emsp;答：</strong>结合全国统一电力市场体系建设提速、新能源全面入市的新形势新要求，《指引》开展了三方面制度设计。</p><p>&emsp;&emsp;一是推动各类交易品种一体化设计。为准确界定不同交易品种的功能定位，真实体现电力商品的电能量、灵活调节和容量支撑价值，明确各类发电成本的回收方式，《指引》对中长期、现货、辅助服务、容量等交易品种进行一体化设计，完善中长期交易机制，增加辅助服务交易品种，研究建立可靠容量补偿机制，进一步促进中长期与现货、电能量与辅助服务、电能量与容量、批发与零售等市场机制有效衔接。</p><p>&emsp;&emsp;二是推动各类经营主体同台竞争。坚持“技术中立”原则，以各类主体全面参与市场竞争为目标设计市场机制。适应新能源全面入市要求，提出日前市场交易组织优化方向；通过用户侧主体和新型经营主体报量报价参与现货市场，进一步激发用户侧参与市场意愿，激活用电侧调节潜力；支持具备灵活调节能力的主体参与辅助服务市场，持续提升新型电力系统调节能力。</p><p>&emsp;&emsp;三是完善市场干预与处置机制。为进一步促进市场有序竞争，形成真实合理的市场价格，《指引》提出建立电力市场力监测与管控机制，并进一步细化了市场力的监测要素、监测指标、管控措施等内容，为各地做好市场环境下的市场力风险防控提出可行思路。</p><p><strong>&emsp;&emsp;五、下一步如何推动《指引》实施？</strong></p><p><strong>&emsp;&emsp;答：</strong>国家发展改革委、国家能源局将做好《指引》的宣传解读工作，指导电力现货市场连续运行地区有关部门、能源监管机构持续推进电力市场建设。</p><p>&emsp;&emsp;同时，国家发展改革委、国家能源局将密切关注电力现货连续运行各地区电力市场建设情况，根据新形势、新要求动态修订《指引》，不断健全和完善电力市场相关政策，加快建设全国统一电力市场体系。</p></span></div></div> <div class="back-top"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div> <div class="article-other"><div class="hr_10"></div> <div class="hr_10"></div> <div class="clear"></div></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div></div> <script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/detail/js/pager.js"></script> <script src="http://www.nea.gov.cn/detail/js/cb-video.js"></script> <script>
+        $(function () {
+            /* 分页调用 */
+            parsePagingFun({
+                // preText: 'prev',//上一页
+                // nextText: 'next',//下一页
+                id: 'detailContent', //正文分页id
+                num: 8 //显示页码数个数
+            })
+
+        })
+    </script><script src="//imgs.news.cn/webdig/xinhua_webdig.js" language="javascript" type="text/javascript" async></script></body></html>

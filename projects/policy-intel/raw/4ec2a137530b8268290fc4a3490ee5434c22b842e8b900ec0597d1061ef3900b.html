@@ -1,0 +1,262 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局关于印发2018年电力安全生产工作思路和重点任务安排的通知 国能发安全〔2018〕15号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局关于印发2018年电力安全生产工作思路和重点任务安排的通知 国能发安全〔2018〕15号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2018-00014 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2018-02-05 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center" class="TRS_PreAppend" style="overflow-x: hidden; word-break: break-all">　　<font style="line-height: 200%; font-size: 12pt"><img style="line-height: 200%; border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; font-size: 12pt; border-left-width: 0px" alt="" oldsrc="W020180212569634084512.jpg" complete="complete" src="./W020180212569634084512.jpg" /></font></p><p align="center" class="TRS_PreAppend" style="overflow-x: hidden; word-break: break-all">　　<font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">国能发安全〔2018〕15号</font></p><p align="center" class="TRS_PreAppend" style="overflow-x: hidden; word-break: break-all">　　<font style="line-height: 200%; font-size: 12pt"><img style="line-height: 200%; font-size: 12pt" alt="" complete="complete" src="http://zfxxgk.nea.gov.cn/auto87/201802/W020180211321056253602.jpg" /></font><font style="line-height: 200%; font-size: 12pt">&nbsp;</font></p><p align="center" class="TRS_PreAppend" style="overflow-x: hidden; word-break: break-all"><font style="line-height: 200%"><font style="font-size: 18pt"><strong><font style="line-height: 200%; font-size: 18pt">国家能源局关于印发2018年电力安全生产 </font></strong></font></font></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong>工作思路和重点任务安排的通知</strong></font></p><p class="TRS_PreAppend" style="overflow-x: hidden; word-break: break-all"><font style="line-height: 200%"><font style="font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">　　各省、自治区、直辖市和新疆生产建设兵团发展改革委（能源局）、经信委（工信委），全国电力安全生产委员会各成员单位：</font>&nbsp;</font></font></p><p><font style="line-height: 200%; font-size: 12pt">　　为进一步贯彻落实《国家发展改革委 国家能源局关于推进电力安全生产领域改革发展的实施意见》，保持电力安全生产形势持续稳定，我们制定了《2018年电力安全生产工作思路和重点任务安排》。现印发给你们，请结合本地区、本单位实际，认真贯彻落实。 </font></p><p align="right" class="TRS_PreAppend" style="overflow-x: hidden; word-break: break-all">　　<font style="line-height: 200%; font-size: 12pt">国家能源局</font></p><p align="right" class="TRS_PreAppend" style="overflow-x: hidden; word-break: break-all">　　<font style="line-height: 200%; font-size: 12pt">2018年2月5日</font></p><p align="right" class="TRS_PreAppend" style="overflow-x: hidden; word-break: break-all">　　&nbsp;</p><p>　　<font style="line-height: 200%"> </font></p><p align="center" style="line-height: 200%"><strong><font style="font-size: 18pt"><font style="line-height: 200%; font-size: 18pt">2018年电力安全生产工作思路 </font></font></strong></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">和重点任务安排 </strong></font></p><p style="line-height: 200%"><font style="line-height: 200%; font-size: 12pt"><strong>　　</strong></font><font style="line-height: 200%; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt"><strong>一、工作思路 </strong></font></font></p><p><font style="line-height: 200%; font-size: 12pt">　　坚持以习近平新时代中国特色社会主义思想为指导，深入贯彻落实党的十九大精神，按照党中央、国务院关于安全生产工作的决策部署，以《中共中央 国务院关于推进安全生产领域改革发展的意见》为纲领，以贯彻落实《国家发展改革委 国家能源局关于推进电力安全生产领域改革发展的实施意见》（以下简称《实施意见》）为主线，牢固树立安全发展理念，落实电力安全生产责任，全面构建安全风险分级管控和隐患排查治理双重预防机制，以技术进步和精细化管理实现电力安全生产管理手段创新，持续加大监管执法和问责力度，不断推进本质安全建设，营造良好安全文化氛围，保持电力安全生产形势持续稳定。 </font></p><p><font style="line-height: 200%; font-size: 12pt"><strong>　　二、基本目标 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　杜绝重大以上电力人身伤亡责任事故、杜绝重大以上电力安全事故、杜绝电厂垮坝漫坝事故，确保电力系统安全稳定运行和电力可靠供应，实现电力安全生产事故起数和伤亡人数进一步下降，为决胜全面建成小康社会提供坚实电力安全保障。 </font></p><p><font style="line-height: 200%; font-size: 12pt"><strong>　　三、重点任务 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）落实安全生产责任。压实企业主体责任，全面建立法定代表人和实际控制人同为安全生产第一责任人的责任体系，完善电力企业安全生产保证体系和监督体系。落实和完善监管责任，利用执法检查和“黑名单”制度等有效手段，推进企业安全生产法定责任落实。依法依规制定电力安全监管权力和责任清单，尽职尽责、失职问责。落实地方管理责任，在有条件的地区开展试点，建立联合执法机制，构建上下联动、相互支撑、无缝对接的电力安全监管体系，形成齐抓共管局面。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）加强安全生产法治建设。结合《能源法》《电力法》的制定修订工作，建立健全电力安全生产法律法规体系。修订《电力安全事故应急处置和调查处理条例》释义，进一步规范事故调查处理。按照《安全生产标准体系发展三年行动计划》，制定修订电力安全生产标准。弘扬法治精神和改革精神，建立普法工作机制，开展以《中华人民共和国安全生产法》为核心的法治宣传教育工作。根据区域和季节特点，深入开展安全生产大检查，保持安全生产高压态势。完善安全生产执法纠错和执法信息公开制度，严格落实安全生产警示通报、约谈问责、“一票否决”等制度。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（三）保障电网运行安全。加强电网安全风险管控，深入分析风险，优化运行控制，努力构建智能化主动防御体系，保证电网运行安全风险可控、在控。充分发挥并网电厂涉网安全管理联席会议作用，提升并网电厂涉网安全管理水平。加强基层供电企业安全监管，进一步提升基层供电企业本质安全水平和事故防范能力。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（四）保障网络与信息安全。研究构建关键信息基础设施安全防护体系，加强电力监控系统安全防护，推进网络安全监测预警平台建设，扎实开展网络安全审查、国产密码应用等工作。充分发挥电力行业网络与信息安全联席会议作用，加强行业交流与培训，提升网络与信息安全防护能力。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（五）保障发电运行安全。全面推进发电企业安全风险管控体系建设，编制印发《发电企业安全生产风险管控体系建设导则》和《发电企业安全风险预控管理办法》，在燃煤、燃气、水电等不同类型发电企业开展示范试点。重视发电企业液氨重大危险源改造治理，排查液氨使用范围，制定改造实施计划，从源头消除安全风险。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（六）保障水电站大坝安全。切实做好水电站大坝防汛调度、安全定期检查和信息化建设等工作，强化水电站大坝安全监测和运行安全分析，推进流域水电站安全管理。强化水电站大坝安全注册，规范行政审批程序。修订完善《水电站大坝除险加固监督管理规定》，提高水电站大坝安全水平。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（七）保障电力建设工程安全。继续开展“电力建设工程施工安全年”活动，推动电力建设工程施工安全管理标准化建设，加强企业安全文化培育，强化参建队伍管理，总结推广电力建设工程施工安全成果。深刻汲取江西丰城发电厂“11·24”特别重大事故教训，扎实开展问题整改，坚决遏制重特大事故发生。理顺工程质量监督体系，健全质量监督机构。积极推进电力建设安全生产诚信体系和监管信息平台建设。制定修订施工安全管理导则、施工安全现场督查手册，进一步规范监管执法。研究出台《电力建设工程防雷管理办法》，保障电力建设工程防雷安全。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（八）加强应急能力建设。重点开展地市级、有序开展县区级大面积停电事件应急预案编修工作，不断完善国家、省、市、县四级预案体系。加强应急管理机构、制度保障、监测预警、基地队伍、救援装备、恢复重建等应急能力建设，推进电力应急产业发展。按期高质量完成电力应急能力建设评估工作。开展省、市、县三级大面积停电事件应急演练，提高实战能力。探索坚强局部电网建设，开展“黑启动”能力专题研究，提出系统性解决方案。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（九）加强电力可靠性管理。修订《电力可靠性监督管理办法》，进一步加强电力可靠性信息统计分析，及时排查系统中存在的薄弱环节和家族性缺陷，强化可靠性管理成果和先进技术的推广应用。推进电力可靠性管理信息系统升级建设，实现可靠性信息数据的互联互通。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（十）提升科技创新能力。加大安全生产先进技术装备研发力度，统筹推进人工智能、云计算、大数据、物联网、移动互联网等技术在企业风险管控、行业技术监督和政府监管执法等领域的应用与实践。着力推动国家安全生产监管信息化工程、安全风险管控大数据平台、全国电力安全信息报送系统建设。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（十一）做好重大活动和民生保电及突发事件应对工作。做好全国“两会”以及博鳌亚洲论坛、上海合作组织峰会、中非合作论坛、首届中国国际进口博览会等重大活动保电与网络安全保卫工作。开展电力防灾减灾救灾专题研究，积极应对雨雪冰冻、暴雨台风、地震、泥石流等自然灾害，不断提升电力突发事件应对能力。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（十二）加大宣传培训和安全文化建设力度。深入宣传习近平总书记关于安全生产工作的重要思想，加强《实施意见》的宣贯与培训。组织开展好第17个全国“安全生产月”“安全生产万里行”和“安康杯”竞赛等活动。出台《2017年全国电力事故和电力安全事件汇编》，制作发电企业安全生产典型事故案例警示教育片，通过开展入眼、入耳、入脑、入心的活动，将安全文化切实转化为行动自觉。 </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div><IFRAME border=0  name=search marginWidth=0 frameSpacing=0 
+                              marginHeight=0 
+                              src="http://www.nea.gov.cn/2017/201708bottom.htm" frameBorder=0 
+                              noResize width=100% height=120 scrolling=no 
+                              vspale="0"></IFRAME>
+
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

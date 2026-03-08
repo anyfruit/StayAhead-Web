@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="133354086.13.200.0"/><meta name="pageid" content="11200.1157.0.0.1116451.0.0.0.0.0.11730.133354086"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>
+2014年4月份全国电力安全生产情况---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2014年4月份全国电力安全生产情况
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2014-05-22
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    2014年4月份，全国没有发生较大以上电力人身伤亡事故，没有发生电力安全事故，没有发生直接经济损失100万元以上的电力设备事故，没有发生电力系统水电站大坝垮坝、漫坝以及对社会造成重大影响的事件。</p>
+<p>    4月份，全国发生一般电力人身伤亡责任事故10起，死亡13人，同比事故起数增加4起，死亡增加7人。其中，电力生产人身伤亡事故7起，死亡8人，同比事故起数增加2起，死亡增加3人；电力建设人身伤亡事故3起，死亡5人，同比事故起数增加2起，死亡增加4人。</p>
+<p>    4月份，发生电力安全事件2起，同比增加2起。</p>
+<p><strong>    电力生产人身伤亡事故为：</strong></p>
+<p>    1、4月5日，哈尔滨亚源电力有限公司在山东省华能威海电厂5号机组检修作业中，作业人员更换发电机温度测点接线板时，受发电机内残留空气冲击，造成1人死亡。</p>
+<p>    2、4月8日，广西灵源电力集团有限公司作业人员在处理资源县水利电业有限公司35千伏线路接地故障时，错登另一35千伏线路带电杆塔，发生触电事故，造成1人死亡。</p>
+<p>    3、4月8日，安徽省六安市霍丘县供电公司作业人员在10千伏线路改造工作中，装设接地线时发生触电事故，造成1人死亡。</p>
+<p>    4、4月17日，重庆市长橡建筑安装工程公司作业人员在重庆市电力公司110千伏红狮变电站主控室做交流屏防火封堵工作时触电，造成1人死亡。</p>
+<p>    5、4月25日，大唐安徽虎山电厂维修部作业人员在对2号炉空预器进行清扫时，被预热器主电机靠背轮缠住，造成1人死亡。</p>
+<p>    6、4月27日，华电能源黑龙江富拉尔基热电厂作业人员在进行6号锅炉水膜除尘器清灰作业时，被水膜罐上部脱落的灰块砸中头部，造成1人死亡。</p>
+<p>    7、4月30日，山东电建三公司在华电宁夏灵武发电有限公司进行3号炉检修作业时，炉膛内升降平台架板突然坍塌，4名现场作业人员坠落，造成2人死亡，2人受伤。</p>
+<p><strong>    电力建设人身伤亡事故为：</strong></p>
+<p>    1、4月12日，浙江省二建建设集团有限公司作业人员在中电投安徽平圩电厂三期工程进行6号机组除氧煤仓间清理修补作业时，发生高坠事故，造成1人死亡。</p>
+<p>    2、4月12日，漳州市水利电力工程公司作业人员在国网福建龙岩供电公司110千伏线路立塔施工作业吊装过程中，受坠落的塔材组合片撞击，导致2人从铁塔上坠落死亡。</p>
+<p>    3、4月26日，四川省岳池县石垭建安总公司施工人员在宁夏电力公司330千伏线路跨国道现场施工时，不慎碰触10千伏带电线路，造成2人死亡。</p>
+<p>    一起境外较大电力建设人身伤亡事故为：</p>
+<p>    北京时间4月2日，中国能源建设集团有限公司所属葛洲坝集团第二工程有限公司在厄瓜多尔索普拉多拉水电站项目施工过程中，外协单位湖北丹江口市王大沟龙祥劳务队4名爆破工在竖井装设炸药时，突然发生爆炸，造成4人（全部为中国籍）死亡。</p>
+<p><strong>    电力安全事件为：</strong></p>
+<p>    1、4月21日17时49分、19时46分，云南电网公司迪庆供电局220千伏建香I、Ⅱ回线、500千伏建太甲线因山火先后跳闸，造成500千伏建塘变电站失压。事件未影响对外供电。</p>
+<p>    2、4月22日3时33分，因海万Ⅱ线计划检修，海万Ⅰ线跳闸，造成京能集团控股的内蒙古岱海电厂全停，损失发电出力134万千瓦。初判原因为线路断路器内部故障。事件未影响对外供电。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

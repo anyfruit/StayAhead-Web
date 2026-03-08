@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局发布《2015年110kV及以上在建电网工程执行承装（修、试）电力设施许可制度情况专项监管报告》</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局发布《2015年110kV及以上在建电网工程执行承装（修、试）电力设施许可制度情况专项监管报告》 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2016-00244 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2016-04-07 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><font style="font-size: 12pt; line-height: 200%"><p align="center"><font style="line-height: 200%"><font style="font-size: 18pt; line-height: 200%"><strong style="font-size: 18pt">2015年110kV及以上在建电网工程 </strong></font></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong style="font-size: 18pt">执行承装（修、试）电力设施许可制度情况</strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong style="font-size: 18pt">专项监管报告 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　</font><font style="line-height: 200%"><font style="font-size: 12pt; line-height: 200%">为进一步加强电力市场准入监管，规范电力市场秩序，依据《电力供应与使用条例》、《电力监管条例》、《承装（修、试）电力设施许可证管理办法》等法规以及国家能源局总体工作部署，2015年6月至11月，国家能源局在全国范围内开展了110kV及以上在建电网工程执行承装（修、试）电力设施许可制度情况专项监管工作（以下简称“专项监管工作）。根据专项监管情况，形成本报告。 </font></font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　一、专项监管工作开展情况 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　2015年6月，国家能源局印发了《国家能源局关于印发2015年燃煤发电机组执行电力业务许可制度情况等两项专项监管工作方案的通知》（国能资质〔2015〕215号），部署启动专项监管工作，主要监管内容包括电网企业以及电力工程施工企业是否落实承装（修、试）电力设施许可管理制度，以及施工过程中是否存在转包或违法分包等问题，并将在建电网工程市场向各类承装（修、试）电力设施企业公平开放的情况列入本次专项监管重点工作。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　为进一步确保专项监管工作取得实效，国家能源局电力业务资质管理中心于2015年7月以国家能源局综合司文向各派出机构印发了《国家能源局综合司关于做好2015年110kV及以上在建电网工程执行承装（修、试）电力设施许可制度情况专项监管有关工作事项的通知》（国能综资质〔2015〕370号），对专项监管工作有关重点事项提出了具体要求。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　经统计，本次专项监管工作共涉及全国110kV及以上在建电网工程项目约3590个，相关电网企业以及参建承装（修、试）电力设施企业（以下简称“承装（修、试）企业”）约723家。国家能源局各派出机构（以下简称“监管机构”）对其中约566个在建工程项目进行了现场检查，抽查率达到了约15.9%，其中发现存在问题的工程项目181个，约占抽查在建工程项目数的32%。大部分受检企业在检查过程中能够按照监管机构的要求认真开展自查自纠工作，及时报送相关材料，如实汇报执行许可管理制度的情况，并积极配合监管机构开展现场检查相关工作。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　二、专项监管中发现的主要问题 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　从本次专项监管工作总体情况来看，随着承装（修、试）电力设施许可管理制度常态化监管的持续深入开展，多数电网企业及承装（修、试）企业能够落实许可管理制度有关要求，但仍发现部分企业或个人存在违反有关许可管理制度的行为，主要包括： </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（一）电网企业存在的问题 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　1.少数电网企业未按要求进行工程项目备案 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　国网湖北省电力公司、国网福建省电力公司经济技术研究院等企业（单位）未按规定要求，将依法取得审批或核准的电网建设工程项目向当地监管机构备案。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><strong>　　专栏 1 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　电网企业未进行工程项目备案 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■襄阳卧龙500kV变电站工程、樊城-白河Ⅰ、Ⅱ回π进卧龙变电站500kV线路工程等3项湖北省550kV在建电网工程项目，其业主单位国网湖北省电力公司未按规定向国家能源局华中监管局进行工程备案。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■以国网福建省电力公司经济技术研究院为业主单位的500kV漳南（东林）变电站工程、500kV漳州东林输电线路工程；以国网福建省电力公司福州供电公司为业主单位的220kV洋中变二期扩建工程；以国网福建省电力公司南平供电公司为业主单位的110kV信义光伏电站-岩下线路工程等7项福建省在建电网工程项目，未按规定向国家能源局福建监管办进行工程备案。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　2.少数电网工程在招投标环节存在许可证审查把关不严问题 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　监管机构在现场检查过程中发现少数电网工程项目在招投标环节，对投标施工企业持有的承装（修、试）电力设施许可证审查把关不严。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><strong>　　专栏 2 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　电网工程在招投标环节存在资质审查把关不严问题 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■国网江西省电力公司所属电力物资公司作为江西省在建电网工程项目招标代理机构，对投标施工企业许可资质审查不严格，致使南昌通源实业总公司使用已过有效期的许可证中标江西凤凰山220kV变电站110kV配套送出工程。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　（二）承装（修、试）企业存在的问题 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　1.少数施工企业无证从事承装（修、试）电力设施活动 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　云南晋瑞建设工程有限公司等 2家施工企业（名单见附表1）未取得许可证，违规从事承装（修、试）电力设施活动。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><strong>　　专栏 3 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　无证从事承装（修、试）电力设施活动 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■云南晋瑞建设工程有限公司未取得承装（修、试）电力设施许可证，在云南±500kV富宁换流站工程中以劳务分包的名义实际承担了电气一次设备安装工作。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■天水博实建筑工程有限公司未取得承装（修、试）电力设施许可证，在甘肃110kV兰渝电气化铁路供电工程（陇南段）阶州送变电工程项目中承揽了全站照明接地电气施工安装工作。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　2.个别施工企业伪造、涂改许可证从事承装（修、试）电力设施活动 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　本次专项监管中发现安徽鼎浩机电设备安装工程有限公司等3家施工企业（名单见附表2）伪造、涂改承装（修、试）电力设施许可证承揽工程。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　<font face="楷体,楷体_GB2312">专栏 4 </font></strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　个别施工企业伪造、涂改承装（修、试）电力设施许可证 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■安徽鼎浩机电设备安装工程有限公司伪造承装（修、试）电力设施许可证（承装类五级、承修类五级），承揽了220kV国蒋2723线路隐患点改造项目等工程。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■监管机构在检查山西省忻州市电力建设公司合格分包商备案资料过程中发现，山西盛悦电力工程有限公司在备案中显示其持有承装类二级、承修类三级承装（修、试）电力设施许可证。后经核实，该企业未申领过承装（修、试）电力设施许可证，系伪造许可资质。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■四川省广安江泓输变电有限公司将其原持有的承装类四级、承修类四级许可证资质等级涂改为承装类三级、承修类三级，以此承揽220kV茂道吐-额莫勒66kV开关站组塔架线工程。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　3.少数承装（修、试）企业超越许可范围承揽工程 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　湖南省南方电力建设有限公司等4家承装（修、试）企业（名单见附表3）超越许可证等级或类别承揽工程。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　<font face="楷体,楷体_GB2312">专栏5 </font></strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　承装（修、试）企业超越许可证等级或类别承揽工程 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■湖南省南方电力建设有限公司（承装类二级、承修类二级）不具备承试类资质，其于2015年4月从事了广东省220kV韶关电厂“上大压小”接入系统工程（韶关段）保护调试等试验活动。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■常州万源电力建设有限公司（承装类四级、承修类四级、承试类四级）不具备从事35kV以上电压等级承装（修、试）电力设施活动资质条件，实际从事了江苏恒立液压有限公司110kV变电所进线工程项目电缆敷设活动；武进建工集团有限公司（承装类五级）不具备从事10kV以上电压等级承装（修、试）电力设施活动资质条件，实际从事了220kV卞墅变110kV富德间隔扩建工程电缆敷设活动。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■甘肃凯盛电力工程有限公司（承装类四级、承修类四级、承试类四级）不具备从事35kV以上电压等级承装（修、试）电力设施活动资质条件，其从事了110 千伏兰渝电气化铁路供电工程（陇南段）哈达铺牵引变、桔柑牵引变供电工程项目施工活动。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　4.少数承装（修、试）企业涉嫌出租出借许可证承揽工程 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　四川省华蓥市南方送变电有限公司等少数承装（修、试）企业向其他企业（组织）、个人出租、出借许可证（名单见附表4）承揽工程。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　专栏 6 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　<font face="楷体,楷体_GB2312">　承装（修、试）企业涉嫌出租、出借许可证 </font></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■四川省华蓥市南方送变电有限公司与巨某某签订内部承包合同，授权其与山西送变电工程公司联系送变电线路工程施工分包业务。根据该合同，四川省华蓥市南方送变电有限公司向巨某某提供承接工程所需许可资质等相关法律要件，巨某某则向该公司缴纳管理费。四川省华蓥市南方送变电有限公司此行为涉嫌出租、出借许可证。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■湘潭水利电力开发有限公司将其资质出借给王某某，从事220kV锦苏、复奉线杆塔架线等工程；湖南湘江电力建设集团有限公司将其资质出借给许某某，从事220kV漆望、蒙楚线杆塔架线等工程。相关施工人员均由王某某、许某某自聘，设备由其二人自购，工程项目款由其二人自收自支，每年按固定金额或工程款一定比例向上述两家企业缴纳管理费。湘潭水利电力开发有限公司、湖南湘江电力建设集团有限公司涉嫌出租、出借许可证。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■四川省岳池县石垭建安总公司以签订授权委托书的形式，由其送变电工程七处项目经理承接了云南110kV七0七变电站至石鼓坡变电站送变电线路工程。送变电工程七处仅有6人与总公司签订劳动合同，其余人员均系临时用工，施工高峰期现场总计有100多人参与杆塔组立、放紧线作业。业主方将合同款支付至四川省岳池县石垭建安总公司银行基本户，总公司扣留款项的1%～3%后，将其余款项转付至送变电工程七处账户。四川省岳池县石垭建安总公司在上述项目中收取管理费，涉嫌出租、出借许可证。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　5.部分承装（修、试）企业在分包环节存在违规行为 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　福建省送变电工程有限公司、湖州新伦送变电工程有限公司等6家承装（修、试）企业（名单见附表5）在施工分包环节存在违反许可监督管理制度的违规行为。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　<font face="楷体,楷体_GB2312">专栏 7 </font></strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　承装（修、试）企业以劳务分包名义实施主体工程专业分包 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■湖州新伦送变电工程有限公司将“110KV温塘变二期扩建工程”电气安装业务劳务分包给安徽国通电力建设有限公司。在劳务分包招标文件中明确“不包括甲供材料、设备采购、生产准备中的工器具、生产职工培训等”。但在投标文件技术评分表的“施工主要机械安排”栏目中，对投标单位拟配备的施工及试验设备进行了评分，且中标劳务分包单位提供的投标预算报价中包括了材料费及机械使用费。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■福建省送变电工程有限公司将其承揽的220kV南源-武夷山东牵引变线路工程劳务分包给湖南湘江电力建设集团有限公司，但其签订的劳务分包合同内附施工安全协议，且合同中规定的部分乙方责任内容已超过劳务分包作业范畴。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■湖南岳阳湘岳电力建设有限公司分包给湖南华邦建设有限公司的“石伏山-君山110KV线路工程施工劳务分包合同（二标段）”中，“工程量清单报价单”所列各项均显示为组塔、架线等相关主体工程施工项目内容，且详细列明了各主体施工项目的费用组成。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><strong>　　专栏 8 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　承装（修、试）企业涉嫌将施工项目违规分包给单位或个人 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■通辽市光远电力安装有限责任公司将其承揽的66kV沙日花输变电工程、66kV幸福输变电工程、66kV平安输变电工程和通辽库伦先进66kv输变电工程主体施工项目分包给开鲁光泰电力有限公司等企业；黑龙江省送变电工程公司将其承揽的吉林通榆风电场500kV送出工程包9（姜家～敖力布告公社大友村）工程、华能伊春热电厂-伊春变220kV线路工程的主体施工项目分包河南金信电力集团有限公司等企业。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■云南银塔电力建设有限公司承接的220kV锦屏（丘北）输变电工程变电部分，现场具体施工由阮某某负责组织实施，施工人员均未签署用工协议，也未能提供用工合同，不能证明其属于云南银塔电力建设有限公司聘用员工。云南银塔电力建设有限公司涉嫌将该项工程主体施工项目违规分包给个人。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　6.部分承装（修、试）企业未认真执行跨区作业报告制度 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　根据《承装（修、试）电力设施许可证管理办法》有关规定，承装（修、试）企业应向施工项目所在地的监管机构进行跨区作业报告。但在本次专项监管中，发现江西省送变电建设公司、吉林省送变电工程公司、上海电力建设有限责任公司等29家承装（修、试）企业（名单见附表6）未按规定做好此项工作。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><strong>　　专栏 9 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　部分承装（修、试）企业未进行跨区作业报告 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■江西省送变电建设公司、吉林省送变电工程公司、河南省盛发电力工程有限公司等承装（修、试）企业在福建省从事电力施工活动，未按规定向施工所在地监管机构进行跨区作业报告。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■河北省电力建设第二工程公司、广西恒都输变电工程有限公司、上海电力建设有限责任公司、广西兆泰送变电工程集团有限公司等承装（修、试）企业在云南省从事电力施工活动，未按规定向施工所在地监管机构进行跨区作业报告。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　7.个别施工企业持过期许可证从事承装（修、试）电力设施活动 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　<font face="楷体,楷体_GB2312">　专栏 10 </font></strong></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　个别施工企业持过期许可证从事承装（修、试）电力设施活动 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■承德市兴平电力承装有限公司持有的承装（修、试）电力设施许可证截止有效期为2015年7月26日。该企业在签订两项线路工程劳务分包协议时许可证有效，但未按规定时间申请办理许可证有效期延续，且在许可证失效后仍在施工。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■重庆鼎兴电力工程有限公司持有的承装（修、试）电力设施许可证截止有效期为2014年6月17日。该企业直至2014年8月28日才提交延期申请材料，并且在许可证已过有效期的情况下继续承接电力建设工程。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　三、市场开放度调查情况 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　为进一步发挥许可证在规范市场许可准入方面的功效，维护和促进各类市场主体间的公平竞争，本次专项监管工作特别针对在建电网工程项目在招投标环节公平开放情况进行了调查分析。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　从本次专项监管工作所覆盖的全国29个省（区、市）总体情况来看，国家电网公司经营区域内的24个省（区、市）在建电网工程项目，电网企业所属或与其具有关联性的承装（修、试）企业（以下简称“关联企业”）整体中标率约为92.4%（具体数据详见附表7）；南方电网公司经营区域内的5个省（区）在建电网工程项目，关联企业整体中标率约为67.7%（具体数据详见附表8）。内蒙古电力公司负责经营的内蒙古（西部）地区，在建电网工程项目关联企业整体中标率约为39%。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　从各电压等级在建电网工程项目中标情况来看，2015年110kV及以上在建电网工程项目关联企业整体中标率超过了85%。其中，500（含330）kV及以上电压等级在建电网工程项目几乎全部由关联企业承揽，其整体中标率达到93%左右；220kV及以下电压等级在建电网工程大部分由项目所在地的关联企业中标，整体中标率接近80%。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　综上所述，目前110kV及以上在建电网工程项目在施工发包环节虽已基本面向社会开放，在资质等级、工程业绩、经营水平、施工人员等方面符合招标条件要求的各类所有制形式承装（修、试）企业均可参与投标，但中标单位仍以关联企业为主。电网企业系统外的承装（修、试）企业整体中标率相对较低，而其中绝大部分参与投标的系统外民营承装（修、试）企业很难在工程发包环节中标，普遍以专业或劳务分包的形式参与一线施工活动。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　<font face="楷体,楷体_GB2312">　专栏 11 </font></font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　在建电网工程项目由系统关联企业中标比率较高 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■山东省2015年在建的110kV及以上在建电网工程共计205项，其中，除潍坊安丘双丰110千伏输变电工程等3个新建项目外，其余在建电网工程的中标建设单位均为关联企业，总体中标率高达98.5%。 </font></p><p><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">　　■广东电网公司2015年在建的110kV及以上在建电网工程共计233项，其中约85%的项目由其关联施工企业中标；系统外承装（修、试）企业中标工程的数量仅占在建电网工程总量的15%左右。 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　四、监管意见 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　（一）对上述各类违反许可管理制度的问题，国家能源局监管机构已根据有关规定对相关问题企业下达了责令整改通知书，要求其限期完成整改工作；对其中需要予以行政处罚的，将按规定程序予以处理；无证以及伪造许可证施工企业将被列入2016年承装（修、试）企业黑名单，禁止其从事承装（修、试）电力设施活动。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（二）电网企业要进一步规范执行承装（修、试）电力设施许可制度。一是在各项工程建设管理制度中严格落实许可管理制度要求，明确将许可证作为承装（修、试）电力设施业务的必要审核条件，并按要求做好新建工程项目的备案工作；二是着重加强对工程分包环节以及分包商队伍的管理，不得允许无证或者超越许可证许可范围的企业或个人承担电网施工建设活动；三是加强对所属施工企业的监督管理，坚决杜绝转包、违法分包等违规行为；四是采取有效措施推进电力工程建设市场的公平开放，进一步打破市场壁垒，保障符合条件的各类市场主体平等参与电网工程建设市场竞争。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（三）承装（修、试）电力设施企业要进一步严格遵守承装（修、试）电力设施许可制度。一是必须依法取得许可证并在许可资质范围内开展经营活动；二是在承揽电力工程活动中，严禁涂改、伪造许可证（含复印件），严禁出租、出借及挂靠、借用许可证违法从事承装（修、试）电力设施活动；三是在日常生产经营活动中自觉接受监管机构的监管，跨区从事承装（修、试）电力设施活动的，应按照规定向工程所在地的监管机构报告；设立从事承装（修、试）业务分公司的，应按要求及时向监管机构备案；四是进一步加强对工程施工现场活动的管理力度，不得以任何形式转包或违法分包工程。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　</font><font style="line-height: 200%"><font style="font-size: 12pt; line-height: 200%">附表1：无证施工企业名单 </font></font></p><p><font style="font-size: 12pt; line-height: 200%">　　附表2：伪造、涂改许可证施工企业名单 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　附表3：超越许可证等级、类别违规施工企业名单 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　附表4：涉嫌出租、出借许可证企业名单 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　附表5：涉嫌违规分包企业名单 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　附表6：未进行跨区作业报告的企业名单 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　附表7：国家电网公司经营区域在建工程关联企业中标率统计 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　附表8：南方电网公司经营区域在建工程关联企业中标率统计</font></p></font><p><font style="line-height: 200%"><font style="font-size: 12pt">　　<font style="font-size: 12pt; line-height: 200%">　　</font></font></font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+<li id="id_appendix1"><a href="./P020160425369764486615.doc">附表1-8</a></li>
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

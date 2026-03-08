@@ -1,0 +1,262 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局综合司关于做好2017年电力迎峰度冬工作的通知</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局综合司关于做好2017年电力迎峰度冬工作的通知 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2017-00322 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2017-11-17 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p>　　</p><p align="center">　　<img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" complete="complete" alt="" src="./W020171127565445480691.png" OLDSRC="W020171127565445480691.png" /></p><p align="right">　　<font style="line-height: 200%; font-size: 12pt">国能综通安全〔2017〕106号 </font></p><p align="center"><font style="line-height: 200%; font-size: 12pt">　　<font style="font-size: 18pt"><strong>国家能源局综合司关于做好2017年 </strong></font></font></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong>　　电力迎峰度冬工作的通知 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">各省（自治区、直辖市）、新疆生产建设兵团发展改革委（能源局）、经信委（工信委），各派出能源监管机构，全国电力安委会企业成员单位，各有关电力企业： </font></p><p><font style="line-height: 200%; font-size: 12pt">　　随着天气逐渐转冷，电力系统将陆续进入冬季大负荷时期，根据《国务院安委会办公室关于切实做好岁末年初安全生产工作的通知》（安委办明电〔2017〕18号）要求，为进一步加强迎峰度冬期间电力安全生产工作，确保冬季电力系统安全稳定运行和电力（热力）可靠供应，现提出以下要求。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>一、提高认识，加强迎峰度冬组织领导 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　电力安全事关人民群众的生产生活，做好电力迎峰度冬工作是落实党的十九大精神的具体举措，是全面建设社会主义现代化国家的重要保证。各单位要以习近平新时代中国特色社会主义思想为指导，牢固树立安全发展理念，切实提高对冬季电力安全生产工作重要性的认识，克服麻痹思想，认真分析本地区、本单位迎峰度冬所面临的形势和问题，加强组织领导，对电力迎峰度冬工作进行专题研究部署，层层落实责任，做到任务明确、责任到人，保证电力、热力可靠供应。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>二、强化整改，消除迎峰度冬安全隐患 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　各单位要结合冬季气候和电力（热力）生产特点，深入开展安全专项整治，以防范人身事故、电力安全事故（事件）为重点，全面排查思想认识是否到位、制度措施是否完善、设备设施是否可靠、现场措施是否落实、物资储备是否充足、人员行为是否规范等内容，确保检查不留死角、不走过场。要牢固树立隐患就是事故的观念，强化问题整改，对检查发现的隐患要立查立改，不能立即整改的，要制定措施、限期整改、挂牌督办、跟踪落实，确保检查取得实效，消除迎峰度冬安全隐患。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　各单位要进一步强化红线意识，深刻吸取江西丰城“11.24”、印度国家热电公司“11.01”等人身事故教训，针对电力建设施工、配网农网改造、外包工程、燃煤电厂输煤及制粉系统作业等人身伤亡事故多发领域，加强工程建设、外包队伍、有限空间、机炉外管防磨防爆、重大危险源的安全管理，有效防范电力人身伤亡事故，坚决遏制重特大事故。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>三、落实措施，确保电力系统安全稳定 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　电网企业要加强迎峰度冬期间负荷预测工作，统筹考虑电力、热力供应问题，做好电力平衡和运行方式安排，针对存在可再生能源消纳困难、电网调峰缺口大、特高压或铁路建设致使供电可靠性下降、检修改造集中、热电厂单机供热等问题的地区，要进一步优化运行方式，充分发挥跨区、跨省电力支援能力，最大限度满足社会用电、用热需求。要加强重要输变电设备的运行监测巡视和安全保卫工作，及时发现和解决异常情况，防止因线路覆冰、闪络、外力破坏等情况引发的电力安全事故（事件），确保电力系统安全稳定运行。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　发电企业要做好设备的检修和运行维护工作，提高发电机组设备运行可靠性。要切实做好室外设备防寒防冻工作，吸取近年来由于气温骤降造成热控保护误动机组跳闸事故教训，提前做好重要热控保护仪表、动力气源等设备的防冻措施。燃煤电厂要积极与煤炭、运输企业衔接，做好煤炭储备工作，保持煤炭合理库存，防止由于天气或运输影响造成煤炭紧张而影响机组出力或供热。燃气电厂要加强与天然气公司衔接，积极落实冬季天然气资源，保证发电和供热需要。燃料供应紧张地区，政府相关部门要加大协调力度，确保供热电厂的燃料供应。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>四、完善预案，有效应对电力突发应急事件 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　各单位要结合本单位安全生产薄弱环节以及冬季雨雪冰冻等恶劣天气特点，完善各类电力应急预案，有针对性地组织开展演练，建立应急抢险队伍，备足应急抢险物资，提高应对突发应急事件能力。要加强值班值守，一旦发生电力突发应急事件，要按照有关规定立即报告，同时及时启动预案，快速响应、果断处置，防止事态扩大；要加强与当地政府的沟通协调，形成应急联动机制，及时处置影响人民生活和社会稳定的电力（热力）突发事件，避免造成重大社会影响事件的发生。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>五、协调配合，加强电力安全监管 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　国家能源局各派出能源监管机构与地方政府电力管理等有关部门要强化协同监管，形成工作合力。加大指导协调和监督检查工作力度，强化企业主体责任，对隐患排查不彻底、问题整改不到位、安全措施不落实、安全生产管理混乱的企业，依法依规追究相应责任，保障迎峰度冬期间电力系统安全稳定运行和电力（热力）可靠供应。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　</font></p><p><font style="line-height: 200%; font-size: 12pt">　　</font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　国家能源局综合司 </font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　2017年11月17日 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（主动公开） </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div><IFRAME border=0  name=search marginWidth=0 frameSpacing=0 
+                              marginHeight=0 
+                              src="http://www.nea.gov.cn/2017/201708bottom.htm" frameBorder=0 
+                              noResize width=100% height=120 scrolling=no 
+                              vspale="0"></IFRAME>
+
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

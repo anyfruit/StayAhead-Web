@@ -1,0 +1,213 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="135257607.11.1002.0"/><meta name="pageid" content="11200.1157.0.0.1116451.0.0.0.0.0.11247.135257607"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>
+解读“互联网+”智慧能源之七：让需求互联 让能效提升---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+解读“互联网+”智慧能源之七：让需求互联 让能效提升
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2016-04-07
+</span>
+<span class="author">
+来源：中国电力报
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center" align="center"><strong>让需求互联 让能效提升</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong> ——访中国能源网首席信息官韩晓平</strong></p>
+<p>    <strong>中国电力报</strong>：请您谈谈对《关于推进“互联网+”智慧能源发展的指导意见》的理解？</p>
+<p>    <strong>韩晓平</strong>：“互联网+”智慧能源的本质是以互联网思维来推动能源发展，它强调的是需求的互联，是一种人人参与、人人尽力、人人享有的发展理念。而智慧能源是充分调动每个人的主观能动性，综合采用多种方式提高能源利用效率，让家家户户都参与到这场能源革命中来，有智的出智、有钱的出钱、有力的出力，使能源能够成为每个家庭的一份未来投资，成为大家建设生态文明的通道。改革以问题为导向，这份文件是一把解决问题的钥匙。</p>
+<p>    <strong>中国电力报</strong>：在能源领域，国企的资金较为雄厚，是否更便于进行设备的智能化改造？</p>
+<p>    <strong>韩晓平</strong>：创新就是对传统认知、习惯和既得利益的挑战。受体制等因素影响，国有企业资金利用效率相对不高、员工创新动力较为欠缺。如果单一依赖国企创新，创新能力提升就会受到很大影响。因此，在这场能源革命之中，国企应更多承担兜底功能。</p>
+<p>    同时，国家应该鼓励更多人借鉴互联网创新的一系列成功经验，在能源这一新平台上积极探索更多的新技术、新模式和新业态，把“创新、协调、绿色、开放、共享”五大发展理念落实下去。当然，如果通过改革后国企也能具备一定的创新能力，那么国企确实会拥有一定优势，但这一过程会相当漫长，需要不断努力。中国电力报：这份文件的推出，是否会促进民企创新精神、创新能力的爆发？韩晓平：能够爆发是好事儿！马云曾说，“不是每一次工业或技术革命改变了世界，是技术背后的梦想改变了世界；不是单个人的梦想推动世界改变，而是一群人、无数人的梦想，以及背后一整套的技术基础、制度安排推动世界改变”。我国推行产业革命、行业竞争的目的并不是指定让谁取代或是压倒谁，而是为了推动整个社会生产力的进步。无论是民企还是国企，在经济发展中都应一视同仁。谁的创新精神、创新能力更强，就支持谁。</p>
+<p>    <strong>中国电力报</strong>：目前，我国用户自建分布式能源的发展水平与国外相比仍有较大差距。在您看来，这主要是什么原因？</p>
+<p>    <strong>韩晓平</strong>：这一现象的产生包含了很多因素，比如用户本身的认知问题、用户的装机条件、自建分布式能源的审批流程等等，并网问题是其中的一项重要因素。申请并网的流程十分复杂，要申请补贴、要接入电网、要取得邻里和物业的认可，有时候忙了一圈可能最后依然无法通过，现有的生态体系其实并不适宜行业的发展。在美国，只要你有愿望安装分布式能源，就马上有人为你办好一切。电网企业也会积极协助，因为这将直接影响州议会对电网企业的业绩评价，甚至影响员工们的工资收入。</p>
+<p>    我们也必须要营造一个氛围。正如文件中所说，要“构建能源互联网的开放共享体系”。建议国资委改变对电网企业的绩效考评办法，将企业经营业绩、工资奖金直接与可再生能源和清洁能源的接入比例、分布式能源的发展进度挂钩，不要再盲目强调“做大做强”，以让他们更好地服务于我国经济的可持续发展，更好地贯彻落实五大发展理念。正如习近平总书记所要求的“对不适应、不适合甚至违背新发展理念的认识要立即调整，对不适应、不适合甚至违背新发展理念的行为要坚决纠正，对不适应、不适合甚至违背新发展理念的做法要彻底摒弃”。中国电力报：怎样才能营造更适宜行业发展的环境？韩晓平：2014年，在中央财经领导小组第六次会议上，习近平总书记强调积极推动我国能源生产和消费革命，并将能源消费革命列在首位。这一文件的本身为行业的发展营造了一种非常有利的氛围。</p>
+<p>    过去，政府文件要以国有企业为抓手，靠央企国企进行推动。这一次，三部委改变了方式，利用互联网思维营造出一个新的生态环境，让市场、让需求侧、让人民群众参与、尽力和共享。通过政策推动、市场监管和贯彻五大发展理念，政府将成为环境的营造者，并通过示范试点等来鼓励那些尝试创新的人。同时，针对已经出台的示范政策，相关部门也应陆续出台一些相关的辅助政策。以前，为促进节能服务、需求侧管理、分布式能源的发展，多个相关行业都公布了相应的支持措施。现在，就需要把这些政策重新整合，打造出互相呼应的完整政策体系。</p>
+<p>    同时，我们也要注意，除了期盼政府出台补贴政策，企业自行降低能耗、提高能源使用效率也非常重要。中石化原董事长傅成玉曾提出一项 “能效倍增计划”，即整个中石化在现有产能规模条件下的能耗可以降低50%，这绝不是空穴来风。</p>
+<p>    与国际先进企业进行对标后，可以很明显地发现我国企业的效率普遍偏低，美国的单位GDP能耗仅为我国的46%，欧盟仅为我国的30%，而韩国也仅为我国的68%。因此，我国在节能增效方面拥有巨大潜力，提高能源利用效率对于我国整个经济的发展具有重要意义，而“互联网+”智慧能源就是要从根本上缩短这一差距。</p>
+<p>    千里之行，始于足下。我们要先从基础做起、从身边做起，再根据需求进行中级互联向上发展，逐渐形成新的发展模式和发展业态，营造百花齐放的创新格局。</p>
+<p>    站在“十三五”开局的重要节点，只有对我国能源结构进行不断优化，才能为我国能源产业的可持续发展奠定基础，促进我国经济跨入新的时代。</p>
+<p>  </p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="132953315.13.1002.0"/><meta name="pageid" content="11200.1157.0.0.1116451.0.0.0.0.0.11251.132953315"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+2012年全国淘汰落后产能目标任务完成情况---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2012年全国淘汰落后产能目标任务完成情况
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2013-12-09
+</span>
+<span class="author">
+来源：工业和信息化部网站
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>中华人民共和国工业和信息化部</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>国　家　能　源　局</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>公　告</strong></p>
+<p style="TEXT-ALIGN: center" align="center">2013年 第57号</p>
+<p>    根据《国务院关于进一步加强淘汰落后产能工作的通知》（国发〔2010〕7号）、《关于印发淘汰落后产能工作考核实施方案的通知》（工信部联产业〔2011〕46号），淘汰落后产能工作部际协调小组对各省（区、市）及新疆生产建设兵团2012年淘汰落后产能工作进行了考核，现将目标任务完成情况予以公告，欢迎社会各界予以监督。</p>
+<p>    2012年电力、煤炭、炼铁、炼钢等21个行业均完成了淘汰落后产能目标任务（见附件1）。全国共淘汰电力落后产能551.2万千瓦、煤炭4355万吨、炼铁1078万吨、炼钢937万吨、焦炭2493万吨、铁合金326万吨、电石132万吨、电解铝27万吨、铜（含再生铜）冶炼75.8万吨、铅（含再生铅）冶炼134万吨、锌（含再生锌）冶炼32.9万吨、水泥（熟料及粉磨能力）25829万吨、平板玻璃5856万重量箱、造纸1057万吨、酒精73.5万吨、味精14.3万吨、柠檬酸7万吨、制革1185万标张、印染325809万米、化纤25.7万吨、铅蓄电池（极板及组装）2971万千伏安时。</p>
+<p>    湖南省铅蓄电池行业、陕西省电力行业未完成2012年淘汰任务，其余地区均完成或超额完成年度任务。山西、辽宁、吉林、安徽、湖南、广东、海南、四川、重庆、贵州、云南、陕西等12省（市）及新疆生产建设兵团的42家企业，由于涉及职工安置、资产抵押、债权债务纠纷等问题，落后产能主体设备虽已关停，但尚未按要求彻底拆除（见附件2）。</p>
+<p>    按照《淘汰落后产能工作考核实施方案》要求，湖南、陕西两省人民政府，应在本公告发布后一个月内向工业和信息化部、能源局书面提出整改措施，限期整改。整改措施落实到位前，发展改革委、工业和信息化部、环境保护部、能源局等部门，严格控制国家安排的投资项目，对该地区未完成任务的行业，除涉及民生外，暂停项目审批。有关地方人民政府要加强对已关停但未彻底拆除落后设备企业的监管，制订工作方案，明确责任，确保不得恢复生产，直至彻底拆除。</p>
+<p></p>
+<p>    附件：1.2012年全国淘汰落后产能目标任务完成情况</p>
+<p>    2.2012年未彻底拆除落后产能设备的企业名单</p>
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: right" align="right">    工业和信息化部 国家能源局</p>
+<p style="TEXT-ALIGN: right" align="right">    2013年11月21日</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310653662.13.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.1310653662"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="实施清单管理 夯实制度基础---《能源行业市场主体信用数据清单（2022年版）》和《能源行业市场主体信用行为清单（2022年版）》内容解读" />
+<meta name="PubDate" content="2022-08-18 17:50:25" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+实施清单管理 夯实制度基础---《能源行业市场主体信用数据清单（2022年版）》和《能源行业市场主体信用行为清单（2022年版）》内容解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+实施清单管理 夯实制度基础---《能源行业市场主体信用数据清单（2022年版）》和《能源行业市场主体信用行为清单（2022年版）》内容解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2022-08-18
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　为推进能源行业信用体系建设高质量发展，2022年7月16日，国家能源局严格对照《全国公共信用信息基础目录（2021年版）》和《全国失信惩戒措施基础清单（2021年版）》，坚持最小必要、清单管理原则，全面修订完善信用数据清单和行为清单，印发实施<a href="http://zfxxgk.nea.gov.cn/2022-07/16/c_1310653640.htm" target="_blank"><font color="blue">《能源行业市场主体信用数据清单（2022年版）》和《能源行业市场主体信用行为清单（2022年版）》</font></a>，以实际行动践行良法善治精神，为积极探索构建以信用为基础的新型能源监管机制夯实制度基石。</p>
+<p>　　一、修订背景</p>
+<p>　　适应国家社会信用体系建设新需要。当前，社会信用体系建设步入新发展阶段。2019年以来，《国务院办公厅关于加快推进社会信用体系建设 构建以信用为基础的新型监管机制的指导意见》《国务院办公厅关于进一步完善失信约束制度 构建诚信建设长效机制的指导意见》等文件相继印发，能源行业信用体系建设亟需从制度建设、工作程序和具体措施等方面进一步落实国家社会信用体系建设新要求。</p>
+<p>　　适应相关法律法规调整后的新变化。近年来，《行政处罚法》《安全生产法》等法律法规相继修订后，2018年版两个清单需要及时对标上位法规政策调整相关内容，强化落实依法行政的要求，进一步适应相关法律法规调整后的新变化。</p>
+<p>　　适应服务能源监督管理工作的新需要。近两年来，国家能源局正在深化推进构建以信用为基础的新型监管机制，实施两个清单是加强事中事后信用监管的核心和基础，有助于我局相关部门和单位及时掌握市场主体的信用状况，有利于推进信用分级分类监管，为营造诚实守信的良好营商环境提供制度支撑。</p>
+<p>　　二、主要内容</p>
+<p>　　两个清单修订过程中，对标《全国公共信用信息基础目录（2021年版）》《全国失信惩戒措施基础清单（2021年版）》等规范标准，立足国家能源局权责事项，广泛征求并吸收有关单位和社会公众意见，较之2018版清单内容做了大量精简和优化。</p>
+<p>　　1. 2022年版《数据清单》主要内容。《数据清单》作为规范能源行业市场主体公共信用信息归集和共享的指引，包括正文和附件两部分。正文包括信源单位、主体类别、信息类别、信息项名称、数据项名称、公开属性、共享范围等7方面内容。涉及国家能源局相关业务司，各派出机构，相关直属事业单位；主体类别2类，包括法人、自然人；信息类别3类，包括基本信息、优良信息和不良信息；信息项33项（法人22项、自然人11项），根据行政审批/许可、行政处罚、行政监督检查、行政裁决、行政奖励、企业/自然人基本信息等信息类别，规定了数据项、公开属性和共享范围的具体内容。附件说明包括编制依据、主要内容释义、数据填写要求以及信源单位确认信息等内容。</p>
+<p>　　《数据清单》还在实践中先行一步，积极响应国家建立健全信用承诺制度、在更大范围推广和使用信用承诺的有关精神，新增“信用承诺及其未履行情况信息（法人、自然人）”2项信息项，结合国家能源局重点推进的许可告知承诺制和以信用为基础的事中事后监管，逐步形成履约践诺的闭环跟踪机制，丰富了监管方式，契合“放管服”改革方向，是优化营商环境的重要举措。</p>
+<p>　　2. 2022年版《行为清单》主要内容。《行为清单》作为指导实施能源行业市场主体信用行为分类管理的指引，包括正文和附件两部分。正文分为信用行为清单（法人）、信用行为清单（自然人），均包括类别、违法违规事项、行政处罚标准、信用行为分类和法规政策依据五方面内容，从电力安全、电力、煤炭、油气、其他等5个业务类别，列举法人违法违规事项149项、自然人违法违规事项73项（不含煤炭类和油气类），国家能源局相关业务司和各派出机构依职权和相关法律法规对市场主体违法违规事项做出行政处罚后，按照《行为清单》确定的“严重失信”“较重失信”“轻微失信”的3类标准作出信用行为分类。附件说明包括编制依据、主要内容释义和信用行为分类解释。</p>
+<p>　　修订后的《行为清单》更加贴合能源监督管理工作实际，可操作性更强。其中，“严重失信”严格按照《全国失信惩戒措施基础清单（2021年版）》规定范围或被列入严重失信主体名单范围的违法违规行为进行界定。“较重失信”和“轻微失信”的划分，参考《国家能源局行政处罚裁量权适用指引》有关行政处罚裁量幅度，通过归纳处罚结果轻重程度作出。</p>
+<p>　　三、工作要求</p>
+<p>　　有关单位要高度重视两个清单的实施，严格按照“清单管理”的原则，规范信息归集工作，坚持做到应归尽归，不得超出《数据清单》规定的信息项和数据项范围；要建立完善认定程序，严格依据行政处罚结果，对照《行为清单》确定的范围和标准进行失信行为分类认定，保证工作流程的可追溯性，避免裁量的随意性；同时，要严格按照权限规范开展信息录入、查询、共享、使用工作，确保信息安全。</p>
+<p>　　国家能源局对两个清单实行动态管理，定期更新并公开发布。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001310653662</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001310653662")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001310653662" border="0" /></noscript></div>   </body>
+</html>

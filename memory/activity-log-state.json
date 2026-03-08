@@ -1,0 +1,90 @@
+{
+  "sessions": {
+    "agent:main:cron:48894348-4626-4f22-a3c7-74628c7a455f": {
+      "updatedAt": 1772650916798,
+      "model": "claude-haiku-4-5",
+      "kind": "other"
+    },
+    "agent:main:cron:f6eda6a7-09c4-42a1-9a41-0cfe02446ede": {
+      "updatedAt": 1772650800017,
+      "model": "claude-haiku-4-5",
+      "kind": "other"
+    },
+    "agent:main:telegram:group:-1003740642459:topic:93": {
+      "updatedAt": 1772650244601,
+      "model": "gpt-5.2",
+      "kind": "group"
+    },
+    "agent:main:telegram:group:-1003740642459:topic:762": {
+      "updatedAt": 1772649982500,
+      "model": "gpt-5.2",
+      "kind": "group"
+    },
+    "agent:main:main": {
+      "updatedAt": 1772649727118,
+      "model": "gpt-5.2",
+      "kind": "other"
+    },
+    "agent:main:telegram:group:-1003740642459:topic:1856": {
+      "updatedAt": 1772649651285,
+      "model": "gpt-5.2",
+      "kind": "group"
+    },
+    "agent:main:telegram:group:-1003581161355": {
+      "updatedAt": 1772642654443,
+      "model": "gpt-5.2",
+      "kind": "group"
+    },
+    "agent:main:telegram:group:-1003740642459:topic:1": {
+      "updatedAt": 1772644669308,
+      "model": "gpt-5.2",
+      "kind": "group"
+    },
+    "agent:main:telegram:group:-1003740642459:topic:1625": {
+      "updatedAt": 1772644058029,
+      "model": "gpt-5.2",
+      "kind": "group"
+    },
+    "agent:main:cron:98b9ab9f-00ff-454d-8298-16d95b7987f7": {
+      "updatedAt": 1772643600014,
+      "model": "claude-opus-4-6",
+      "kind": "other"
+    },
+    "agent:main:cron:6fe56aa2-e745-4348-968d-7939f73943a3": {
+      "updatedAt": 1772647200019,
+      "model": "claude-haiku-4-5",
+      "kind": "other"
+    },
+    "agent:main:cron:2e51e1ab-72ab-47a6-bc29-286d9893cc69": {
+      "updatedAt": 1772640192133,
+      "model": "gpt-5.2",
+      "kind": "other"
+    },
+    "agent:main:cron:f7915c18-4f32-46f0-bfd2-91c105bd40d6": {
+      "updatedAt": 1772638284281,
+      "model": "claude-haiku-4-5",
+      "kind": "other"
+    },
+    "agent:main:cron:a3b5a1f2-caaa-418f-93d2-c05c684b0b88": {
+      "updatedAt": 1772638267983,
+      "model": "claude-haiku-4-5",
+      "kind": "other"
+    },
+    "agent:main:cron:ac559446-65ae-45cf-a6a5-97d15446f89e": {
+      "updatedAt": 1772638200015,
+      "model": "claude-haiku-4-5",
+      "kind": "other"
+    },
+    "agent:main:cron:c960cd89-595e-48d5-97d8-08982175a892": {
+      "updatedAt": 1772637300016,
+      "model": "claude-haiku-4-5",
+      "kind": "other"
+    },
+    "agent:main:cron:ca2c3d17-5a2c-41ec-8c08-12e4718fbd10": {
+      "updatedAt": 1772636400020,
+      "model": "claude-haiku-4-5",
+      "kind": "other"
+    }
+  },
+  "procs": {}
+}

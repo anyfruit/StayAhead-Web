@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310403737.13.1002.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.115104.1310403737"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局综合司关于做好2022年元旦春节期间电力安全生产工作的通知" />
+<meta name="PubDate" content="2021-12-31 17:10:49" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局综合司关于做好2022年元旦春节期间电力安全生产工作的通知---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局综合司关于做好2022年元旦春节期间电力安全生产工作的通知
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2021-12-31
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>各省（自治区、直辖市）能源局，有关省（自治区、直辖市）及新疆生产建设兵团发展改革委、经信委（工信委、工信厅），北京市城市管理委，各派出机构，全国电力安委会企业成员单位办公室：</p>
+<p>　　2022年元旦春节临近，为贯彻落实中共中央办公厅、国务院办公厅《关于做好2022年元旦春节期间有关工作的通知》和国务院安委会办公室、应急部关于岁末年初安全防范工作视频会议精神，做好节日期间电力安全生产工作，为全国人民提供安全可靠的电力供应，现将有关事项通知如下。</p>
+<p>　<strong>　一、高度重视元旦春节电力安全生产工作。</strong>2022年是我国踏上全面建设社会主义现代化国家、向第二个百年奋斗目标进军新征程的重要一年，年初将举办北京冬奥会、冬残奥会，全国电力需求预计维持高位，做好节日电力安全生产工作，保障电力安全可靠供应至关重要。各单位要切实提高政治站位，深入贯彻习近平总书记关于安全生产工作重要论述，严格落实党中央、国务</p>
+<p>　　院重大决策部署要求，坚持人民至上、生命至上，杜绝麻痹心理和懈怠思想，加强组织领导，细化工作措施，逐级压实责任，扎实做好节日电力安全生产各项工作。</p>
+<p><strong>　　二、全力做好节日电力安全保供。</strong>有关电力企业要提前研判节日期间电力电量情况，优化运行方式，科学合理调度，加强一次能源储备等动态监测。发电企业要严守调度纪律，加强设备运维管理，严防设备缺陷造成的机组非计划停运或者出力受阻。各电力管理部门、派出机构要密切关注电力供应缺口、有序用电安排等情况，深入了解电力企业实际，积极协调解决燃料供应等困难问题，坚决防止拉闸限电情况发生。</p>
+<p><strong>　　三、坚决防范遏制电力事故。</strong>有关电力企业要加强设备运维管理，确保重要发电厂、变电站（换流站）、输电线路等运行安全。要深入开展隐患排查治理，加强电力行业网络安全风险管控，做好液氨等重大危险源管理。要合理安排工期进度，重点做好现场施工起重机械、脚手架等危险点风险管控，坚决杜绝违章作业，严防高处坠落、机械伤害、触电等安全生产事故发生。派出机构要会同地方电力管理部门加强执法监管，结合电力安全生产专项整治三年行动和近期电力安全专项督查行动，压实企业电力安全生产主体责任。</p>
+<p><strong>　　四、积极应对电力突发事件。</strong>各单位要密切关注天气动态，积极与应急、气象、地震等部门沟通对接，加强极寒天气、雨雪冰冻等灾害、森林草原火险等监测预警。要做好电力事故事件预想，完善应急预案，加强应急演练，做实应急准备，切实增强应对各类突发事件的实战能力。有关电力企业要做好高水平专业化应急抢修抢险力量准备，进一步优化抢修抢险作业管理，确保发生电力突发事件能够及时应急处置，重要设备停运后能够及时抢修恢复运行。</p>
+<p><strong>　　五、做好疫情防控和抗疫保电工作。</strong>近期，国内部分地区疫情防控形势严峻，国外新增疫情人数呈现增长态势，“外防输入、内防反弹”任务艰巨。各单位要减少节日期间人员流动和聚集，强化疫情防控措施，确保自身安全。有关电力企业要做好调度控制、电力应急等重点岗位人员储备，确保出现紧急情况不影响企业正常运营。要密切关注疫情发展变化，及时了解抗疫用电需求，强化专项保电措施，跟进做好定点医院、发热门诊、医疗器械生产企业等重点用户的电力供应保障工作。</p>
+<p><strong>　　六、认真负责做好应急值班值守。</strong>各单位要严格落实岗位责任制，严格执行值班制度，及时掌握安全生产动态，一旦发生情况及时采取应对措施，确保第一时间响应、快速高效稳妥处置。要加强网络舆情监测，主动通过主流媒体、门户网站、公共信息平台等渠道加强正面宣传引导，积极回应社会关切，营造电力安全生产良好舆论氛围。</p>
+<p>
+<p style="TEXT-ALIGN: right" align="right">　　国家能源局综合司</p>
+<p style="TEXT-ALIGN: right" align="right">　　2021年12月31日</p>
+<p style="TEXT-ALIGN: right" align="right">　　</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

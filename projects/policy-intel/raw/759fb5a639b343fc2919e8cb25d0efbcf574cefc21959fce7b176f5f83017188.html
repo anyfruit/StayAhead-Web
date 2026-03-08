@@ -1,0 +1,262 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家发展改革委 国家能源局关于开展分布式发电市场化交易试点的通知</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家发展改革委 国家能源局关于开展分布式发电市场化交易试点的通知 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2017-00316 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2017-10-31 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="line-height: 200%; font-size: 12pt">　　<strong><font style="font-size: 18pt">国家发展改革委 国家能源局</font></strong></font></p><p align="center"><font style="line-height: 200%; font-size: 12pt"><strong><font style="font-size: 18pt">关于开展分布式发电市场化交易试点的通知 </font></strong></font></p><p align="center"><font style="line-height: 200%; font-size: 12pt"><strong>　　</strong>发改能源[2017]1901号 </font></p><p><font style="line-height: 200%; font-size: 12pt">各省、自治区、直辖市、新疆生产建设兵团发展改革委（能源局）、物价局，各能源监管机构，国家电网公司、南方电网公司、内蒙古电力公司： </font></p><p><font style="line-height: 200%; font-size: 12pt">　　分布式发电就近利用清洁能源资源，能源生产和消费就近完成，具有能源利用率高，污染排放低等优点，代表了能源发展的新方向和新形态。目前，分布式发电已取得较大进展，但仍受到市场化程度低、公共服务滞后、管理体系不健全等因素的制约。为加快推进分布式能源发展，遵循《关于进一步深化电力体制改革的若干意见》（中发〔2015〕9号）和电力体制改革配套文件，决定组织分布式发电市场化交易试点。现将有关要求和政策措施通知如下。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　一、分布式发电交易的项目规模 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　分布式发电是指接入配电网运行、发电量就近消纳的中小型发电设施。分布式发电项目可采取多能互补方式建设，鼓励分布式发电项目安装储能设施，提升供电灵活性和稳定性。参与分布式发电市场化交易的项目应满足以下要求：接网电压等级在35千伏及以下的项目，单体容量不超过20兆瓦（有自身电力消费的，扣除当 年用电最大负荷后不超过20兆瓦）。单体项目容量超过20兆瓦但不高于50兆瓦，接网电压等级不超过110千伏且在该电压等级范围内就近消纳。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　二、市场交易模式 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　分布式发电市场化交易的机制是：分布式发电项目单位（含个人，以下同）与配电网内就近电力用户进行电力交易；电网企业（含社会资本投资增量配电网的企业，以下同）承担分布式发电的电力输送并配合有关电力交易机构组织分布式发电市场化交易，按政府核定的标准收取“过网费”。考虑各地区推进电力市场化交易的阶段性差别，可采取以下其中之一或多种模式： </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）分布式发电项目与电力用户进行电力直接交易，向电网企业支付“过网费”。交易范围首先就近实现，原则上应限制在接入点上一级变压器供电范围内。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）分布式发电项目单位委托电网企业代售电，电网企业对代售电量按综合售电价格，扣除“过网费”（含网损电）后将其余售电收入转付给分布式发电项目单位。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（三）电网企业按国家核定的各类发电的标杆上网电价收购电量，但国家对电网企业的度电补贴要扣减配电网区域最高电压等级用户对应的输配电价。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　三、电力交易组织 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）建立分布式发电市场化交易平台 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　试点地区可依托省级电力交易中心设立市（县）级电网区域分布式发电交易平台子模块，或在省级电力交易中心的指导下由市（县）级电力调度机构或社会资本投资增量配电网的调度运营机构开展相关电力交易。交易平台负责按月对分布式发电项目的交易电量进行结算，电网企业负责交易电量的计量和电费收缴。电网企业及电力调度机构负责分布式发电项目与电力用户的电力电量平衡和偏差电量调整，确保电力用户可靠用电以及分布式发电项目电量充分利用。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）交易条件审核 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　符合市场准入条件的分布式发电项目，向当地能源主管部门备案并经电力交易机构进行技术审核后，可与就近电力用户按月（或年）签订电量交易合同，在分布式发电交易平台登记。经交易平台审核同意后供需双方即可进行交易，购电方应为符合国家产业政策导向、环保标准和市场准入条件的用电量较大且负荷稳定企业或其他机构。电网企业负责核定分布式发电交易所涉及的电压等级及电量消纳范围。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　四、分布式发电“过网费”标准 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）“过网费”标准确定原则 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　“过网费”是指电网企业为回收电网网架投资和运行维护费用，并获得合理的资产回报而收取的费用，其核算在遵循国家核定输配电价基础上，应考虑分布式发电市场化交易双方所占用的电网资产、电压等级和电气距离。分布式发电“过网费”标准按接入电压等级和输电及电力消纳范围分级确定。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　分布式发电市场化交易试点项目中，“过网费”由所在省（区、市）价格主管部门依据国家输配电价改革有关规定制定，并报国家发展改革委备案。“过网费”核定前，暂按电力用户接入电压等级对应的省级电网公共网络输配电价（含政策性交叉补贴）扣减分布式发电市场化交易所涉最高电压等级的输配电价。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）消纳范围认定及“过网费”标准适用准则 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　分布式发电项目应尽可能与电网联接点同一供电范围内的电力用户进行电力交易，当分布式发电项目总装机容量小于供电范围上年度平均用电负荷时，“过网费”执行本级电压等级内的“过网费”标准，超过时执行上一级电压等级的过网费标准（即扣减部分为比分布式发电交易所涉最高电压等级更高一电压等级的输配电价），以此类推。各分布式发电项目的电力消纳范围由所在市（县）级电网企业及电力调度机构（含增量配电网企业）核定，报当地能源监管机构备案。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（三）与分布式发电项目进行直接交易的电力用户应按国家有关规定缴纳政府性基金及附加。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　五、有关政策支持 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）公共服务及费用 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　电网企业对分布式发电的电力输送和电力交易提供公共服务，除向分布式发电项目单位收取政府核定的“过网费”外，其他服务包括电量计量、代收电费等，均不收取任何服务费用。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）有关补贴政策 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　纳入分布式发电市场化交易试点的可再生能源发电项目建成后自动纳入可再生能源发展基金补贴范围，按照全部发电量给予度电补贴。光伏发电在当地分布式光伏发电的度电补贴标准基础上适度降低；风电度电补贴标准按当地风电上网标杆电价与燃煤标杆电价（含脱硫、脱硝、除尘电价）相减确定并适度降低。单体项目容量不超过20兆瓦的，度电补贴需求降低比例不得低于10%；单体项目容量超过20兆瓦但不高于50兆瓦的，度电补贴需求降低比例不得低于20%。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　享受国家度电补贴的电量由电网企业负责计量，补贴资金由电网企业转付，省级及以下地方政府可制定额外的补贴政策。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（三）可再生能源电力消费和节能减排权益 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　分布式发电市场化交易的可再生能源电量部分视为购电方电力消费中的可再生能源电力消费量，对应的节能量计入购电方，碳减排量由交易双方约定。在实行可再生能源电力配额制时，通过电网输送和交易的可再生能源电量计入当地电网企业的可再生能源电力配额完成量。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（四）有关建设规模管理 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　在试点地区建设的符合分布式发电市场化交易条件的光伏电站、风电，根据可实现市场化交易的额度确定各项目的建设规模和区域总建设规模。试点地区在报送试点方案时预测到2020年时建设规模，并可在实施中分阶段提出年度建设规模。对试点方案中的符合分布式发电市场化交易条件的风电、光伏电站项目，在电网企业确认其符合就近消纳条件的基础上，国家发展改革委、国家能源局在回复试点方案论证意见时将一次性确定到2020年底前的总建设规模及分年度新增建设规模。在试点地区，除了已建成运行风电、光伏电站项目和其他政策已明确的不列入国家年度规模管理的类型，新建50兆瓦及以下风电、光伏电站项目均按市场化交易模式建设。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　六、试点工作组织 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）选择试点地区 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　重点选择分布式可再生能源资源和场址等发展条件好，当地电力需求量较大，电网接入条件好，能够实现分布式发电就近接入配电网和就近消纳，并且可以达到较大总量规模的市（县）级区域以及经济开发区、工业园区、新型城镇化区域等。风电、光伏发电投资监测预警红色区域（或弃光率超过5%的区域），暂不开展该项试点工作。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）编制试点方案 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　有关省（区、市）能源主管部门会同国家能源局派出机构、同级价格主管部门、电力运行管理部门、电网公司等，组织有关地级市（或县级）政府相关部门、电网企业以及分布式发电企业和微电网运营企业，以地级市（或县级）区域、经济开发区、工业园区、新型城镇化区域等为单元编制试点方案（编制大纲见附件）。有关省（区、市）能源主管部门将编制的试点方案报送国家发展改革委、国家能源局，国家发展改革委、国家能源局会同有关部门和电网企业对试点方案组织论证。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（三）组织实施 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　有关省（区、市）能源主管部门根据国家发展改革委、国家能源局论证后的试点方案，与有关部门和电网企业等做好工作衔接，指导省级电力交易中心或有关电网企业建立分布式发电交易平台。试点地区的国家能源局派出机构负责研究制订分布式发电交易合同示范文本，配合所在省（区、市）发展改革委（能源局）指导电网企业组织好分布式发电交易并协调解决试点中出现的相关问题，按照有关规定履行监管职责。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（四）时间安排 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　2017年12月31日前，有关试点地区完成试点方案编制，进行交易平台建设准备。国家发展改革委、国家能源局论证试点方案后将论证意见回复有关省级能源主管部门。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　2018年1月31日前，试点地区完成交易平台建设、制订交易规则等相关工作，自2018年2月1日起启动交易。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　2018年6月30日前，对试点工作进行总结评估，完善有关机制体系，视情况确定推广范围及时间。试点顺利的地区可向国家发展改革委、国家能源局申请扩大试点或提前扩大到省级区域全面实施。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　附件：<a oldsrc="W020171113589438141944.docx" href="./W020171113589438141944.docx">分布式发电市场化交易试点方案编制参考大纲</a></font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　</font><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 12pt">国家发展改革委 国家能源局 </font></font></p><p align="right"><font style="font-size: 12pt">　　2017年10月31日 </font></p><p><font size="3">&nbsp;&nbsp;&nbsp; <strong><font color="#0000ff">相关阅读：</font></strong></font></p><p><font size="3">&nbsp;&nbsp;&nbsp;<a href="http://www.nea.gov.cn/2017-12/18/c_136834863.htm">国家能源局新能源司负责人就《关于开展分布式发电市场化交易试点的通知》答记者问</a></font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div><IFRAME border=0  name=search marginWidth=0 frameSpacing=0 
+                              marginHeight=0 
+                              src="http://www.nea.gov.cn/2017/201708bottom.htm" frameBorder=0 
+                              noResize width=100% height=120 scrolling=no 
+                              vspale="0"></IFRAME>
+
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

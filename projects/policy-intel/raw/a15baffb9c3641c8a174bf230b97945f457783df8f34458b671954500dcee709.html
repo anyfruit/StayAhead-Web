@@ -1,0 +1,280 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局2011年政府信息公开工作年度报告</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">政府信息公开年度报告的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局2011年政府信息公开工作年度报告 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">2012-03-16 </td>
+        <td width="66" bgcolor="#EEFCFF" align="left" class="STYLE9"><span class="STYLE10">主办单位:</span></td>
+        <td width="311" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><DIV class='TRS_Editor'><style id=_Custom_V6_Style_>
+.TRS_Editor TABLE{font-family:宋体;font-size:14px;}
+.TRS_Editor{font-family:宋体;font-size:14px;}
+.TRS_Editor P{font-family:宋体;font-size:14px;margin-top:1em;margin-bottom:1em;line-height:1.4;}
+.TRS_Editor H1,.TRS_Editor H2,.TRS_Editor H3,.TRS_Editor H4,.TRS_Editor H5,.TRS_Editor H6,.TRS_Editor HR,.TRS_Editor BLOCKQUOTE,.TRS_Editor DL,.TRS_Editor DD,.TRS_Editor DT,.TRS_Editor OL,.TRS_Editor UL,.TRS_Editor LI,.TRS_Editor PRE,.TRS_Editor CODE,.TRS_Editor TEXTAREA,.TRS_Editor SELECT,.TRS_Editor CITE,.TRS_Editor PRE,.TRS_Editor CENTER,.TRS_Editor TABLE,.TRS_Editor DIV{margin-top:1em;margin-bottom:1em;line-height:1.4;}
+.TRS_Editor FORM,.TRS_Editor FIELDSET,.TRS_Editor LEGEND,.TRS_Editor SELECT,.TRS_Editor TR,.TRS_Editor TD,.TRS_Editor TH{margin-top:1em;margin-bottom:1em;line-height:1.4;}
+.TRS_Editor BUTTON,.TRS_Editor OPTION,.TRS_Editor ADDRESS,.TRS_Editor DFN,.TRS_Editor EM,.TRS_Editor VAR,.TRS_Editor KBD,.TRS_Editor INPUT,.TRS_Editor SMALL,.TRS_Editor SAMP,.TRS_Editor SUB,.TRS_Editor SUP,.TRS_Editor SPAN,.TRS_Editor A,.TRS_Editor B,.TRS_Editor I,.TRS_Editor U,.TRS_Editor S,.TRS_Editor STRONG,.TRS_Editor LABEL,.TRS_Editor IMG,.TRS_Editor BR,.TRS_Editor FONT{margin-top:0;margin-bottom:0;text-indent:0;}
+</style>
+<div class="Custom_UnionStyle">
+<div style="overflow-x: hidden; word-break: break-all">
+<p style="text-align: center" align="left">　　<font style="font-size: 18pt"><strong><span style="font-size: 18pt">国家能源局<span lang="EN-US" style="font-size: 18pt">2011</span>年政府信息公开工作</span></strong></font></p>
+<p style="text-align: center" align="center"><font style="font-size: 18pt"><strong>　　<span style="font-size: 18pt">年 度 报 告</span></strong></font></p>
+<p style="text-align: center" align="center">　　</p>
+<p>　　 <font style="font-size: 12pt" face="楷体_GB2312">编者按：根据《中华人民共和国政府信息公开条例》（以下简称《条例》）第三十一条规定，各行政机关应当在每年3月31日前公布本行政机关的政府信息公开工作年度报告。据此，我们对本局2011年度的政府信息公开工作进行了梳理，在此基础上起草了本局2011年政府信息公开工作年度报告，经国家能源局领导审核批准，在本局政府信息公开网站上对社会公开。</font></p>
+<p align="left"><font style="font-size: 12pt" face="楷体_GB2312">　　本年度报告是根据《条例》的要求，由国家能源局编制的。全文包括政府信息主动公开情况、政府信息依申请公开情况、政府信息公开收费及行政复议情况等内容。在国家能源局政府信息公开网站上可下载本报告的电子版，如对本报告有疑问，请邮件联系：</font><a href="mailto:nea@nea.gov.cn"><font style="font-size: 12pt" face="楷体_GB2312">nea@nea.gov.cn</font></a><font style="font-size: 12pt" face="楷体_GB2312">.</font></p>
+<p align="left">&nbsp;</p>
+<p>　　<font style="font-size: 12pt"> <span lang="EN-US" style="font-size: 12pt">2011</span><span style="font-size: 12pt">年，国家能源局全面贯彻落实</span><span style="font-size: 12pt">《条例》和</span><span style="font-size: 12pt">《关于深化政务公开加强政务服务的意见》（中办发<span lang="EN-US" style="font-size: 12pt">[2011]22</span>号）的要求</span><span style="font-size: 12pt">，</span><span style="font-size: 12pt">不断拓展公开内容，创新公开形式，完善公开制度，强化公开监督，门户网站正式向社会试开通，</span><span style="font-size: 12pt">政府信息公开工作取得了显著的成效</span><span style="font-size: 12pt">。</span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt"><strong>一、政府信息主动公开情况</strong></span></font></p>
+<p><font style="font-size: 12pt">　　<span lang="EN-US" style="font-size: 12pt">2011</span><span style="font-size: 12pt">年，本局按照党中央、国务院的工作部署，贯彻落实党的十七大和十七届历次全会精神，以邓小平理论和“三个代表”重要思想为指导，深入贯彻落实科学发展观，根据党中央、国务院赋予本局的职能，统一思想，狠抓落实，为</span><span style="font-size: 12pt">促进经济平稳较快发展和社会和谐稳定提供坚实的能源保障</span><span style="font-size: 12pt">。一年来，本局围绕中心工作，全面贯彻实施《中华人民共和国政府信息公开条例》，对涉及群众切身利益、需要社会广泛知晓或参与的政府信息，按照依法、准确、及时、便民的原则，通过新闻发布会、门户网站、新闻媒体等多种方式及时主动向社会公开，扎实做好政府信息主动公开。</span></font></p>
+<p><font style="font-size: 12pt">　　<span lang="EN-US" style="font-size: 12pt">2011</span><span style="font-size: 12pt">年，本局组织召开了<span lang="EN-US" style="font-size: 12pt">6</span>次新闻发布会、通气会，回应社会关注热点。</span><span lang="EN-US" style="font-size: 12pt">1</span><span style="font-size: 12pt">月、<span lang="EN-US" style="font-size: 12pt">4</span>月先后召开两次能源经济形势新闻发布会，邀请了中央电视台、中央人民广播电台、中国国际广播电台、经济日报、光明日报、中国政府网、人民网等<span lang="EN-US" style="font-size: 12pt">40</span>余家媒体对当前能源经济形势进行广泛报道，及时向全社会发布季度全国能源经济形势和下一阶段走势，及时组织媒体答疑解惑、引导舆论，为公众更好的了解国内能源供需形势，引导能源领域生产和消费发挥了重要作用。</span><span lang="EN-US" style="font-size: 12pt">6</span><span style="font-size: 12pt">月<span lang="EN-US" style="font-size: 12pt">13</span>日</span><span style="font-size: 12pt">，<span lang="EN-US" style="font-size: 12pt">9</span>月<span lang="EN-US" style="font-size: 12pt">29</span>日两次召开新闻发布会、媒体通气会，对当时媒体关注的“电荒”、“煤荒”等问题的进行正面引导，将媒体报道热点引导到“转方式、调结构”及合理控制能源消费总量上来，取得了良好效果</span><span style="font-size: 12pt">。</span></font></p>
+<p><font style="font-size: 12pt">　　<span lang="EN-US" style="font-size: 12pt">2011</span><span style="font-size: 12pt">年，本局围绕中心工作扎实做好新闻报道工作。一是</span><span style="font-size: 12pt">做好局领导出访活动的报道，跟踪宣传第三轮中美战略与经济对话、中俄能源谈判代表第七次会晤、中亚三国出访以及第五次中欧能源对话等活动；二是做好本局重大活动的宣传报道，报道了“中国—巴西：超越互补合作共赢”研讨会、全国农村能源工作会议等<span lang="EN-US" style="font-size: 12pt">21</span>次活动。</span></font></p>
+<p><font style="font-size: 12pt">　　<span lang="EN-US" style="font-size: 12pt">2011</span><span style="font-size: 12pt">年，各类媒体共发布本局相关稿件<span lang="EN-US" style="font-size: 12pt">5000</span>余篇，网络媒体进行了多次网上图文直播，向新闻媒体发布新闻通稿、声明以及月度全社会用电量等数据信息<span lang="EN-US" style="font-size: 12pt">63</span>篇。</span></font></p>
+<p><font style="font-size: 12pt">　　<span lang="EN-US" style="font-size: 12pt">2011</span><span style="font-size: 12pt">年全年，本局累计主动公开信息<span lang="EN-US" style="font-size: 12pt">127</span>篇。一是政策法规类信息，包括关于加强水电建设管理的通知、关于进一步做好抽水蓄能电站建设的通知以及关于发展天然气分布式能源的指导意见等<span lang="EN-US" style="font-size: 12pt">3</span>篇；二是项目审批（核准）类信息，包括</span><span style="font-size: 12pt">四川大渡河猴子岩水电站项目通过核准、深圳抽水蓄能电站项目通过核准等</span><span lang="EN-US" style="font-size: 12pt">115</span><span style="font-size: 12pt">篇；三是公告类信息，包括全国关停小火电机组、行业标准目录、<span lang="EN-US" style="font-size: 12pt">2010</span>年度国家能源科技进步奖评选结果等<span lang="EN-US" style="font-size: 12pt">6</span>篇；四是其他类政府信息，包括国家能源局<span lang="EN-US" style="font-size: 12pt">2010</span>年政府信息公开工作年度报告、<span lang="EN-US" style="font-size: 12pt">2010</span>年“三公经费”财政拨款支出决算和<span lang="EN-US" style="font-size: 12pt">2011</span>年预算情况等<span lang="EN-US" style="font-size: 12pt">3</span>篇。此外，还在本局门户网站公开反映本局工作情况的信息<span lang="EN-US" style="font-size: 12pt">57</span>篇。</span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt">本局充分发挥门户网站的作用，在门户网站开设煤矿瓦斯防治、能源行业标准化管理、能源法律法规政策文件汇编、政府信息公开等专题栏目<span lang="EN-US" style="font-size: 12pt">4</span>个。<span lang="EN-US" style="font-size: 12pt">2011</span>年网站共加载信息<span lang="EN-US" style="font-size: 12pt">601</span>篇，其中图片新闻<span lang="EN-US" style="font-size: 12pt">47</span>篇，视频新闻<span lang="EN-US" style="font-size: 12pt">6</span>篇，通知通告<span lang="EN-US" style="font-size: 12pt">8</span>篇，经济形势分析<span lang="EN-US" style="font-size: 12pt">2</span>篇，项目审批与核准<span lang="EN-US" style="font-size: 12pt">9</span>篇，政府信息公开<span lang="EN-US" style="font-size: 12pt">17</span>篇。局领导子站发布局领导重要活动、讲话等信息<span lang="EN-US" style="font-size: 12pt">75</span>篇。每月<span lang="EN-US" style="font-size: 12pt">14</span>日本局在门户网站上发布月度全社会用电量等电力行业重要数据，并配合媒体约请电力行业有关专家对全社会用电量进行深度解读。</span></font></p>
+<p><font style="font-size: 12pt">　<strong>　</strong><span style="font-size: 12pt"><strong>二、政府信息依申请公开情况</strong> </span></font></p>
+<p><font style="font-size: 12pt">　　<span lang="EN-US" style="font-size: 12pt">2011</span><span style="font-size: 12pt">年，本局在政府信息公开领导小组的领导下，按照《国家能源局政府信息公开暂行办法》的规定，坚持方便群众知情、便于群众监督的原则，拓宽工作领域，深化工作内容，丰富公开形式，依申请公开工作服务水平上了新台阶。</span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt">为确保依申请公开工作按时确保质量完成，本局制作了《国家能源局拟公开政府信息审批报告单》和《国家能源局政府信息依申请公开答复审批单》，印发各司据以办理主动公开和依申请公开业务，并将依申请公开工作受理流程、答复意见等格式印发各司，促进本局依申请公开工作的顺利开展。</span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt">本局坚持创新载体，实现了信息公开的规范化、标准化。在门户网站上建立了政府信息公开专栏，公布政府信息公开管理规定、指南和目录，并接受处理公众的网上申请。<span lang="EN-US" style="font-size: 12pt">2011</span>年，本局共收到政府信息公开申请<span lang="EN-US" style="font-size: 12pt">14</span>件，均在规定的时间内作出了答复。</span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt"><strong>三、政府信息公开收费及减免情况</strong></span></font></p>
+<p><font style="font-size: 12pt">　　<span lang="EN-US" style="font-size: 12pt">2011</span><span style="font-size: 12pt">年本局依申请公开信息全部为无偿提供，未开展收费项目。</span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt"><strong>四、因政府信息公开引起的行政复议及行政诉讼情况</strong></span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt">截至目前，本局未因政府信息公开而被申请行政复议、被提起行政诉讼。</span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt"><strong>五、完善工作制度措施，推进政府信息公开建设</strong></span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt">一是加强组织领导。</span><span style="font-size: 12pt">为推进、指导、协调、监督全局政府信息公开工作，研究和解决工作中的重要问题，</span><span lang="EN-US" style="font-size: 12pt">2012</span><span style="font-size: 12pt">年本局召开局长办公会议，专题研究进一步加强政府信息公开工作，充实完善局政府信息公开领导机构。</span><span style="font-size: 12pt">在局领导的带领</span><span style="font-size: 12pt">下，各司高度重视，</span><span style="font-size: 12pt">主要领导亲自抓，分管领导具体抓，</span><span style="font-size: 12pt">安排专人担任政府信息公开工作联络员，</span><span style="font-size: 12pt">不断加强和改善对政府信息公开工作的领导。</span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt">二是完善工作制度。</span><span style="font-size: 12pt">根据局政府信息工作领导小组的具体安排，本局主动对国家</span><span style="font-size: 12pt">发改委、国家粮食局、住建部、工信部等部委的做法进行调研，学习借鉴其开展政府信息公开工作的先进经验，结合能源局工作实际，充分听取局内各司意见，研究修订了《国家能源局政府信息公开暂行办法》（国能综字<span lang="EN-US" style="font-size: 12pt">[2011]271</span>号）、《国家能源局政府信息公开指南》和《国家能源局政府信息公开目录》，经局长办公会议讨论通过后，印发各司执行，并在门户网站上进行公布。</span></font></p>
+<p><font style="font-size: 12pt">　　<span style="font-size: 12pt">三是扩大信息公开渠道，加强门户网站建设。</span><span lang="EN-US" style="font-size: 12pt">2011</span><span style="font-size: 12pt">年，本局按照“公开是原则、不公开是例外”的要求，围绕社会广泛关注、事关群众切身利益的重要能源工作，不断加大公开的信息量。同时，</span><span style="font-size: 12pt">按照中办发<span lang="EN-US" style="font-size: 12pt">[2011]22</span>号文件关于“重视和加强政府网站建设，完善门户网站功能，扩大网上办事范围”的要求，本局专门召开</span><span style="font-size: 12pt">局长办公会，推进门户网站建设，开设政府信息公开专栏，<span style="font-size: 12pt"><span style="font-size: 12pt">为公众提供在线服务</span></span></span><span style="font-size: 12pt">，</span><span style="font-size: 12pt">这对于本局转变政府职能、增加为民服务手段，具有重要的意义，</span><span style="font-size: 12pt"><span style="font-size: 12pt">对于</span></span><span style="font-size: 12pt">扩大政务公开、推进依法行政等也将起到重要作用。</span></font></p>
+<p>&nbsp;</p>
+<p style="text-align: left" align="right"><font style="font-size: 12pt">　　<span lang="EN-US" style="font-size: 12pt"><span style="font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; </span></span><span style="font-size: 12pt">国家能源局政府信息公开工作领导小组办公室</span></font></p>
+<p style="text-align: left" align="left"><font style="font-size: 12pt">　　<span lang="EN-US" style="font-size: 12pt"><span style="font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;</span></span><span style="font-size: 12pt">二</span><span lang="EN-US" style="font-size: 12pt"><span class="Apple-style-span" style="word-spacing: 0px; font: 16px/28px 宋体; text-transform: none; color: rgb(0,0,0); text-indent: 0px; white-space: normal; letter-spacing: normal; background-color: rgb(255,255,255); orphans: 2; widows: 2; webkit-text-decorations-in-effect: none; webkit-text-size-adjust: auto; webkit-text-stroke-width: 0px">○</span></span><span style="font-size: 12pt">一二年三月十六日</span></font></p>
+</div>
+</div>
+</DIV></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div class="article-other">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

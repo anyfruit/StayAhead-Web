@@ -1,0 +1,28 @@
+# fly.toml — 储能政策情报看板
+app = "policy-intel"
+primary_region = "nrt"   # 东京，离中国最近
+
+[build]
+
+[env]
+  DB_PATH = "/data/policy.db"
+
+[http_service]
+  internal_port = 8080
+  force_https   = true
+  auto_stop_machines  = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type       = "connections"
+    hard_limit = 25
+    soft_limit = 20
+
+[[vm]]
+  size   = "shared-cpu-1x"
+  memory = "256mb"
+
+[[mounts]]
+  source      = "policy_data"
+  destination = "/data"

@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局综合司关于做好2016-2017年度供电监管工作的通知 国能综监管[2016]418号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局综合司关于做好2016-2017年度供电监管工作的通知 国能综监管[2016]418号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2016-00335 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2016-07-08 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center">　　<img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" src="./W020160722612654749112.png" OLDSRC="W020160722612654749112.png" /></p><p align="center">　<font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">国能综监管[2016]418号 </font></p><p align="center"><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" src="./W020160722612654752038.png" OLDSRC="W020160722612654752038.png" /></p><p align="center">&nbsp;</p><p align="center"><font style="line-height: 200%; font-size: 12pt">　<font style="font-size: 18pt"><strong>　国家能源局综合司关于做好2016-2017年度 </strong></font></font></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong>　　供电监管工作的通知 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">各派出机构： </font></p><p><font style="line-height: 200%; font-size: 12pt">　　为促进供电企业不断提高供电能力、供电质量和服务水平，切实维护广大电力用户合法权益和社会公共利益，保障人民群众满意用电，根据《电力监管条例》（国务院令第432号）、《供电监管办法》（电监会27号令），按照《国家能源局综合司关于印发2016年市场监管工作要点的通知》（国能综监管[2016]202号）要求，决定组织开展2016～2017年度供电监管工作。现将有关事项通知如下。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　一、提高思想认识，明确供电监管工作目标 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　坚持问题导向，着力发现和解决实际问题，促进供电能力、供电质量和服务水平持续提高，实现“五个持续，五个保障”工作目标：持续提高供电能力，保障人民群众“用上电”；持续提高“两率”水平，保障人民群众“用好电”；持续提高供电服务质量，保障人民群众“好用电”；持续整治不合规收费，保障人民群众合法权益；持续治理“三指定”违规行为，保障用户受电工程市场公平开放。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　二、明确工作任务，着力开展重点事项监管 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　(一)供电服务监管。监管供电企业向用户提供规范的供电服务，包括各项用电业务流程、各环节时限、停限电、故障报修、投诉举报处理、涉电业务收费、电量计量等情况。加大对重要节假日和迎峰度夏（冬）期间居民供电服务情况的监管力度，切实保障优质稳定的电力供应。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　(二)供电质量监管。加强供电质量数据及真实可靠性监管，对电压监测点布点和可靠性管理基础数据录入进行现场核实，对供电质量数据漏报、瞒报、虚报等行为进行查处通报。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　(三)市场秩序监管。重点对用户受电工程“三指定”等违法违规行为进行检查，确保用户受电工程市场公平开放。对新增配售电企业的市场准入、市场行为探索开展跟踪监管。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　(四)信息公开监管。监管供电企业落实《供电企业信息公开实施办法》情况，规范供电企业信息公开工作，提高供电企业工作透明度，切实保障广大电力用户的知情权、参与权、监督权。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　(五)配电网投资监管。对配电网投资完成情况和投资成效，特别是对配电网投资相关政策的落实情况进行监管，探索开展110kV及以下配电网供电能力和运营效率的分析评价。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　三、加强组织领导，切实提高监管工作成效 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（一）各派出机构要充分认识供电监管工作重要性，切实做好供电监管工作。应按照本通知要求，结合本地实际情况，制定本地区2016～2017年度供电监管工作实施方案（2016年7月—2017年3月）并认真组织落实。工作实施方案请于2016年7月底前报送国家能源局（市场监管司）备案。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（二）请各派出机构分步骤、分阶段组织好供电监管工作。各派出机构间可加强协作配合，深化资源共享，共同研究解决供电监管工作中遇到的突出问题，切实形成监管工作合力。市场监管司将视情况组织派出机构人员和第三方专家等组成供电监管工作组，选择部分地区进行重点督查。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　（三）请各派出机构于2017年4月底之前将2016～2017年度供电监管工作总结以局（办）文件报送国家能源局(市场监管司)。监管工作总结应包括基本情况、存在问题、监管意见及建议、下一步工作建议等内容。对于监管中发现的问题，必须有具体的案例支撑且对问题企业明确点名。同时，要认真核实问题，务求事实确凿、表述准确，确保监管工作总结有质量、有分量、能切实解决实际问题。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　</font></p><p><font style="line-height: 200%; font-size: 12pt">　　</font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　国家能源局综合司 </font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　2016年7月8日 </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

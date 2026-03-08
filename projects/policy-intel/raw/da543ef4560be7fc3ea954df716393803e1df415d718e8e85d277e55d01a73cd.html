@@ -1,0 +1,934 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="132843139.13.200.0"/><meta name="pageid" content="11200.1157.0.0.1116451.0.0.0.0.0.11730.132843139"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>
+关于国家能源局2012年度软科学研究优秀成果奖评选结果的公示---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+关于国家能源局2012年度软科学研究优秀成果奖评选结果的公示
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2013-10-30
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    为调动能源领域及社会开展能源软科学研究的积极性和创造性，提高能源科学管理和决策水平，促进能源科学发展，国家能源局组织开展了2012年度软科学研究优秀成果奖评选工作。按照《国家能源局软科学研究优秀成果奖奖励办法》（国能政策[2011]268号），本着“公正、公平、依法公开”原则，采取单位推荐申报、专家评审的方式，经国家能源局会议专题审议通过，并经局长批准，现将评选结果公示如下:</p>
+<p style="TEXT-ALIGN: center" align="center"><strong>国家能源局2012年度软科学研究优秀成果奖评选结果</strong></p>
+<div align="center">
+<table style="BORDER-RIGHT: medium none; BORDER-TOP: medium none; BORDER-LEFT: medium none; BORDER-BOTTOM: medium none; BORDER-COLLAPSE: collapse" cellspacing="0" cellpadding="0" border="1">
+<thead>
+<tr style="HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: windowtext 0.5pt solid; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"><b><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体">序号</span></b><b></b></font></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: windowtext 0.5pt solid; PADDING-LEFT: 0cm; FONT-SIZE: 10pt; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"><b><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体">申报项目</span></b><b></b></font></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: windowtext 0.5pt solid; PADDING-LEFT: 0cm; FONT-SIZE: 10pt; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"><b><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体">申报单位</span></b><b></b></font></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: windowtext 0.5pt solid; PADDING-LEFT: 0cm; FONT-SIZE: 10pt; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">完成单位<span></span></font></span></b></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: windowtext 0.5pt solid; PADDING-LEFT: 0cm; FONT-SIZE: 10pt; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">完成人<span></span></font></span></b></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 513.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="685" colspan="5">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"><b><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体">一等奖</span></b><b></b></font></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">1</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">我国核能发展的再研究</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国工程院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国工程院、中国核工业集团公司、清华大学<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">杜祥琬、钱正英、徐匡迪、周济、潘自强、叶奇蓁、陈念念、王大中、王乃彦、阮可强<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">2</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国<span>-中亚天然气管道运营安全多边协调机制研究</span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国石油规划总院</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国石油规划总院、国家能源局石油天然气司、中石油中亚天然气管道有限公司</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">刘德顺、刘小平、冯 卫、韩景宽、候明扬、孟繁春、张新贞、杨雷、张秀玲、胡建武</font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 513.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="685" colspan="5">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"><b><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体">二等奖</span></b><b></b></font></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">1</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国家煤炭动态战略（应急）储备及监测预警系统研究</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"><span style="COLOR: black; FONT-FAMILY: 宋体">中国能源经济研究院</span><i></i></font></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国能源经济研究院、中国（太原）煤炭交易中心<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">曲剑午、解树江、阎世春、潘仁飞、段旭琴、孟辉、李 灿、李 伟、段海峰、魏剑简<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">2</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">我国提高太阳能开发利用效率路线图和政策研究（<span>2012-2030）</span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"><span style="COLOR: black; FONT-FAMILY: 宋体">国家能源局综合司</span><i></i></font></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国家能源局综合司，中国科学院电工研究所</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">王思强、许洪华、李立峰、林伟华、吕芳、都志杰、王斯成、王志峰、孙培军、王一波</font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">3</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">我国中长期经济发展对能源电力供需的影响研究</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国家电网公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国家电网公司、国网能源研究院</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">伍 萱、胡兆光、单葆国、谭显东、桂衡、朱发根、王永培、霍沫霖、韩新阳、顾宇桂</font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">4</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">促进中国页岩气产业发展的相关重大问题研究<span>--国内外政策法规与监管体系的对比研究</span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">北京中能网讯咨询有限公司（中国能源网研究中心）</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">北京中能网讯咨询有限公司（中国能源网研究中心）、国家能源局、国务院发展研究中心、中国石油大学</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">丁志敏、张永伟、杨 青、董秀成、冯丽雯、韩晓平、陈炯、李博抒、张葵叶、孙晓梅</font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">5</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">煤矿区煤层气开发利用综合评价及战略研究</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体">煤炭科学研究总院</span><i></i></font></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">煤炭科学研究总院</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">吴立新、陈贵锋、任世华、赵 路正、刘元明、申宝宏、曲思建、罗腾、郝继锋、杨丽</font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">6</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1"> </font></span></p>
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">海外油气勘探开发可持续发展战略及技术支撑体系研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><a name="OLE_LINK1"><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国石油化工股份有限公司石油勘探开发研究院</font></span></a></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国石油化工股份有限公司石油勘探开发研究院</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">钱 基、殷进垠、罗建玉、朱学谦、肖玉茹、田纳新、李广超、张贵清、郑友林、郑祥克</font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">7</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">黄河上游水电资源开发环境承载能力评估及对区域可持续发展贡献的研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国电力投资集团公司</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国电力投资集团公司、中国科学院生态环境研究中心</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">夏 忠、吴姜宏、李树雷、谢小平、夏刚、吴 钢、张俊才、魏显贵、王 岩、张宝华<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">8</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">关于启动第二轮电力体制改革的建议<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国务院研究室<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国务院研究室、中国国际经济交流中心<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">范 必、景春梅<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">9</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">资源节约型环境友好型煤炭企业评价指标体系构建及应用<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">新汶矿业集团有限责任公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">新汶矿业集团有限责任公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">李希勇、张 文、佟 强、刘元明、王忠刚、田伟、潘 哲、符志琰、单绍磊、牛明礼</font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 32.45pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">10</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1"> </font></span></p>
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">我国城镇用能方式研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国科学院工程热物理研究所<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国科学院工程热物理研究所<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">秦 伟、韩江舟、李振中、方 竹、许剑、李 东、韩 巍、谭春青、陈海生、张永军</font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 32.45pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">11</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">2005年中国能源活动温室气体排放清单研究</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国家发展和改革委员会能源研究所<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国家发展和改革委员会能源研究所</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">李俊峰、朱松丽、胡晓强、徐华清、于胜民、郭 元、潘克西、张漫桥、黄 斌、裴 杰<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 32.45pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">12</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">清洁煤先进技术应用研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国家能源局煤炭司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国家能源局煤炭司、煤炭科学研究总院</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 32.45pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">方君实、王金华、李豪峰、陈贵锋、纪庆磊、吴立新、樊宁、任世华、罗 腾、于德清</font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">13</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">现代钢铁企业能源高效转换与精益化运行模式研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">马钢（集团）控股有限公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">马钢（集团）控股有限公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">丁 毅、王卫东、曹曲泉、程黄根、许石、张芝贤、郭红玲、杨召辉、周学宏<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">14</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国光伏分类上网电价政策研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国资源综合利用协会<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国资源综合利用协会</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">李俊峰、王斯成、石璟丽、高 虎、李琼慧、谢宏文、唐文倩、彭 澎、李 丹<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">15</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">建设一流露天煤矿规划研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">神华准格尔能源有限责任公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">神华准格尔能源有限责任公司、中国矿业大学<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">张维世、李克民、张瑞新、王 启瑞、田爱民、张勇、唐开杰、胡存虎、王平亮、张 峰<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 513.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="685" colspan="5">
+<p style="TEXT-ALIGN: center" align="center"><b><span style="FONT-SIZE: 10pt; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">三等奖</font></span></b></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">1</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">电网节能指标及能效评价标准体系研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国电力科学研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国电力科学研究院</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">郭炳庆、蒋利民、闫华光、王鹤、何桂雄、孟珺遐、李德智、钟 鸣、李涛永、苗常海<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">2</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">乌江流域水电站群优化调度和效益评价核心技术研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">贵州乌江水电开发有限责任公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">贵州乌江水电开发有限责任公司、西安理工大学、河海大学、四川大学、南京南瑞集团公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">熊 宇、何光宏、邹建国、戴建炜、黄 强、朱 江、彭 鹏、黄炜斌、李晓英、李泽宏<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">3</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">我国电力行业碳减排潜力分析模型及路径优化研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国网能源研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国网能源研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">邢 璐、胡兆光、单葆国、贾德香、霍沫霖、温权、张成龙、郑雅楠、韩新阳<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">4</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">我国风电发展若干重大问题研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国华能集团公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国华能集团公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">曹世光、赵 勇、李 煜、闫霄鹏、陈和平、张 斌、韩文轩、杜 敏、王 玲、张小锋<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">5</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">核电中长期发展规划调整研究（<span>2011-2020年）</span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国核科技信息与经济研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国核科技信息与经济研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">郝卫平、侯惠群、张萌、刘 群、李 丹、陈 惠、吴海民、许 诺、汪永平、王锁会<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">6</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">燃煤电厂污染物控制策略研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">申能（集团）有限公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">申能（集团）有限公司、上海申欣环保实业有限公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">吴建雄、徐建刚、孙<span><span>  </span>忞、姚珉芳、李伟艺、黄国雄、徐淑红、平曜公、姚<span>  </span>俊、史平洋</span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">7</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">LNG冷能利用“十二五”规划研究</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中海油能源发展股份有限公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中海油能源发展股份有限公司</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">霍 健、刘喜传、石成刚、江克忠、田建军、吴灿业、夏永强、张磊、王玉川、魏林瑞<span></span></font></span></p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"> </font></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">8</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">美国能源战略新动向与我国油气资源可持续发展战略研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国海洋石油总公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国海洋石油总公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">刘小明、单联文、张良福、李志传、高 松、李君臣、孙凡荣<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">9</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">电力行业应对气候变化目标、空间及技术路线研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国电力企业联合会<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国电力企业联合会<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">潘 荔、邢德山、石丽娜<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">10</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1"> </font></span></p>
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">大湄公河次区域电力合作问题研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国南方电网有限责任公司<span></span></font></span></p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"> </font></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="LINE-HEIGHT: 27pt; TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国南方电网有限责任公司，华北电力大学<span></span></font></span></p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 10pt" size="1"> </font></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">石生光、曾 鸣、邓小文、牛 峰、刘敦楠、曾博、王睿淳、詹晓晖、刘道新、王国军<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">11</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国家石油储备租用企业仓储设施标准研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国中化集团公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国中化集团公司</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">张志银、王能全、孔黎明、雷述泉、姜 霖、王 珂、王海滨、张 溢<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">12</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">煤炭企业对标管理研究与实践<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">辽宁铁法能源有限责任公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">辽宁铁法能源有限责任公司、中国煤炭经济研究会<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">韩有波、苏立功、朱 瑜、尤德斌、赵家廉、郭 超、林式巨、高双喜、王 丹、燕波涛<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt; FONT-FAMILY: 仿宋"><font style="FONT-SIZE: 10pt" size="1">13</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">煤炭生产矿井储量管理对策研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">煤炭信息研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">煤炭信息研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">黄盛初、严天科、刘文革、夏 兴、司坡森、樊宁、朱喜洋、代海军、梁海林<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt; COLOR: black; FONT-FAMILY: 仿宋"><font style="FONT-SIZE: 10pt" size="1">14</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">首都经济、能源、环境、安全体系的模拟与动态分析技术支撑体系建设（二期）<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">北京市科学技术研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">北京市科学技术研究院、北京城市系统工程研究中心<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">丁 辉、王 立、王苏舰、张亚雄、徐丽萍、佟贺丰、刘建兵、李际、刘大成、王 玢<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">15</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">煤炭企业经营绩效与社会责任评价<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">山东科技大学<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">山东科技大学<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">刘新民、王 松、李 芳、吴士健、康旺霖、丁黎黎、王垒、刘晨曦<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">16</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">《中国低碳发展报告》系列年度报告<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">清华大学<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">清华大学<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">齐 晔、何建坤、张希良、李惠民、董文娟、郁宇青、王冰妍、王晓、杨 秀、张声远<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">17</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1"> </font></span></p>
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1"> </font></span></p>
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国水电发展的若干重大问题研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">武汉大学<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">武汉大学、中国电力投资集团公司物资装备分公司、中国水电建设集团新能源开发有限公司、福建省电力勘测设计院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">方德斌、刘国英、杨建鹏、吴敬芳、胡 鹏、蔡仕金、王薇薇、刘 雯<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">18</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">城市管道燃气行业运行成本构成及气价调整机制研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">北京市煤气热力工程设计院有限公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">北京市煤气热力工程设计院有限公司<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">段洁仪、郭艳红、赵亮、王天锡、迟国敬、福鹏、刘建伟、陈芸、<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">19</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">大型企业煤炭资源接续和小煤矿发展研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">煤炭工业规划设计研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">煤炭工业规划设计研究院</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">李瑞峰、曾 琳、郭俊生、刘勤江、胡 伯、王 妍、方 奕、宋 曦、单德晗、李华民<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">20</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1"> </font></span></p>
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">河南省能源发展战略研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">河南省发展和改革委员会<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">河南省发展和改革委员会、河南省能源规划建设局、国家发展和改革委员会能源研究所</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">张维宁、裴志扬、常建华、郭晓和、任文杰、李 迎、高世宪、张有生、丁志强、张 毅<span></span></font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">21</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">北京市低碳城市发展路径及试点建设研究<span>-北京低碳城市发展路径研究</span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">北京市发展和改革委员会<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">北京市发展和改革委员会、清华大学<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">张玉梅、林淦、周剑、张希良、苏明山、顾阿伦、王宇、佟庆、刘春兰、陈操操</font></span></p>
+</td>
+</tr>
+<tr style="FONT-SIZE: 10pt; HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">22</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">科学的能源价格理论、机制水平及改革影响研究<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国网能源研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">国网能源研究院<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">李英、李成仁、郑厚清、尤培培、段燕群、高<span><span>  </span>效、李红军、金<span>  </span>毅、娄欣轩、赵<span>  </span>茜</span></font></span></p>
+</td>
+</tr>
+<tr style="HEIGHT: 24pt">
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; FONT-SIZE: 10pt; PADDING-BOTTOM: 0cm; BORDER-LEFT: windowtext 0.5pt solid; WIDTH: 35.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="47">
+<p style="TEXT-ALIGN: center" align="center"><span style="FONT-SIZE: 10pt"><font style="FONT-SIZE: 10pt" size="1">23</font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; FONT-SIZE: 10pt; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 110pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="147">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">我国“十二五”成品油分销体系规划<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; FONT-SIZE: 10pt; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 90.05pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="120">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国石油大学（北京）<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; FONT-SIZE: 10pt; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 119.95pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="160">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">中国石油大学（北京）<span></span></font></span></p>
+</td>
+<td style="BORDER-RIGHT: windowtext 0.5pt solid; PADDING-RIGHT: 0cm; BORDER-TOP: medium none; PADDING-LEFT: 0cm; PADDING-BOTTOM: 0cm; BORDER-LEFT: medium none; WIDTH: 158.9pt; PADDING-TOP: 0cm; BORDER-BOTTOM: windowtext 0.5pt solid; HEIGHT: 24pt" width="212">
+<p style="TEXT-ALIGN: center" align="center"><span style="COLOR: black; FONT-FAMILY: 宋体"><font style="FONT-SIZE: 10pt" size="1">董秀成、殷建平、方红、宋桂秋、李昊泽、张晟姝、孙德艳、贾晶晶、孟璐<span></span></font></span></p>
+</td>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+ 
+</div>
+<p>    公示时间为2013年10月30日至11月13日，任何单位可在公示时间内对公示内容提出书面异议。异议材料应注明真实姓名和联系方式。提出异议的单位应对所提异议的真实性和可靠性负责。对匿名或无具体事实依据的异议，以及涉及自身利益的不正当要求，不予受理。</p>
+<p>    联 系 人： 阎秀文、闫沛枭</p>
+<p>    联系电话：010-66597414 66597420</p>
+<p>    传 真：010-66026865</p>
+<p style="TEXT-ALIGN: right" align="right">    国家能源局</p>
+<p style="TEXT-ALIGN: right" align="right">    2013年10月30日</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

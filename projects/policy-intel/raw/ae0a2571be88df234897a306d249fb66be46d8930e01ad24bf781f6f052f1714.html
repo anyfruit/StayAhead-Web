@@ -1,0 +1,224 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="135222958.13.102.0"/><meta name="pageid" content="11200.1157.0.0.1116451.0.0.0.0.0.116011.135222958"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="访中国科学院院士、国家能源局能源互联网专家咨询组组长周孝信" />
+<meta name="PubDate" content="2016-03-25 14:19:36" />
+<meta name="ContentSource" content="中国电力报" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+访中国科学院院士、国家能源局能源互联网专家咨询组组长周孝信---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+访中国科学院院士、国家能源局能源互联网专家咨询组组长周孝信
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2016-03-25
+</span>
+<span class="author">
+来源：中国电力报
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: left" align="left">   <strong> 开栏的话：</strong>国家发展改革委、国家能源局、工业和信息化部前不久联合印发《关于推进“互联网＋”智慧能源发展的指导意见》，明确提出“互联网＋”智慧能源 （能源互联网）是一种互联网与能源生产、传输、存储、消费以及能源市场深度融合的能源产业发展新形态，对提高可再生能源比重，促进化石能源清洁高效利用，推动能源市场开放和产业升级具有重要意义。为促进能源系统更好地把握《意见》内涵，即日起，陆续推出《中国电力报》系列报道——“解读‘互联网＋’智慧能源”，敬请关注。</p>
+<p style="TEXT-ALIGN: center" align="center"><strong>重在解决能源转型两大关键问题</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>    ——访中国科学院院士、国家能源局能源互联网专家咨询组组长周孝信</strong></p>
+<p></p>
+<p>    <strong>中国电力报：</strong>请您谈一谈我国发展“互联网+”智慧能源的总体思路，在具体组织实施过程中应注意哪些问题？“互联网+”智慧能源对能源革命的支撑作用主要体现在哪些方面？</p>
+<p>    <strong>周孝信：</strong>最近，国家发展改革委、国家能源局和工信部联合发布《关于推进“互联网+”智慧能源发展的指导意见》，这是推进我国能源革命，构建清洁低碳、安全高效现代能源体系的重要举措。我认为，在我国发展能源互联网，首要的任务是解决我国能源转型的两大关键问题，一是改变我国以化石能源为主的能源结构，加快开发利用可再生能源，实现我国能源系统清洁低碳的目标；二是大幅度提高能源的综合利用效率，实现我国能源系统安全高效的目标。</p>
+<p>    当前，智能电网的研究、开发和应用在全国广泛展开。我理解，智能电网是能源互联网的主干网络和可提供各类能源供需协调互动的平台；能源互联网更为强调能源系统和能源市场与信息互联网的深度融合，注重能源电力市场的交易开放和产业升级。在一定意义上，能源互联网可以看作是智能电网在广泛能源领域的扩展，是承载能源革命目标的新一代的能源系统。因此，能源互联网的发展应充分利用智能电网的已有成果，并与当前的智能电网开发应用统一规划、协同发展。</p>
+<p>    <strong>中国电力报：</strong>促进“多能协调”，提升能源生产环节“智能化”，是“互联网+”智慧能源的重要内容。请问，应如何促进“多能协调”发展，转化利用弃风、弃光能量，支持一次、二次能源转化互补要重点解决哪些问题？</p>
+<p>    周孝信：当前，在我国大力发展水电、风电、光电等可再生能源的过程中，遇到上网、消纳的难题，弃风、弃光甚至弃水严重，制约了可再生能源的进一步发展。能源互联网倡导和推进多能协同互补，在大规模集中开发地区，除加快电力外送通道建设外，也可以利用弃风、光、水电制氢、供热，发展风电、清洁煤电协同的高耗能产业综合利用，研发采用清洁煤电高效深度调峰技术，这些措施的实施，都可以显著提高可再生能源的开发利用水平；在能源电力受端地区，发展清洁能源热电冷联产系统，分布式光伏、风电及天然气的电、冷、热综合利用等，都能大幅度提高能源综合利用效率。当然要实现不同形式能源相互转化、高效利用，还要解决技术和市场方面的一系列难题，特别需要克服我国长期存在的各类能源计划单列、条块分割，缺乏有效的能源市场配置等系统性缺陷。</p>
+<p>    <strong>中国电力报：</strong>在能源传输、存储“智能化”方面，电网承载着哪些使命？如何理解“新一代能源系统应以电力为中心”？</p>
+<p>    <strong>周孝信：</strong>电气化是二十世纪对人类社会生活影响最大的工程技术成就之一，支撑电力系统的电网也是世界上最大的人造网络系统之一。我国经过几十年的发展，各电压等级的电网已覆盖城乡，深入千家万户。当前我国传统能源中煤炭约50%的产量转化为电，未来这一比例会逐步提高；而各种风能、太阳能等可再生能源绝大部分也要转化为电加以利用。未来新一代能源系统首先是以高比例可再生能源电力的开发利用为特征。因此，新一代能源系统应以电力为中心，实现多种清洁能源协同互补，提高能源的清洁高效利用水平。电网的一次系统承担传输电能的任务，同步建设的二次通信系统已形成功能强大的信息网络，与专业信息通信系统结合延伸，成为与一次能源系统协同的信息通信基础设施，这对于营造开放共享的能源互联网生态体系，建立新型能源市场交易体系和商业运营平台，发展分布式能源、储能和电动汽车应用、智慧用能和增值服务、绿色能源灵活交易、能源大数据服务应用等新模式和新业态发挥关键作用。</p>
+<p>    <strong>中国电力报：</strong>在提高能源消费“智能化”方面，怎样才能实现社会用能效率最优？我国在“互联网+”智慧能源的新模式、新业态方面有何最新进展？国外发展情况如何？</p>
+<p>    <strong>周孝信：</strong>在能源消费方面，能源互联网的消费新模式，对实现社会能效最优起到的作用可能更大。欧美发达国家已将发展智能电网纳入国家战略，并在资金、政策上面给予了大量的支持。发达国家的智能电网概念，不仅关注电力系统本身结构和运行模式的转变，更加关注各类能源的综合利用，以及能源系统构架的顶层优化设计问题。多种能源综合利用成为世界各国研究的关注焦点，主要目标是在近年来智能电网研究的基础上综合电网、气网、热网、交通网等，建立智能能源网，以便得到更高的能源全局效率。</p>
+<p>    我国为了应对能源资源约束日益加剧、生态环境问题突出的一系列新挑战，在大力发展可再生能源、推动化石能源清洁高效开发利用、提高能源利用效率等方面做了卓有成效的工作，并通过973、863等科技计划对智能电网、煤炭清洁高效利用、综合高效能源动力装置研发等研究和应用分别给予了支持，取得了显著的成效。在分布式可再生能源微网、电动汽车智能交通、智能绿色建筑等方面的研发示范也都有很大进展。</p>
+<p>    <strong>中国电力报：</strong>对于推进能源与信息的深度融合，营造“开放共享”的能源互联网生态体系，您有何建议？如何以“互联网思维”改造传统电力系统？</p>
+<p>    <strong>周孝信：</strong>传统电力系统中各类一次能源发电和分散布局的电源结构（骨干电源为主）通过大规模互联的输配电网络，连接千家万户使用，具有天然的网络化基本特征。传统电力系统终端用户用电早已实现“即插即用”，电力用户不需要知道它所用电是哪家电厂发出的，只需根据需要从网上取电，具有一定程度的开放和分享的互联网特征。然而传统电力系统不支持多种能源相互转化和互补，不适应高比例分布式清洁能源电力的接入，综合能源利用效率和可再生能源占比的提高受到限制；长期以来“重发轻供、不管用”的思维模式，忽视与终端用户的交流与互动；高度集中统一的管理、调度、控制模式也不适应大量分布式发电、高效用能用电系统的发展趋势和市场化运作。</p>
+<p>    以“互联网思维”改造传统电力系统，就是要大力推进能源与信息的深度融合，发挥电力系统覆盖面宽、能量和信息一起传输的独特网络优势，克服传统思维的局限和存在的薄弱环节，构建骨干电源与分布式电源结合、主干网与局域网微网协调、多种能源优化互补、供需互动开放共享的能源系统和生态体系。</p>
+<p>    构建这一系统的三个层次的要点：一是实现多能源互联互通，提高一次和二次能源的综合利用效率；二是借鉴互联网及其扩展的网络技术：即插即用、能源路由器，以及大数据、云计算等技术对能源系统特别是分布式可再生能源、微网及用户在能源生产、消费、市场管理和服务的支持；三是以用户为中心，催生能源生产、消费、服务的新业态和商业模式。</p>
+<p>    <strong>中国电力报：</strong>您认为，应如何克服我国长期存在的各类能源计划单列，条块分割，缺乏有效的能源市场配置等系统性缺陷？对于提高能源综合效率，“互联网+”智慧能源将起到哪些支撑作用？</p>
+<p>    <strong>周孝信：</strong>能源互联网的实施和有效发展，除需要开展科技研发攻关，提供高科技的软硬件支撑，实施示范推广外，关键是要通过深化改革，克服各类能源计划单列，条块分割，缺乏有效的能源市场配置等系统性缺陷。中央9号文关于新增配电和售电改革，建立区域电力交易中心等举措提供了克服体制机制性问题的新契机。个人认为要从底层示范工程做起，逐个克服遇到的困难和问题，以便在不断积累后实现整体突破。(记者 陈学婧)</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001352229581</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001352229581")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001352229581" border="0" /></noscript></div>   </body>
+</html>

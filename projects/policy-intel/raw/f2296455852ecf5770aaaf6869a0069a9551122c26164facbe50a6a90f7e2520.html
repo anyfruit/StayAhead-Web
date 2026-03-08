@@ -1,0 +1,239 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="135893950.11.9527.0"/><meta name="pageid" content="11200.1157.0.0.1117575.0.0.0.0.0.11247.135893950"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局关于“互联网+”智慧能源（能源互联网）</br>示范项目评审办法的公示" />
+<meta name="PubDate" content="2016-12-09 19:49:39" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局关于“互联网+”智慧能源（能源互联网）示范项目评审办法的公示---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局关于“互联网+”智慧能源（能源互联网）</br>示范项目评审办法的公示
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2016-12-09
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>    为落实《关于推进“互联网+”智慧能源发展的指导意见》（发改能源[2016]392号）和国务院第138次常务会议的部署，有效促进能源和信息深度融合，推动能源领域结构性改革，国家能源局以《国家能源局关于组织实施“互联网+”智慧能源（能源互联网）示范项目的通知》（国能科技[2016]200号）公开组织申报“互联网+”智慧能源（能源互联网）示范项目。为保障示范项目的顺利进行，国家能源局能源节约和科技装备司拟定了《“互联网+”智慧能源（能源互联网）示范项目评审办法》，现予以公示，公示期为2016年12月9日至12月16日。</p>
+<p>    公示期间，任何单位或个人可对公示内容提出书面异议。异议材料应注明真实姓名和联系方式，提出异议的单位或个人应对异议材料的真实性和可靠性负责。对匿名或无具体事实依据的异议，以及涉及自身利益的不正当要求，不予受理。</p>
+<p>    联系方式：</p>
+<p>    010-88656858 010-88656085</p>
+<p></p>
+<p style="TEXT-ALIGN: right" align="right">    能源节约和科技装备司     </p>
+<p style="TEXT-ALIGN: right" align="right">    2016年12月9日        </p>
+<p style="TEXT-ALIGN: center" align="center"><strong>“互联网+”智慧能源（能源互联网）</strong></p>
+<p style="TEXT-ALIGN: center" align="center"><strong>示范项目评审办法</strong></p>
+<p></p>
+<p>各省、自治区、直辖市及计划单列市发展改革委（能源局）、新疆生产建设兵团发展改革委，各有关中央企业及相关单位：</p>
+<p>    为落实《关于推进“互联网+”智慧能源发展的指导意见》（发改能源[2016]392号，以下简称《指导意见》）和《国家能源局关于组织实施“互联网+”智慧能源（能源互联网）示范项目的通知》（国能科技[2016]200号，以下简称《通知》）要求，保障示范项目的顺利进行，特制定如下办法组织开展示范项目申请报告的评审工作。</p>
+<p><strong>    一、评审原则</strong></p>
+<p>    示范项目评审以创新性、代表性、必要性、可行性和经济性为依据，具体如下：</p>
+<p>    示范项目的创新性。示范项目在技术手段、运营机制、商业模式等方面应具备一定的创新特征，可以起到产业示范引领作用。</p>
+<p>    示范项目的代表性。示范项目具备能源互联网产业的示范意义，可复制、可推广。</p>
+<p>    示范项目的必要性。示范项目应满足《通知》的要求，具备能源互联网的典型特征，符合能源互联网的建设目的。示范项目应符合《指导意见》的要求,能够在2018年底之前基本建设完成。</p>
+<p>    示范项目的可行性。示范项目应具备相应的实施基础、技术条件、政策环境；技术方案、商业模式、示范内容可落地、可操作。</p>
+<p>    示范项目的经济性。示范项目应具备良好的经济效益和财务指标，具备可持续发展的特征，项目相关各方的投资计划应清晰可信。</p>
+<p><strong>    二、评审方法</strong></p>
+<p>    由国家能源互联网产业及技术创新联盟秘书处单位清华大学能源互联网创新研究院在国家能源局的监督和指导下进行评审的组织工作。评审专家根据我局专家库在随机抽取的基础上产生，与参评项目有利益关系的评审专家对项目的评审实行回避制度。</p>
+<p>    评审共分三个阶段进行：</p>
+<p><strong>    (一)预备</strong></p>
+<p>    请所有项目申请单位在12月17日前提交项目概要PPT、不多于3000字的文字解释材料，以及不超过8分钟的音频解释材料（可采用嵌入PPT的方式）到指定电子邮箱地址（eiri@tsinghua.edu.cn）。PPT及文字材料，必须严格按照附件提供的模板制作。未按要求及时提供PPT及文字、音频材料的项目申请，将取消下一阶段评审资格。</p>
+<p><strong>    (二)初评</strong></p>
+<p>    对所有示范项目申请材料进行分类、汇总，12月20日前，组织召开闭门评审会。针对项目分类，将专家分为若干个小组，每个专家小组的人数为单数，不少于五名。各专家小组从创新性、代表性、必要性、可行性、经济性五大方面，对相应类别所有通过资格审核的项目申请进行分级评价与排序，并填写评审意见。评分表见附件。项目申请的得分，取专家组专家评分的平均分。</p>
+<p>    汇总、整理专家初评结果，经由我局确定每个分类的示范项目申请进入终评的个数和名单，通知相应申报单位准备答辩。</p>
+<p><strong>    (三)终评</strong></p>
+<p>    12月31日前，组织召开闭门答辩会，从专家库抽取七名（含）以上专家（专家数量为单数），形成答辩委员会，对所有进入终评的项目申请进行质询、答辩，形成终评意见并上报我局。</p>
+<p><strong>    三、评审核准</strong></p>
+<p>    我局对终评意见进行核准，根据国家能源互联网产业和技术发展的战略布局，确定通过评审的示范项目，并给出批复的意见和建议。</p>
+<p> </p>
+<p>    附件：<a href="../../135893950_14812839976611n.ppt" target="_blank"><font color="blue">1.能源互联网示范项目申请概要PPT模板</font></a></p>
+<p>    <a href="../../135893950_14812840366931n.doc" target="_blank"><font color="blue">2.能源互联网示范项目申请解释文字模板</font></a></p>
+<p>    <a href="../../135893950_14812840650781n.doc" target="_blank"><font color="blue">3.能源互联网示范项目申请评分表</font></a></p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001358939501</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001358939501")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001358939501" border="0" /></noscript></div>   </body>
+</html>

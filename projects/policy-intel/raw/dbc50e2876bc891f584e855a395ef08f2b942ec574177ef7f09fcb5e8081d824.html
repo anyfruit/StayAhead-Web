@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="138849458.12.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.114632.138849458"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="《关于加快煤矿智能化发展的指导意见》的政策解读" />
+<meta name="PubDate" content="2020-03-06 11:58:58" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+《关于加快煤矿智能化发展的指导意见》的政策解读---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+《关于加快煤矿智能化发展的指导意见》的政策解读
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2020-03-06
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　为贯彻党中央国务院关于人工智能的决策部署，推动智能化技术与煤炭产业融合发展，提升煤矿智能化水平，促进我国煤炭工业高质量发展。2020年3月，由国家发展改革委、能源局、应急部、煤监局、工信部、财政部、科技部、教育部8部委联合印发了《<a href="http://www.nea.gov.cn/2020-03/03/c_138838778.htm" target="_blank"><font color="blue">关于加快煤矿智能化发展的指导意见</font></a>》（以下简称《指导意见》）。现从四个方面对《指导意见》进行政策解读。</p>
+<p>　　<strong>一、《指导意见》出台背景、重要性和必要性</strong></p>
+<p>　　党的十九大报告提出，“加快建设制造强国，加快发展先进制造业，推动互联网、大数据、人工智能和实体经济深度融合”。十九届四中全会决定提出，“建立健全运用互联网、大数据、人工智能等技术手段进行行政管理的制度规则”。习近平总书记在2018年10月31日主持中共中央政治局第九次集体学习时，对“把握数字化、网络化、智能化融合发展契机”作出了重要论述。国家能源局认真学习贯彻习近平总书记的重要论述，深刻认识加快发展新一代人工智能的重大意义，紧密结合能源工作实际，深入推进新一代人工智能与能源发展及能源行业管理服务深度融合。</p>
+<p>　　煤炭行业作为我国重要的传统能源行业，是我国国民经济的重要组成部分，其智能化建设直接关系我国国民经济和社会智能化的进程。煤矿智能化是煤炭工业高质量发展的核心技术支撑，将人工智能、工业物联网、云计算、大数据、机器人、智能装备等与现代煤炭开发利用深度融合，形成全面感知、实时互联、分析决策、自主学习、动态预测、协同控制的智能系统，实现煤矿开拓、采掘（剥）、运输、通风、洗选、安全保障、经营管理等过程的智能化运行，对于提升煤矿安全生产水平、保障煤炭稳定供应具有重要意义。</p>
+<p>　　当前，地方政府和煤炭企业高度重视煤炭行业高质量发展，行业自动化、信息化水平不断提升，对通过智能化来提升煤矿安全也做了有益的尝试和探索，建成了一批无人开采工作面，一些省份还出台了有关煤矿智能化发展的指导文件，为推动煤矿智能化发展奠定了一定的基础，营造了良好氛围。但目前智能化建设工作存在研发滞后于企业发展需求、智能化建设技术标准与规范缺失、技术装备保障不足、研发平台不健全、高端人才匮乏等问题。为统一思想、凝聚共识，加快推动煤矿智能化发展，由国家发展改革委、能源局等8个部委联合印发《指导意见》。</p>
+<p>　　<strong>二、煤矿智能化发展的指导思想、原则和目标</strong></p>
+<p>　　加快煤矿智能化发展的指导思想是：以习近平新时代中国特色社会主义思想为指导，深入贯彻落实“四个革命、一个合作”能源安全新战略，坚持新发展理念，坚持以供给侧结构性改革为主线，坚持以科技创新为根本动力，推动智能化技术与煤炭产业融合发展，提升煤矿智能化水平，促进我国煤炭工业高质量发展。</p>
+<p>　　煤矿智能化发展应遵循的4项基本原则：一是坚持企业主导与政府引导；二是坚持立足当前与谋划长远；三是坚持自主创新与开放合作；四是坚持典型示范与分类推进。</p>
+<p>　　煤矿智能化发展的3个阶段性目标：即到2021年，建成多种类型、不同模式的智能化示范煤矿，初步形成煤矿开拓设计、地质保障、生产、安全等主要环节的信息化传输、自动化运行技术体系，基本实现掘进工作面减人提效、综采工作面内少人或无人操作、井下和露天煤矿固定岗位的无人值守与远程监控。到2025年，大型煤矿和灾害严重煤矿基本实现智能化，形成煤矿智能化建设技术规范与标准体系，实现开拓设计、地质保障、采掘（剥）、运输、通风、洗选物流等系统的智能化决策和自动化协同运行，井下重点岗位机器人作业，露天煤矿实现智能连续作业和无人化运输。到2035年，各类煤矿基本实现智能化，构建多产业链、多系统集成的煤矿智能化系统，建成智能感知、智能决策、自动执行的煤矿智能化体系。</p>
+<p>　　<strong>三、煤矿智能化发展的主要任务</strong></p>
+<p>　　《指导意见》明确了煤矿智能化发展的10项主要任务：一是加强顶层设计，科学谋划煤矿智能化建设。研究制定煤矿智能化发展行动计划，鼓励地方政府研究制定煤矿智能化发展规划，支持煤炭企业制定和实施煤矿智能化发展方案。二是强化标准引领，提升煤矿智能化基础能力。加快基础性、关键技术标准和规范制修订，开展煤矿智能化标准体系建设专项工作。三是推进科技创新，提高智能化技术与装备水平。加强煤矿智能化基础理论研究，加强关键共性技术研发，推进国家级重点实验室等技术创新研发平台建设，加快智能工厂和数字化车间建设。四是加快生产煤矿智能化改造，提升新建煤矿智能化水平。对具备条件的生产煤矿进行智能优化提升，推行新建煤矿智能化设计，鼓励具有严重灾害威胁的矿井加快智能化建设。五是发挥示范带动作用，建设智能化示范煤矿。凝练出可复制的智能化开采模式、技术装备、管理经验等，并进行推广应用。六是实施绿色矿山建设，促进生态环境协调发展。坚持生态优先，推进煤炭清洁生产和利用，积极推进绿色矿山建设。七是推广新一代信息技术应用，分级建设智能化平台。探索建立国家级煤矿信息大数据平台，鼓励地方政府有关部门建设信息管理云平台，推进煤炭企业建立煤矿智能化大数据应用平台。八是探索服务新模式，持续延伸产业链。推动煤矿智能化技术开发和应用模式创新，打造煤矿智能装备和煤矿机器人研发制造新产业，建设具有影响力的智能装备和机器人产业基地。九是加快人才培养，提高人才队伍保障能力。支持和鼓励高校加强煤矿智能化相关学科专业建设，培育一批具备相关知识技能的复合型人才，创新煤矿智能化人才培养模式，共建示范性实习实践基地。十是加强国际合作，积极参与“一带一路”建设。开展跨领域、跨学科、跨专业协同合作，支持共建技术转移中心。加强与“一带一路”共建国家能源发展战略对接，构建煤矿智能化技术交流平台。</p>
+<p>　　<strong>四、落实《指导意见》的保障措施</strong></p>
+<p>　　《指导意见》提出了5个方面的保障措施：一是强化法律法规保障，深化标准化工作改革。加强部门协同，加快相关法律、法规、规章、标准和政策的制修订工作，健全煤矿智能化标准体系，推进我国煤矿智能化标准的国际化进程。二是加大政策支持力度，建立智能化发展长效机制。对验收通过的智能化示范煤矿，给予产能置换、矿井产能核增等方面的优先支持。对新建的智能化煤矿，在规划和年度计划中优先考虑。将煤矿相关智能化改造纳入煤矿安全技术改造范围，鼓励金融机构加大对智能化煤矿的支持力度，鼓励企业发起设立相关市场化基金。三是加强知识产权保护，增强核心技术可控能力。加强共性关键技术领域高质量、高价值专利培育和保护，鼓励构建煤矿智能化建设知识产权保护体系，鼓励和支持企业运用知识产权参与市场竞争，培育一批具备煤矿智能化知识产权优势的煤炭企业。四是凝聚各方共识，促进智能化跨界合作。在国家和省级有关部门指导下，以行业协会、研究机构、科技企业、设计院、高校、金融、装备厂商和煤炭企业等为主体，组建煤矿智能化创新联盟和区域性创新机构，充分发挥各自专业领域优势，实现协同创新、跨界融合发展，为煤矿智能化建设提供支撑。五是加强组织领导，形成智能化发展整体合力。建立煤矿智能化建设工作机制，地方政府有关部门要结合本地区实际情况出台落实意见。加强煤矿智能化发展相关政策的宣传和解读，宣传推广煤矿智能化发展的经验和成果，营造煤矿智能化发展的良好氛围。</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<div style="display:none"><div id="fwl">010090050000000000000000011100001388494581</div><script type="text/javascript" src="//webd.home.news.cn/webdig.js?z=1"></script><script type="text/javascript">wd_paramtracker("_wdxid=010090050000000000000000011100001388494581")</script><noscript><img src="//webd.home.news.cn/1.gif?z=1&_wdxid=010090050000000000000000011100001388494581" border="0" /></noscript></div>   </body>
+</html>

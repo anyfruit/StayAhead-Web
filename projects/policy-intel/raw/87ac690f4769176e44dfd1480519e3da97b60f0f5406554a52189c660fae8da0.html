@@ -1,0 +1,239 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局2014年政府信息公开工作年度报告</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">政府信息公开年度报告的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局2014年政府信息公开工作年度报告 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">2015-03-30 </td>
+        <td width="66" bgcolor="#EEFCFF" align="left" class="STYLE9"><span class="STYLE10">主办单位:</span></td>
+        <td width="311" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><div class=TRS_Editor><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong>国家能源局2014年政府信息公开工作</strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong>年 度 报 告</strong></font></p><p align="center">&nbsp;</p><p align="justify"><font style="line-height: 200%">　　<font style="font-size: 12pt"><font style="font-size: 14pt"><font style="font-size: 12pt"><strong style="font-size: 12pt">编者按：</strong>根据《中华人民共和国政府信息公开条例》（以下简称《条例》）第三十一条规定，各行政机关应当在每年3月31日前公布本行政机关的政府信息公开工作年度报告，据此并结合我局2014年政府信息公开工作实际，我们对我局政府信息公开工作进行了梳理，在此基础上起草了我局2014年政府信息公开工作年度报告，经国家能源局领导审核批准，在网站上对社会公开。</font></font></font></font></p><p align="justify"><font style="line-height: 200%"><font style="font-size: 12pt">　　本年度报告是根据《条例》的要求，由国家能源局编制的。全文包括政府信息主动公开情况、政府信息依申请公开情况、政府信息公开收费及行政复议情况等内容。在国家能源局网站上可下载本报告的电子版，如对本报告有疑问，请邮件联系：</font><a href="mailto:nea@nea.gov.cn"><font style="font-size: 12pt">nea@nea.gov.cn</font></a><font style="font-size: 12pt">.</font></font></p><p align="justify"><font style="font-size: 12pt">&nbsp;</font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　2014年，国家能源局全面贯彻落实《国务院办公厅关于印发2014年政府信息公开工作要点的通知》（国办发〔2014〕12号）、《国务院办公厅关于加强和规范政府信息公开情况统计报送工作的通知》（国办发〔2014〕32号）的要求，不断拓展公开内容，创新公开形式，完善公开制度，强化公开监督，政府信息公开工作取得了较大进展。</font></p><p align="justify"><font style="line-height: 200%"><font style="font-size: 12pt"><font style="font-size: 14pt"><font style="font-size: 12pt">　　<strong style="font-size: 12pt">一、政府信息主动公开情况</strong></font></font></font></font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　我局对涉及群众切身利益、需要社会广泛知晓或参与的政府信息，按照依法、准确、及时、便民的原则，通过门户网站、新闻媒体等多种方式及时主动向社会公开，扎实做好政府信息主动公开工作。</font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　<strong style="font-size: 12pt">一是主动公开信息133篇。</strong>公开项目审批（核准）类信息30篇；关于进一步落实分布式光伏发电有关政策的通知、国家能源局关于调控煤炭总量优化产业布局的指导意见、关于开展新建电源项目投资开发秩序专项监管工作的通知、关于印发全国海上风电开发建设方案（2014-2016）的通知等政策法规类信息75篇；国家能源局公告13篇；监管报告8篇；2014年部门预算以及2013年部门决算信息2篇；其他信息5篇。</font></p><p align="center"><font style="font-size: 12pt"><img style="border-top-width: 0px; border-left-width: 0px; font-size: 12pt; border-bottom-width: 0px; border-right-width: 0px" alt="" oldsrc="W020150330382137318916.gif" src="./W020150330382137318916.gif" /></font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　<strong style="font-size: 12pt">二是加强能源行业重大事件、会议、活动的新闻宣传。</strong>认真做好我局举办的重要会议和局领导外事、调研、出访等活动的动态报道，以及能源产业政策、形势分析、行业监管信息的发布与解读。全年在门户网站发布新闻通稿、解读稿、图片和视频新闻等300余条。对《能源发展战略行动计划（2014-2020年）》、《全国煤电节能减排升级与改造行动计划》、《电力企业大气污染防治驻点河北专项监管报告》等重要文件和政策措施，通过媒体通气会、书面答记者问或接受媒体采访等方式进行深入解读和说明，取得了较好的舆论引导效果。</font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　<strong style="font-size: 12pt">三是加强门户网站栏目建设和内容发布。</strong>在门户网站加载3000多篇信息；开设了“深入开展党的群众路线教育实践活动”、“全面解决无电人口用电问题”、“促进光伏产业健康发展”、“全国煤炭生产能力公告”、“核电科普和核安全知识宣传”、“廉政教育大家谈”等专栏，网站累计访问量4亿多次，日均40多万次，为加强能源舆论引导发挥了显著作用。</font></p><p align="justify"><font style="line-height: 200%"><font style="font-size: 12pt"><font style="font-size: 14pt"><font style="font-size: 12pt">　　<strong style="font-size: 12pt">二、政府信息依申请公开情况</strong></font></font></font></font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　2014年以来，在我局政府信息公开领导小组的领导下，按照《条例》以及信息公开制度规定，我局坚持方便群众知情、便于群众监督的原则，拓宽工作领域，深化工作内容，不断满足公民、法人和其他组织的生产、生活需要。</font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　<strong style="font-size: 12pt">一是坚持创新载体。</strong>充分发挥门户网站政府信息公开专栏的作用，及时更新政府信息公开目录，并接受处理公众的网上申请；网上信访专栏接收公众信访与咨询645件，皆认真答复；门户网站联络邮箱和局长信箱接受网民来信2000余封，除一些重复、无效邮件外，对600多封咨询、建议、采访、交流等邮件及时回复。</font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　<strong style="font-size: 12pt">二是认真处理政府信息公开申请。</strong>2014年我局共收到政府信息公开申请108件。按申请主体划分，公民个人申请104件，其他组织申请4件。按申请方式划分，通过网络申请数92件，通过信函申请数16件。属于我局职责范围内的申请主要涉及项目审批（核准）信息以及有关能源政策。</font></p><p align="center"><font style="font-size: 12pt"><img style="border-top-width: 0px; border-left-width: 0px; font-size: 12pt; border-bottom-width: 0px; border-right-width: 0px" alt="" oldsrc="W020150330382137322743.gif" src="./W020150330382137322743.gif" /></font></p><p align="center"><font style="font-size: 12pt"><img style="border-top-width: 0px; border-left-width: 0px; font-size: 12pt; border-bottom-width: 0px; border-right-width: 0px" alt="" oldsrc="W020150330382137322221.gif" src="./W020150330382137322221.gif" /></font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　对所有收到的申请我局均按有关规定进行了认真处理，截止报告日期全部按时答复，办结率100%。其中属于已主动公开范围数17件，同意公开答复数37件，同意部分公开答复数1件，不同意公开答复数4件，不属于我局公开数32件，申请信息不存在数9件，告知作出更改补充数7件，告知通过其他途径办理数1件。</font></p><p align="center"><font style="font-size: 12pt"><img style="border-top-width: 0px; border-left-width: 0px; font-size: 12pt; border-bottom-width: 0px; border-right-width: 0px" alt="" oldsrc="W020150330382137336641.gif" src="./W020150330382137336641.gif" /></font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%"><strong style="font-size: 12pt">　　三、政府信息公开收费及减免情况</strong></font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　2014年我局依申请公开信息全部为无偿提供，未开展收费项目。</font></p><p align="justify"><font style="line-height: 200%"><font style="font-size: 12pt"><font style="font-size: 14pt"><font style="font-size: 12pt">　<strong style="font-size: 12pt">　四、因政府信息公开引起的行政复议及行政诉讼情况</strong></font></font></font></font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　2014年我局未发生涉及政府信息公开的行政复议和行政应诉案件。</font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%"><strong style="font-size: 12pt">　　五、扎实推进制度建设，依法推进政府信息公开</strong></font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　为保障社会公众依法获取政府信息的权益，2014年，我局加强对信息公开条例的贯彻落实，深入推进政府信息公开工作：</font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　一是推进行政审批网上办事系统建设。在门户网站推出行政审批事项在线办事系统，向社会公开我局行政审批事项的政策法规、审批流程、申请条件、所需材料以及审批结果等，向申请人公开项目在我局办理期间的进展情况，坚持保障人民群众的知情权和监督权，把公开透明的要求贯穿于政务服务各个环节。</font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　二是进一步扩大公开渠道。实现我局职责范围内所有行政许可事项、政府信息公开工作进驻国家发改委政务服务大厅；梳理完成所有进驻事项办事指南并在门户网站向社会公布，实现我局政务服务大厅行政审批和政府信息公开窗口顺利开张；制定《国家能源局驻委政务服务大厅内部工作规则（试行）》以及《国家能源局驻委政务服务大厅窗口办事规则》，规范我局政务服务大厅办事窗口相关工作。</font></p><p align="justify"><font style="font-size: 12pt; line-height: 200%">　　三是不断完善政府信息公开制度。制定《国家能源局政府信息公开实施办法》（国能综字〔2014〕174号），印发《国家能源局综合司关于进一步规范政务公开工作的实施意见》（国能综字〔2014〕633号），重新梳理《国家能源局政府信息公开指南》和政府信息公开目录，进一步完善政府信息公开申请的受理、审查、处理和答复等各个环节工作机制，确保信息公开工作有序开展。</font></p><p align="justify"><font style="font-size: 12pt">&nbsp;</font></p><p align="justify"><font style="font-size: 12pt">&nbsp;</font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">　　国家能源局政府信息公开工作领导小组办公室&nbsp;&nbsp;&nbsp;&nbsp; </font></p><p align="right"><font style="line-height: 200%"><font style="font-size: 12pt">　　2015年3月30日</font>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </font></p></div></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div class="article-other">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

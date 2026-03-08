@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局 工业和信息化部 国家认监委 关于促进先进光伏技术产品应用和产业升级的意见 国能新能【2015】194号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局 工业和信息化部 国家认监委 关于促进先进光伏技术产品应用和产业升级的意见 国能新能【2015】194号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2015-00054 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2015-06-01 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" oldsrc="W020150608591424122921.jpg" src="./W020150608591424122921.jpg" /></font></p><p align="center"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">国能新能【2015】194号 </font></p><p align="center"><font face="楷体_GB2312" size="3"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" oldsrc="W020150608591424215601.jpg" src="./W020150608591424215601.jpg" /></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong>国家能源局 工业和信息化部 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong>国家认监委 关于促进先进光伏 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong>技术产品应用和产业升级的意见 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">各省、自治区、直辖市及新疆生产建设兵团发展改革委（能源局）、工业和信息化主管部门、质监局，国家能源局各派出机构，国家电网公司、南方电网公司，华能集团、国电集团、大唐集团、华电集团、中电投集团、神华集团、中节能集团、中核集团、中广核集团、中电建集团、中能建集团: </font></p><p><font style="font-size: 12pt; line-height: 200%">　　2013年国务院发布《关于促进光伏产业健康发展的若干意见》（国发[2013]24号）以来，我国光伏技术进步明显加快，市场规模迅速扩大，为光伏产业发展提供了有力的市场支撑。与此同时，也出现了部分落后产能不能及时退出市场、先进技术产品无法进入市场、光伏产业整体技术升级缓慢、光伏发电工程质量存在隐患等问题。为促进先进光伏技术产品应用和产业升级，加强光伏产品和工程质量管理，现提出以下意见： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>一、发挥市场对技术进步的引导作用</strong>。充分发挥市场配置资源的决定性作用，提高光伏产品市场准入标准，引导光伏技术进步和产业升级。根据不同发展阶段的光伏技术和产品，采取差别化的市场准入标准，支持先进技术产品扩大市场，加速淘汰技术落后产品，规范光伏发电技术和质量监督管理。逐步建立光伏产品市场准入标准的循环递进机制，加速光伏发电技术进步和产业升级。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>二、严格执行光伏产品市场准入标准</strong>。自本文件发布之日起，光伏发电项目新采购的光伏组件应满足工业和信息化部《光伏制造行业规范条件》（2015年本）相关产品技术指标要求。其中，多晶硅电池组件和单晶硅电池组件的光电转换效率分别不低于15.5%和16%；高倍聚光光伏组件光电转换效率不低于28%；硅基、铜铟镓硒（CIGS）、碲化镉（CdTe）及其他薄膜电池组件的光电转换效率分别不低于8%、11%、11%和10%；多晶硅、单晶硅和薄膜电池组件自项目投产运行之日起，一年内衰减率分别不高于2.5%、3%和5%，之后每年衰减率不高于0.7%，项目全生命周期内衰减率不高于20%。高倍聚光光伏组件自项目投产运行之日起，一年内衰减率不高于2%，之后每年衰减率不高于0.5%，项目全生命周期内衰减率不高于10%。上述指标将根据产业发展情况适时调整。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>三、实施“领跑者”计划</strong>。国家能源局每年安排专门的市场规模实施“领跑者”计划，要求项目采用先进技术产品。2015年，“领跑者”先进技术产品应达到以下指标：多晶硅电池组件和单晶硅电池组件的光电转换效率分别达到16.5%和17%以上；高倍聚光光伏组件光电转换效率达到30%以上；硅基、铜铟镓硒、碲化镉及其他薄膜电池组件的光电转换效率分别达到12%、13%、13%和12%以上。“领跑者”计划通过建设先进技术光伏发电示范基地、新技术应用示范工程等方式实施。国家能源局提出示范工程的主要技术进步指标、建设规范、运行管理及信息监测等要求。省级能源主管部门通过竞争性比选机制选择技术能力和投资经营实力强的开发投资企业，企业通过市场机制选择达到“领跑者”先进技术指标的产品。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>四、发挥财政资金和政府采购支持光伏发电技术进步的作用</strong>。国家支持的解决无电人口用电、偏远地区缺电问题和光伏扶贫等公益性项目、国家援外项目、国家和各级能源主管部门组织实施的各类光伏发电应用示范项目、各级地方政府使用财政资金支持的光伏发电项目以及在各级政府机构建筑设施上安装的光伏发电项目，优先采用“领跑者”先进技术产品。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>五、加强光伏产品检测认证</strong>。加强光伏产品检测认证能力建设，逐步提高光伏产品认证标准，提高光伏行业国际标准制定和国际互认能力。光伏组件生产企业应具备组件及其使用材料的产品试验、例行检验所必须的检测能力。企业生产的关键产品必须通过第三方检测认证，并由第三方检测认证机构公布检测认证结果。光伏组件生产企业在产品说明书中应明确多晶硅、电池片、玻璃、银浆、EVA、背板等关键原辅材料的来源信息，确保进入市场的光伏产品必须是经过检测认证且达标的产品。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>六、加强工程产品质量管理</strong>。光伏发电项目采用的光伏组件、逆变器及关键产品，须通过国家认监委批准的认证机构认证且与认证送检产品保持一致。各光伏发电开发投资企业应建立光伏发电关键设备的技术及质量管理制度，在产品招标采购、到货验收、竣工验收环节，对光伏产品技术指标提出明确的要求。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>七、加强技术监测和监督</strong>。国家能源局、工业和信息化部和国家认监委等部门定期组织有关单位对光伏市场产品开展技术质量检查，重点检查光伏产品关键技术性能和产品质量，完善技术质量管理政策，检查结果向社会公布。对产品未达到市场准入标准的制造企业，予以公告。对国家组织实施的“领跑者”计划项目，委托第三方检测认证机构进行全过程技术监测评价，在工程竣工验收时重点检查是否达到承诺的指标，在工程投产一年后进行后评估并公布评估结果。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>八、完善光伏发电运行信息监测体系</strong>。行业技术支撑单位要按照行业管理有关要求，开展并网运行光伏发电项目建设运行信息统计工作。电网企业要建立和完善并网运行信息监测系统，监测项目输出功率和发电量等数据，保持运行信息的连续性和完整性，配合开展光伏发电技术评价和质量检查信息服务工作。项目单位应向国家可再生能源信息系统报送光伏发电设施的基本信息，包括光伏组件类型、规格、额定功率、安装方式、逆变器型号、系统最大输出功率等。项目设施进行检修和发生故障时，项目单位应按运行规程及时向电网企业通报有关情况。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　附件：主要技术指标说明 </font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">国家能源局 工业和信息化部 国家认监委&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;</font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">　2015年6月1日&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+<li id="id_appendix1"><a href="./P020150608591426319466.doc">主要技术指标说明</a></li>
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

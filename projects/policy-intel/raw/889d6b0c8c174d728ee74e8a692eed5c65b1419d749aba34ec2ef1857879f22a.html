@@ -1,0 +1,139 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head><meta name="source" content="新华网"> <meta name="publishdate" content="2025-04-17"> <meta name="contentid" content="2025041792217a219c364bd3bec5bfbbdf6bbb51"> <meta name="subject" content=""> <meta name="catalogs" content="01009005000"> <meta name="author" content="9802"> <meta name="publishedtype" content="1"> <meta name="filetype" content="0"> <meta name="pagetype" content="1"> <meta name="templateId" content="b5427b58c834414690d6e6f7dca0826e"> <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> <meta name="SiteName" content="国家能源局"> <meta name="SiteDomain" content="www.nea.gov.cn"> <meta name="SiteIDCode" content="bm62000002号"> <div data="datasource:2025041792217a219c364bd3bec5bfbbdf6bbb51" datatype="content"><meta name="ArticleTitle" content="政策解读丨助力我国能源转型 加快构建新一代煤电体系"></div> <div data="datasource:2025041792217a219c364bd3bec5bfbbdf6bbb51" datatype="content"><meta name="PubDate" content="2025-04-17 08:47:12"></div> <div data="datasource:2025041792217a219c364bd3bec5bfbbdf6bbb51" datatype="content"><meta name="ContentSource" content="中国电力报"></div> <meta name="description" content="国家能源网"> <meta name="keywords" content="国家能源网"> <title data="datasource:2025041792217a219c364bd3bec5bfbbdf6bbb51" datatype="content">
+            政策解读丨助力我国能源转型 加快构建新一代煤电体系---国家能源局
+        </title> <link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet"> <link href="http://www.nea.gov.cn/detail/css/cb_videoPlayer.css" rel="stylesheet"> <script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script> <script language="javascript">
+        $(document).ready(function () {
+
+            var lefttmp = new Image();
+            lefttmp.src = "http://www.xinhuanet.com/photo/static/arr_left.cur";
+            var righttmp = new Image();
+            righttmp.src = "http://www.xinhuanet.com/photo/static/arr_right.cur";
+            leng = $("a", $("#div_currpage")).length;
+
+            if (leng != 0)
+            //curr里有a标签==稿件不止一页
+            {
+
+                //看一共有多少个a标签
+                leng = leng - 1;
+                var nextLin = $("a", $("#div_currpage"))[leng].href; //对于多页的情况，取得下一页的地址
+                var oneword = location.href + "#";
+                if (nextLin == oneword) {
+                    leng = leng - 1;
+                    nextLin = $("a", $("#div_currpage"))[leng].href;
+                }
+                var currurl = location
+                    .href; //当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+
+                var underpd = currurl.substring(currurl.indexOf("c_") + 2, currurl.indexOf(".htm"));
+                if (underpd.indexOf("_") == -1) {
+
+                    prevLink = location.href; //如果是文章首页，则左键仍是替换到本页面
+                    nextLink = $("a", $("#div_currpage"))[0].href; //下一页的赋值
+                    setTimeout("window.opener=null;window.location.href='" + nextLink + "'", 60000); //30秒跳转到下一页
+                } else
+                //是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+                {
+                    //当前页分页号判断
+                    var currnum = currurl.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlineindex = currurl.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    //下一页的分页号
+                    var nextnum = nextLin.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlinenext = nextLin.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length - 1;
+
+                    var temp = currurl.substring(underlineindex, currnum); //当前页的分页号
+                    var nexttemp = nextLin.substring(underlinenext, nextnum); //最后a标签的分页号
+                    var boolx = parseInt(temp, 10) > parseInt(nexttemp, 10);
+
+                    if ((boolx) || (undernum == 1)) //末页
+
+                    {
+
+                        if ($("img", $("a", $("#content"))).length == 0) //没有带链接的图片
+
+                        {
+                            prevLink = nextLin;
+                            if (undernum == 1) {
+                                nextLink = nextLin;
+                            } else {
+                                nextLink = prevLink.substr(0, (prevLink.lastIndexOf("_"))) + ".htm";
+                            }
+                            setTimeout("window.opener=null;window.location.href='" + nextLink + "'",
+                                60000); //30秒跳转到下一页
+                        } else //末页正文图片有链接
+                        {
+                            prevLink = nextLin;
+                            nextLink = $("a", $("#content"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        }
+
+                    } else //不是末页
+                    {
+
+                        prevLink = $("a", $("#div_currpage"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        nextLink = nextLin; //把正文最后一个带链接的链接地址赋给下一页
+                    }
+
+                }
+            } else
+            //只有一页
+            {
+                prevLink = location.href;
+                nextLink = location.href;
+            }
+
+            document.onkeydown = pageEvent;
+
+            function pageEvent(evt) {
+                evt = evt || window.event;
+                var key = evt.which || evt.keyCode;
+                if (key == 37) location = prevLink;
+                if (key == 39) location = nextLink;
+            };
+
+            var lefturl = prevLink;
+            var righturl = nextLink;
+            var imgurl = righturl;
+
+            $("#content img").each(function () {
+                var width = $(this).width();
+                var thisImage = $(this);
+                //alert("01");
+                $(thisImage)[0].onmousemove = function () {
+
+                    if (event.offsetX < width / 2) {
+
+                        this.style.cursor = 'url(' + lefttmp.src + '),auto';
+                        imgurl = lefturl;
+                    } else {
+
+                        this.style.cursor = 'url(' + righttmp.src + '),auto';
+                        imgurl = righturl;
+                    }
+
+                }
+
+                $(thisImage)[0].onmouseup = function () {
+                    top.location = imgurl;
+
+                }
+            });
+
+        });
+    </script></head> <body><script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script> <div class="main-colum"><div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> &gt; 正文</div> <div class="channel-page"><div class="article-title" data="datasource:2025041792217a219c364bd3bec5bfbbdf6bbb51" datatype="content"><div class="hr_10"></div> <div class="titles">
+                        政策解读丨助力我国能源转型 加快构建新一代煤电体系
+                    </div> <div class="hr_10"></div> <span class="times">
+                        发布时间：2025-04-17
+                    </span> <span class="author">
+                        来源：中国电力报
+                    </span> <span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span> <div class="arrow"></div></div> <div class="article-box"><div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div id="detail" data="datasource:2025041792217a219c364bd3bec5bfbbdf6bbb51" datatype="content"><div class="article-content"><span id="detailContent"><p>&emsp;&emsp;为深入贯彻党中央、国务院有关决策部署，落实《加快构建新型电力系统行动方案（2024—2027年）》有关要求，夯实煤电兜底保障作用，积极推进煤电转型升级，国家发展和改革委员会、国家能源局制定了《新一代煤电升级专项行动实施方案（2025—2027年）》，以下简称《实施方案》，全面提出了推进新一代煤电体系建设的要求及实施途径，对于实现能源转型、构建新型电力系统具有重要意义。新一代煤电转型升级需要强化以下三个方面的认识：</p><p><strong>&emsp;&emsp;一、 认识新一代煤电在构建新型电力系统中的重要作用</strong></p><p>&emsp;&emsp;持续提高新能源并网比例、推进新型电力系统建设，是减少二氧化碳排放的主要途径。到2023年3月底，我国非化石能源发电装机占总装机容量首次突破50%，风电和太阳能发电量占比从2012年的2.1%提升至2022年的13.4%。非化石能源消费量占一次能源消费比重从2012年的9.7%稳步提高至2022年的17.5%。新能源具有波动性、间隙性、随机性，为应对新能源大比例接入带来的挑战，需要提高煤电灵活性，也需进行新能源和储能的协同发展。间歇和不稳定的新能源可由大容量长时储能消纳，储能系统的建设受到地质条件（压缩空气储能、抽水蓄能）、气候条件、安全性等多因素制约，在没有煤电协助的条件下，没有哪种储能能够解决新能源消纳问题。燃气轮机机组灵活性好，对于天然气资源丰富的国家，燃气轮机发电非常适合消纳新能源。然而，我国基本国情是“富煤贫油少气”，煤电角色需从提供基本电力转变到灵活性电源支撑。《实施方案》指出对煤电机组升级改造、升级新建煤电机组指标体系、研发新一代煤电技术，对于认识新一代煤电在构建新型电力系统中的作用，具有重要意义。</p><p><strong>&emsp;&emsp;二、 探索优化的新一代煤电指标体系</strong></p><p>&emsp;&emsp;经过多年发展，我国超超临界煤电技术等已处于国际领先水平，煤电机组以额定出力作为设计工况，煤电具有一套完整的指标体系。在煤电作为灵活性支撑电源的需求下，现有的煤电指标体系已不能满足要求。《实施方案》从机组调峰负荷范围、变负荷速率、启停调峰、宽负荷高效、安全可靠、清洁降碳、智能运行等七个方面，提出了完善煤电技术指标体系，对煤电机组改造升级及新建机组提出了指导性意见，代表了我国煤电机组今后的发展方向。应该看到，新一代煤电技术指标还需继续完善。煤电、新能源发电和电网构成巨型复杂系统，需耦合电网负荷需求及安全稳定性、新能源出力特性、煤电出力特性，在煤电灵活性、安全性、经济性、碳排放特性等多目标约束条件下，探索出优化的煤电技术指标体系，以指导新一代煤电技术的研发和推广应用。</p><p><strong>&emsp;&emsp;三、 加快新一代煤电关键技术的研发和示范</strong></p><p>&emsp;&emsp;煤电机组大热惯性限制了灵活性水平的发挥，《实施方案》建议，除了对现役机组进行升级改造外，还需研发煤电新技术。煤电灵活性提升对机组安全性和效率提出了挑战，新场景的运行需求对煤电技术提出了不同要求，现有相关技术与装备制约了煤电向“灵活调节”的进一步发展。煤电技术需在以下方向上进行研发：首先，研究煤电机组偏离设计工况、变工况以及低负荷运行等全工况、全流程煤电机组特性，重塑煤电流程工艺，研发面向锅炉灵活运行的燃烧、汽水及辅机关键技术及装备，研究宽负荷高效汽轮机热力系统及通流技术，开发宽负荷高效叶型及低压长叶片，研制低寿命损耗的汽轮机关键高温部件等，开发煤电机组运行状态智能感知、智能运维、多目标全程自动控制等关键技术，重视迅速发展的人工智能技术在新一代煤电上的应用，提升煤电机组智能运行技术水平。其次，突破煤电机组灵活性不足的局限性，研发耦合储能（例如熔盐储能、飞轮储能）的新一代煤电技术，开发储能系统关键技术及装备，研发煤电与储能的耦合集成新工艺、新模式。开发煤电与其他能源集成的多能源互补发电技术，充分发挥煤电和其他能源的优势，提高互补发电机组的经济性并提升煤电机组整体灵活性水平。最后，突破现有煤电技术的局限性，开发新工质/新循环发电技术，实现煤电技术体系的重构。集中攻关一批具有规模化推广潜力的新材料、新技术、新装备，加快新一代煤电技术的升级换代，推进先进煤电技术的示范工程建设及实际应用。</p><p>&emsp;&emsp;《实施方案》提出要完善新一代煤电政策，包括加大改造建设支持力度，加强新一代煤电规划建设力度等，特别在统筹优化机组运行调度及发挥市场机制作用等方面，为新一代煤电技术的推广应用，科学合理地用好各类调节资源，起到积极的推动作用。结合加强组织实施的建议，《实施方案》的发布及实施，必将为加快推进我国新型电力系统建设发挥积极的作用。（怀柔实验室 徐进良教授）</p></span></div></div> <div class="back-top"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div> <div class="article-other"><div class="hr_10"></div> <div class="hr_10"></div> <div class="clear"></div></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div></div> <script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/detail/js/pager.js"></script> <script src="http://www.nea.gov.cn/detail/js/cb-video.js"></script> <script>
+        $(function () {
+            /* 分页调用 */
+            parsePagingFun({
+                // preText: 'prev',//上一页
+                // nextText: 'next',//下一页
+                id: 'detailContent', //正文分页id
+                num: 8 //显示页码数个数
+            })
+
+        })
+    </script><script src="//imgs.news.cn/webdig/xinhua_webdig.js" language="javascript" type="text/javascript" async></script></body></html>

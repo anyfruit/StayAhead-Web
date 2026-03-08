@@ -1,0 +1,142 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head><meta name="source" content="新华网"> <meta name="publishdate" content="2025-06-09"> <meta name="contentid" content="20250609b1e6c92ee1244b7789898ce65594dde6"> <meta name="subject" content=""> <meta name="catalogs" content="01009005000"> <meta name="author" content=""> <meta name="publishedtype" content="1"> <meta name="filetype" content="0"> <meta name="pagetype" content="1"> <meta name="templateId" content="b5427b58c834414690d6e6f7dca0826e"> <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> <meta name="SiteName" content="国家能源局"> <meta name="SiteDomain" content="www.nea.gov.cn"> <meta name="SiteIDCode" content="bm62000002号"> <div data="datasource:20250609b1e6c92ee1244b7789898ce65594dde6" datatype="content"><meta name="ArticleTitle" content="政策解读丨绿电直连试点政策三大亮点值得关注
+"></div> <div data="datasource:20250609b1e6c92ee1244b7789898ce65594dde6" datatype="content"><meta name="PubDate" content="2025-06-09 17:59:44"></div> <div data="datasource:20250609b1e6c92ee1244b7789898ce65594dde6" datatype="content"><meta name="ContentSource" content="国家能源局"></div> <meta name="description" content="国家能源网"> <meta name="keywords" content="国家能源网"> <title data="datasource:20250609b1e6c92ee1244b7789898ce65594dde6" datatype="content">
+            政策解读丨绿电直连试点政策三大亮点值得关注
+---国家能源局
+        </title> <link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css"> <link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet"> <link href="http://www.nea.gov.cn/detail/css/cb_videoPlayer.css" rel="stylesheet"> <script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script> <script language="javascript">
+        $(document).ready(function () {
+
+            var lefttmp = new Image();
+            lefttmp.src = "http://www.xinhuanet.com/photo/static/arr_left.cur";
+            var righttmp = new Image();
+            righttmp.src = "http://www.xinhuanet.com/photo/static/arr_right.cur";
+            leng = $("a", $("#div_currpage")).length;
+
+            if (leng != 0)
+            //curr里有a标签==稿件不止一页
+            {
+
+                //看一共有多少个a标签
+                leng = leng - 1;
+                var nextLin = $("a", $("#div_currpage"))[leng].href; //对于多页的情况，取得下一页的地址
+                var oneword = location.href + "#";
+                if (nextLin == oneword) {
+                    leng = leng - 1;
+                    nextLin = $("a", $("#div_currpage"))[leng].href;
+                }
+                var currurl = location
+                    .href; //当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+
+                var underpd = currurl.substring(currurl.indexOf("c_") + 2, currurl.indexOf(".htm"));
+                if (underpd.indexOf("_") == -1) {
+
+                    prevLink = location.href; //如果是文章首页，则左键仍是替换到本页面
+                    nextLink = $("a", $("#div_currpage"))[0].href; //下一页的赋值
+                    setTimeout("window.opener=null;window.location.href='" + nextLink + "'", 60000); //30秒跳转到下一页
+                } else
+                //是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+                {
+                    //当前页分页号判断
+                    var currnum = currurl.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlineindex = currurl.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    //下一页的分页号
+                    var nextnum = nextLin.indexOf(".htm"); //链接中第一次出现.htm的位置
+                    var underlinenext = nextLin.lastIndexOf("_") + 1; //下划线甄别标识，第一页则不是下划线
+                    var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length - 1;
+
+                    var temp = currurl.substring(underlineindex, currnum); //当前页的分页号
+                    var nexttemp = nextLin.substring(underlinenext, nextnum); //最后a标签的分页号
+                    var boolx = parseInt(temp, 10) > parseInt(nexttemp, 10);
+
+                    if ((boolx) || (undernum == 1)) //末页
+
+                    {
+
+                        if ($("img", $("a", $("#content"))).length == 0) //没有带链接的图片
+
+                        {
+                            prevLink = nextLin;
+                            if (undernum == 1) {
+                                nextLink = nextLin;
+                            } else {
+                                nextLink = prevLink.substr(0, (prevLink.lastIndexOf("_"))) + ".htm";
+                            }
+                            setTimeout("window.opener=null;window.location.href='" + nextLink + "'",
+                                60000); //30秒跳转到下一页
+                        } else //末页正文图片有链接
+                        {
+                            prevLink = nextLin;
+                            nextLink = $("a", $("#content"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        }
+
+                    } else //不是末页
+                    {
+
+                        prevLink = $("a", $("#div_currpage"))[0].href; //把正文第一个带链接的链接地址赋给下一页
+                        nextLink = nextLin; //把正文最后一个带链接的链接地址赋给下一页
+                    }
+
+                }
+            } else
+            //只有一页
+            {
+                prevLink = location.href;
+                nextLink = location.href;
+            }
+
+            document.onkeydown = pageEvent;
+
+            function pageEvent(evt) {
+                evt = evt || window.event;
+                var key = evt.which || evt.keyCode;
+                if (key == 37) location = prevLink;
+                if (key == 39) location = nextLink;
+            };
+
+            var lefturl = prevLink;
+            var righturl = nextLink;
+            var imgurl = righturl;
+
+            $("#content img").each(function () {
+                var width = $(this).width();
+                var thisImage = $(this);
+                //alert("01");
+                $(thisImage)[0].onmousemove = function () {
+
+                    if (event.offsetX < width / 2) {
+
+                        this.style.cursor = 'url(' + lefttmp.src + '),auto';
+                        imgurl = lefturl;
+                    } else {
+
+                        this.style.cursor = 'url(' + righttmp.src + '),auto';
+                        imgurl = righturl;
+                    }
+
+                }
+
+                $(thisImage)[0].onmouseup = function () {
+                    top.location = imgurl;
+
+                }
+            });
+
+        });
+    </script></head> <body><script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script> <div class="main-colum"><div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> &gt; 正文</div> <div class="channel-page"><div class="article-title" data="datasource:20250609b1e6c92ee1244b7789898ce65594dde6" datatype="content"><div class="hr_10"></div> <div class="titles">
+                        政策解读丨绿电直连试点政策三大亮点值得关注
+
+                    </div> <div class="hr_10"></div> <span class="times">
+                        发布时间：2025-06-09
+                    </span> <span class="author">
+                        来源：国家能源局
+                    </span> <span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span> <div class="arrow"></div></div> <div class="article-box"><div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div id="detail" data="datasource:20250609b1e6c92ee1244b7789898ce65594dde6" datatype="content"><div class="article-content"><span id="detailContent"><p style="text-align: center;"><span style="color: #000080;"><strong>绿电直连试点政策三大亮点值得关注&emsp;</strong></span>&emsp;</p><p>&emsp;&emsp;在全球气候治理格局深度重构的背景下，“绿电直连”作为破解能源转型与碳关税壁垒双重挑战的制度创新，逐渐进入人们的视野。国家发展改革委、国家能源局印发《关于有序推动绿电直连发展有关事项的通知》（以下简称《通知》）开展绿电直连试点项目，旨在提升清洁能源利用效率、提升绿电的物理属性，这种创新模式将绿电消费在时间精度和发用电位置上的颗粒度进一步提升，为全国新能源产业的发展提供了有益的探索和借鉴。</p><p>&emsp;&emsp;从国际视角来看，根据欧盟去年4月公布的《新电池法案》下的碳足迹计算规则草案及各国对于电力直连的概念，“连接独立发电站点与独立用户之间的电力线路，或连接发电企业与电力供应商直接为其自有场所、子公司及客户供电的电力线路”，“绿电直连”应是通过“拉专线”的方式连接新能源电站与用户。有意思的是，在欧盟各国实践中并未切断与大电网的联系，根据美国国际开发署（USAID）统计，在欧盟已经展开绿电直连实践的国家中，拉脱维亚直连线路的用户有权保持与系统的永久连接作为备用，或者在用户没有安装永久连接的情况下，要求系统运营商安装备用连接。波兰政府认为，将“直连线路”的定义狭隘地理解为在孤岛系统内运行，违反了欧盟指令。</p><p>&emsp;&emsp;中国方案展现出显著的系统性优势。一是制度创新：构建与国际规则兼容的本土化框架。在我国目前电力系统中（不含分布式电源直接供应），几乎全部电源都是先连接到输电网再通过配电网输送给用户，不同类型电源生产电能上网后受电气规律和基尔霍夫定律等影响，各种类型电力“众流归源”一样混淆在一起，用户无法明确使用的电力由哪个发电厂提供，也无法分辨用户在某一瞬间使用的电力属于哪种类型。用户与发电并不存在物理上的可再生能源电量生产消费的“可追溯”，“漂绿”带来的道德问题，引发诸多争议。《通知》首次明确了绿电直连的定义，“指风电、太阳能发电、生物质发电等新能源不直接接入公共电网，通过直连线路向单一电力用户供给绿电，可实现供给电量清晰物理溯源的模式”。同时按照负荷是否接入公共电网分为并网型和离网型两类。并网型项目作为整体接入公共电网，与公共电网形成清晰的物理界面与责任界面，电源应接入用户和公共电网产权分界点的用户侧。这一制度设计既回应了欧盟对绿电直连的强制要求，也创新性地界定了“安全责任界面”，通过产权分界点的物理切割的方式，创造了“物理隔离+市场联通”的双轨机制，既保障了公共电网安全稳定运行，又赋予市场主体更大的自主权，将电力从“通用商品”升级为“低碳通行证”。</p><p>&emsp;&emsp;二是回归了分布式光伏发电的初心和本源。长久以来，绿电没有参与现货的结算，绿电签约双方也没有在合同中约定结算参考点及平衡责任承担方等内容，绿电合同对应的发电及用户均未承担相关责任。《通知》突破传统绿电交易“证书虚拟交割”模式，首创“物理直连+市场结算”双轮驱动，并网型项目应按照“以荷定源”，现货市场连续运行地区可采取整体自发自用为主，余电上网为辅的模式；现货市场未连续运行地区，不允许向公共电网反送。同时，在交易方面，并网型绿电直连项目享平等的市场地位，按照《电力市场注册基本规则》进行注册，原则上应作为整体参与电力市场交易，根据市场交易结果安排生产，并按照与公共电网的交换功率进行结算。项目负荷不得由电网企业代理购电。《通知》为源网荷储参与市场化交易开辟了新路径，这既落实了《分布式光伏发电开发建设管理办法》的改革要求，又实现了《关于深化新能源上网电价市场化改革 促进新能源高质量发展的通知》中新能源上网电量原则上全部进入电力市场的政策目标。</p><p>&emsp;&emsp;三是加强组织保障、创新发展模式。风能、太阳能等间歇性能源，给“绿电直连”用户的连续性和稳定性带来挑战。《通知》要求，并网型绿电直连项目应通过合理配置储能、挖掘负荷灵活调节潜力等方式，充分提升项目灵活性调节能力，尽可能减少系统调节压力。《通知》明确，绿电直连项目原则上由负荷作为主责单位。项目电源可由负荷投资，直连专线原则上应由负荷、电源主体投资。为破解新能源波动性与工业连续生产的矛盾，《通知》一方面要求直连项目投资者承担专线建设成本，通过收益与成本的市场化平衡激发投资活力；另一方面，明确鼓励用户提升系统友好性，避免因“搭便车”导致公共电网负担转嫁。为保证系统安全，《通知》进行了相关规范，进一步细化上网电量比例、退出机制等具体要求，引导项目科学合理评估需求，避免出现实际运行与设计方案出现较大偏差、新能源消纳不及预期等情况。</p><p>&emsp;&emsp;“绿电直连”虽然是能源领域的创新之举，具有广阔的发展前景，但用户不仅要承担建设成本，还要面临市场交易与收益的不确定性，绿电直连在推进过程中面临着安全、经济、技术等多重风险。必须要看到，电力系统本身就是最大的网源荷储系统，“绿电直连”形成的小系统，在可靠性相同的前提下，必然经济性低于大系统，因此减少对于大系统依赖、自由选择可靠性是小系统获得相对经济性的必然选择。《通知》不失为一次迎难而上的试水，以“绿电直连”试点为契机，凝聚政府、企业和科研机构等各方合力，加大技术研发投入，完善市场机制和监管体系，为清洁能源的高效利用开辟新道路。（华能集团能源研究院副院长 陈大宇）</p></span></div></div> <div class="back-top"></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div> <div class="article-other"><div class="hr_10"></div> <div class="hr_10"></div> <div class="clear"></div></div> <div class="hr_10"></div> <div class="hr_10"></div> <div class="hr_10"></div></div></div> <script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script> <script src="http://www.nea.gov.cn/detail/js/pager.js"></script> <script src="http://www.nea.gov.cn/detail/js/cb-video.js"></script> <script>
+        $(function () {
+            /* 分页调用 */
+            parsePagingFun({
+                // preText: 'prev',//上一页
+                // nextText: 'next',//下一页
+                id: 'detailContent', //正文分页id
+                num: 8 //显示页码数个数
+            })
+
+        })
+    </script><script src="//imgs.news.cn/webdig/xinhua_webdig.js" language="javascript" type="text/javascript" async></script></body></html>

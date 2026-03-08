@@ -1,0 +1,238 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="139251197.13.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.115104.139251197"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="2020年5月事故通报" />
+<meta name="PubDate" content="2020-07-30 13:33:16" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+2020年5月事故通报---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+2020年5月事故通报
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2020-07-30
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p><strong>　　一、总体情况</strong></p>
+<p>　　2020年5月份，全国发生电力人身伤亡事故4起、死亡6人，同比事故起数减少2起、死亡人数减少1人。其中，发生电力生产人身伤亡事故2起、死亡2人，同比事故起数减少4起、死亡人数减少5人；发生电力建设人身伤亡事故2起、死亡4人，同比事故起数增加2起、死亡人数增加4人。</p>
+<p>　　5月份，未发生直接经济损失100万元以上的电力设备事故，同比持平。发生电力安全事件1起，同比持平。</p>
+<p>　　5月份，全国发生较大电力人身伤亡事故1起，没有发生电力系统水电站大坝垮坝、漫坝以及对社会造成重大影响的事件。</p>
+<p><strong>　　二、电力人身伤亡事故简况</strong></p>
+<p>　　（一）“5·9”华能湖南岳阳发电有限责任公司检修高处坠落一般人身伤亡事故</p>
+<p>　　5月9日，华能集团湖南岳阳发电有限责任公司发生一起人身伤亡事故，1人死亡。岳阳电厂6号机组检修外包单位科能建设有限公司1名员工，在前往正在运行的5号机组炉顶取橡皮垫时，进入炉顶大包顶部保温层区域，保温层局部塌陷，造成作业人员坠入炉顶大包死亡。</p>
+<p>　　业主单位及法定代表人：华能湖南岳阳发电有限责任公司，傅启阳</p>
+<p>　　业主单位的上级单位及法定代表人：中国华能集团有限公司湖南分公司，傅启阳</p>
+<p>　　施工单位及法定代表人：科能建设有限公司，张子川</p>
+<p>　　（二）“5·11”国家电网有限公司1000千伏蒙西～晋中特高压交流工程较大人身伤亡事故</p>
+<p>　　5月11日，国家电网有限公司1000千伏蒙西～晋中特高压交流工程(山西段)发生一起较大人身伤亡事故，3人死亡。业主单位为国网山西省电力公司，施工单位为国网湖南省送变电工程有限公司，劳务分包单位湖南源昌电力建设有限公司作业人员在该工程7号标段5L059K号塔位起立抱杆过程中违规作业，发生抱杆倾倒，造成3名在抱杆上的作业人员坠落，经抢救无效死亡。</p>
+<p>　　业主单位及法定代表人：国网山西省电力公司，刘宏新</p>
+<p>　　业主单位的上级单位及法定代表人：国家电网有限公司，毛伟明</p>
+<p>　　施工单位及法定代表人：湖南省送变电工程有限公司，彭京仁</p>
+<p>　　施工单位的上级单位及法定代表人：国网湖南省电力有限公司，孟庆强</p>
+<p>　　劳务分包单位及法定代表人：湖南源昌电力建设有限公司，原俊杰</p>
+<p>　　（三）“5·11”湖南郴电国际发展股份有限公司农网改造升级项目倒杆一般人身伤亡事故</p>
+<p>　　5月11日，湖南郴电国际发展股份有限公司发生一起人身伤亡事故，1人死亡。施工单位郴州市电力有限责任公司在位于郴州市北湖区华塘镇梨园村四组处的农网改造升级施工过程中，发生电杆倒杆事故，1名正在解除瓷瓶扎线的登杆作业人员坠落死亡。</p>
+<p>　　业主单位及负责人：湖南郴电国际发展股份有限公司郴州分公司，黄德洪</p>
+<p>　　业主单位的上级单位及法定代表人：湖南郴电国际发展股份有限公司，范培顺</p>
+<p>　　施工单位及法定代表人：郴州市电力有限责任公司，曹秀忠</p>
+<p>　　（四）“5·26”吉林省地方水电有限公司线路检修触电一般人身伤亡事故</p>
+<p>　　5月26日，吉林省地方水电有限公司发生一起人身伤亡事故，1人死亡。吉林省地方水电有限公司白山市长白县八道沟供电所，在抢修10千伏北萌线067号杆A相从绝缘子脱落导线的过程中，1名作业人员在电线杆上向上拖拽导线时触电死亡。</p>
+<p>　　业主单位及法定代表人：长白县八道沟供电所，赵光浩</p>
+<p>　　业主单位的上级单位及法定代表人：吉林省地方水电有限公司，刘海利</p>
+<p><strong>　　三、电力安全事件简况</strong></p>
+<p>　　（一）“5·25” 南方电网公司双极闭锁事件</p>
+<p>　　5月25日，中国南方电网有限责任公司超高压输电公司±500千伏兴安直流线路发生双极闭锁事件。5月25日7时19分，因雷击引发谐振导致±500千伏兴安直流双极闭锁，功率损失300万千瓦。26日2时7分，兴安直流双极恢复正常运行。</p>
+<p>　　事件发生单位及法定代表人：中国南方电网超高压输电公司百色局，李俊华</p>
+<p>　　事件发生单位的上级单位及法定代表人：中国南方电网超高压输电公司，牛保红</p>
+<p><strong>　　四、监管要求</strong></p>
+<p>　　（一）强化现场施工安全管控。各企业要加强现场安全管控，完善施工工序和作业流程，强化现场发现问题闭环管理和停工整改措施落实。加强分包管理，将分包队伍人员纳入本单位安全生产一体化管理体系，加强入场资格和能力审核，开展有针对性的安全教育培训和考核，坚决杜绝未经培训或培训不合格的人员进入施工现场，强化施工作业全过程安全监督管控。</p>
+<p>　　（二）加强施工方案执行过程管理。电力建设工程各参建单位要按要求严格执行施工方案编审批程序，技术负责人要组织开展施工方案技术交底，强化施工方案实施过程关键环节的监督管理。施工管理人员和作业人员要严格按照方案组织施工作业，严格落实工程各工序验收管理，严禁</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

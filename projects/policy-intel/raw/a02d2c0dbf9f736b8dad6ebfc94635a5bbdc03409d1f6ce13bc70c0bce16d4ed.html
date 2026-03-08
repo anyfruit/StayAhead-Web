@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局关于公布全面解决无电人口用电问题先进单位和先进个人名单的通知 国能新能[2016]67号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局关于公布全面解决无电人口用电问题先进单位和先进个人名单的通知 国能新能[2016]67号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2016-00231 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2016-03-07 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020160401370113245091.jpg" OLDSRC="W020160401370113245091.jpg" /></p><p align="center"><font style="font-size: 12pt"><font style="line-height: 200%"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">国能新能[2016]67号 </font></font></font></p><p align="center"><font face="楷体_GB2312" size="3"><img style="border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 0px" alt="" src="./W020160401370113242752.png" OLDSRC="W020160401370113242752.png" /></font></p><p align="center"><font style="font-size: 12pt; line-height: 200%"><font style="font-size: 18pt; line-height: 200%"><strong style="font-size: 18pt">国家能源局关于公布全面解决无电人口用电问题 </strong></font></font></p><p align="center"><font style="font-size: 18pt; line-height: 200%"><strong style="font-size: 18pt">先进单位和先进个人名单的通知 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%"><font style="font-size: 12pt; line-height: 200%">内蒙古、四川、西藏、甘肃、新疆、青海省（区）及新疆生产建设兵团发展改革委、能源局，国家电网公司，华能、大唐、国电、华电、国电投、中节能、三峡集团公司，中广核集团有限公司、内蒙古电力（集团）有限责任公司、四川省水电集团、中兴能源有限公司： </font></font></p><p><font style="font-size: 12pt; line-height: 200%">　　电力是现代文明的重要标志，是全面建成小康社会和扶贫开发成效的重要体现。到2015年底前，《全面解决无电人口用电问题三年行动计划（2013-2015年）》实施完毕，实现了用电人口全覆盖。这是落实党的十八届五中全会精神、改善民生、实现协调共享发展的重要实践，是“十二五”时期经济社会发展的重要成绩，是我国综合国力及社会主义制度优越性的重要体现。全体组织者和建设者付出了艰辛的努力。现公布参与全面解决无电人口用电问题组织建设的先进单位名单，以及相关省份发展改革委、能源局推荐的先进个人名单如下： </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　一、先进单位 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　内蒙古自治区发展改革委（能源局） </font></p><p><font style="font-size: 12pt; line-height: 200%">　　四川省发展改革委（能源局） </font></p><p><font style="font-size: 12pt; line-height: 200%">　　西藏自治区发展改革委（能源局） </font></p><p><font style="font-size: 12pt; line-height: 200%">　　甘肃省发展改革委（能源局） </font></p><p><font style="font-size: 12pt; line-height: 200%">　　青海省发展改革委（能源局） </font></p><p><font style="font-size: 12pt; line-height: 200%">　　新疆自治区发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　新疆生产建设兵团发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　国家电网公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　华能集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　大唐集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　国电集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　华电集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　国电投集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　中节能集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　三峡集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　中广核集团有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　内蒙古电力（集团）有限责任公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　四川省水电集团 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　中兴能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%"><strong>　　二、先进个人 </strong></font></p><p><font style="font-size: 12pt; line-height: 200%">　　（一）内蒙古自治区 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　乔 毓 内蒙古自治区发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　袁晓明 通辽市发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　贺 耿 鄂托克旗发展改革局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　张志民 科右前旗发展改革局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　李家才 国网内蒙古东部电力有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　刘海营 国网内蒙古东部电力有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　张 斌 国网内蒙古东部电力有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王玉成 内蒙古电力（集团）有限责任公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　陈 方 内蒙古电力（集团）有限责任公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　高 云 内蒙古电力（集团）有限责任公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（二）四川省 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　艾明建 四川省发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　周竞晖 阿坝州发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　欧晓刚 凉山州发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　泽仁洛布 石渠县发展改革局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　更登彭措 色达县发展改革局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　桑 佼 红原县发展改革局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　杨国君 盐源县发展改革局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　谭守国 国网四川省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　都健刚 国网四川省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　杨立峰 国网四川省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　马永祥 国网四川省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　朱博睿 国网四川省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　黄 欣 国网四川省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　侯小松 国网四川阿坝州电力有限责任公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　刘 洋 德阳市三新电力服务有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　周 科 四川省水电投资经营集团 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　田 强 四川省水电投资经营集团 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　姚朋岗 四川中兴能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　付伟华 四川中兴能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（三）西藏自治区 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　沈 鹏 西藏自治区能源局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　马玉凤 日喀则市发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　张 明 昌都市发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王 斌 墨脱县发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　淦卫庆 江达县发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　杨晓庆 比如县发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　阿旺格来 洛扎县发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　晋美次仁 西藏自治区水利厅农电局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　觉阿江村 昌都市水利局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　巴桑次仁 波密县水利局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　刘旭耀 国网西藏电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　罗布多吉 国网西藏电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　何归江 国网西藏电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　卢道辉 华能西藏墨脱电力有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　周 彦 西藏大唐国际怒江上游水电开发有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　陆华飞 龙源西藏新能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　何定全 华电西藏分公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　郭小宁 国电投西藏分公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　刘运华 中国电力建设集团公司西藏分公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（四）甘肃省 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　郑 钢 甘肃省发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　张彩虹 甘南州发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　张玉平 碌曲县发展改革局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　妥建国 肃南县发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　段 博 甘肃中兴新能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　张愿龙 甘肃中兴新能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（五）青海省 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　杨炯学 青海省能源局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　巴桑旦周 玉树州发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　杨 斌 果洛州发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　扎西彭措 杂多县人民政府 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　钱志云 曲玛莱县发展改革局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　阳海涛 班玛县发展改革局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　施成刚 久治县发展改革局 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王星楠 国网青海省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　刘 宁 国网青海省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　董福洪 国网青海省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　韩玉宏 国网青海省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　白 峰 国网青海省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　贾国富 国网青海省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　刘海峰 国网青海省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　赵俊文 国网青海省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　刘国平 国网青海省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　刘建春 国网青海省电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　马 超 国电投青海黄河上游水电开发公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　顾 斌 国电投青海黄河上游水电开发公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　魏鹏飞 国电投青海黄河上游水电开发公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　杨占东 国电投青海黄河上游水电开发公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　张成山 华能青海分公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　陈莉宏 华能青海分公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　孟 勇 青海大唐国际新能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　高 波 青海大唐国际新能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　李双良 龙源格尔木新能源开发有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　魏永忠 龙源格尔木新能源开发有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王和平 华电格尔木太阳能发电有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　梁鹏飞 华电格尔木太阳能发电有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　刘建平 三峡新能源青海分公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　谢成元 三峡新能源青海分公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　徐世萍 中广核太阳能开发有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　吴建华 中广核太阳能开发有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　张世玉 青海中兴新能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　索 南 青海中兴新能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　许晓林 青海水电集团 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（六）新疆自治区 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　姚 垚 新疆自治区发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王 斌 克州发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　贾志辉 喀什地区发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　兰东晴 和布克赛尔县发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　缑建强 叶城县发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　孙绍杰 民丰县发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　马军民 阿克陶县发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　阿斯卡尔·阿合买提 国网新疆电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　袁 航 国网新疆电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　陈德高 国网新疆电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　孟宪珍 国网新疆电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　陈什春 国网新疆电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　努尔买买提·库尔班 国网新疆电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　刘德维 国网新疆电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　付薇冰 国网新疆电力公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　苏 茂 华能新疆托什干河水电分公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　张云青 华能新疆托什干河水电分公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王德龙 大唐巴州能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　蔺国辉 大唐巴州能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　鲁 辉 国电哈密能源开发有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王新疆 新疆龙源风力发电有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　汪生彪 新疆华电喀什二期发电有限责任公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　杨德建 新疆华电喀什二期发电有限责任公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　岳志贤 国电投新疆能源化工集团有限责任公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　陈海玮 国电投新疆能源化工集团有限责任公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　李 翠 中节能太阳能鄯善有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　马超宇 中节能太阳能鄯善有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　李 鑫 中广核青河太阳能有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　加力哈斯别克 中广核青河太阳能有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　黄金根 新疆中兴能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王玉伟 新疆中兴能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（七）新疆生产建设兵团 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　赵延池 兵团发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　梁长勇 兵团第十三师发展改革委 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　袁 丹 兵团第三师叶城二牧场 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　聂新宇 兵团第七师一三七团 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　安 涛 兵团投资公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　韦亿泽 兵团投资公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（八）国家电网公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　吕 健 张莲瑛 欧阳亚平 丁 林 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（九）华能集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王志群 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（十）大唐集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王 杰 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（十一）国电集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　张晞 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（十二）华电集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　王承才 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（十三）国电投集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　孙群力 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（十四）中节能集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　孔繁荣 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（十五）三峡集团公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　李 斌 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（十六）中广核集团有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　默静飞 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　（十七）中兴能源有限公司 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　曲松林 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　向以上单位和个人致敬。 </font></p><p align="right"><font style="font-size: 12pt; line-height: 200%"><font style="font-size: 12pt; line-height: 200%">国家能源局&nbsp;&nbsp;&nbsp;&nbsp; </font></font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">2016年3月7日&nbsp;&nbsp; </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

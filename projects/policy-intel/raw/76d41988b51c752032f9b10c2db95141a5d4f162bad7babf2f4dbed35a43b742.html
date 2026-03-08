@@ -1,0 +1,262 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局综合司关于进一步加强12398能源监管热线标识普及和宣传工作的通知</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局综合司关于进一步加强12398能源监管热线标识普及和宣传工作的通知 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2017-00090 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2017-06-15 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">国家能源局综合司关于进一步加强12398能源 </strong></font></p><p align="center"><font style="font-size: 18pt; line-height: 175%"><strong style="line-height: 175%">监管热线标识普及和宣传工作的通知 </strong></font></p><p align="center"><font style="font-size: 12pt; line-height: 200%" face="楷体,楷体_GB2312">国能综通监管[2017]43号 </font></p><p><font style="font-size: 12pt; line-height: 200%">各派出能源监管机构，有关能源企业： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　根据党中央、国务院“放管服”改革和深化能源体制改革工作有关要求，结合能源监管工作实际情况，为进一步提升12398能源监管热线（以下简称12398热线）社会知晓度，引导社会公众通过12398热线参与监督服务工作，充分发挥12398热线监督服务作用，维护良好的能源市场秩序，现就进一步加强12398热线标识普及和宣传工作通知如下： </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>一、充分认识12398热线标识普及和宣传工作的重要意义。</strong>国家能源局重组后，12398热线监督服务范围已从电力拓展到了整个能源领域，功能涵盖了投诉、举报、咨询和建议等多个方面，已发展成为密切联系人民群众的桥梁和纽带，以及能源投资者、经营者、使用者依法维护合法权益的重要渠道。各派出能源监管机构、有关能源企业要站在以人为本、惠民利民的高度，普及12398热线标识，加强12398热线宣传工作，畅通人民群众诉求渠道，提升政府公共服务水平，促进企业履行社会责任。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>二、切实做好有关场所和载体的12398热线标识普及工作。</strong>有关能源企业及所属企业要在门户网站首页位置公示12398热线标识，并建立与国家能源局门户网站首页位置12398热线专栏的链接，方便社会公众了解12398热线。各电网企业要在客服中心、营业场所门口显著位置固定公示12398热线标识（见附件），在电费单据、停止供电通知书等业务单据上印制12398热线标识，在营业场所宣传自身品牌、供电服务热线时，同步对12398热线进行简介。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>三、主动开展形式多样的12398热线标识宣传工作。</strong>有关能源企业要增强宣传12398热线的主动性，在门户网站及其子网站同步、及时转发国家能源局门户网站每月、年度定期发布的《12398能源监管热线投诉举报处理情况通报》，并建立查证属实投诉举报事项内部考核评价机制。各电网企业要在门户网站及其子网站披露供电服务有关信息时，同步告知人民群众有拨打12398热线投诉举报的权利。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　<strong>四、确保12398热线标识普及和宣传工作取得实效。</strong>有关能源企业要加强12398热线标识普及和宣传的组织领导，结合行业特点和当地实际情况制定工作方案，落实责任制度，明确任务分工；要跟踪检查所属企业开展12398热线标识普及和宣传工作的情况，做好督促检查和发现问题的整改落实工作，确保标识普及和宣传工作取得实效。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　各派出能源监管机构要充分利用门户网站、广播电视、报刊杂志等媒介宣传12398热线；要指导管辖区域内有关能源企业开展12398热线标识普及和宣传工作，并在2017年12月底前，全部完成标识普及工作；要全面检查管辖区域内有关能源企业的12398热线标识普及和宣传工作，并在2018年2月底前，向国家能源局反馈管辖区域内12398热线标识普及和宣传工作情况。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　2012年8月15日印发的《国家电力监管委员会办公厅关于加强12398投诉举报热线标识普及和宣传工作的通知》（办稽查〔2012〕87号）即行废止。 </font></p><p><font style="font-size: 12pt; line-height: 200%">　　附件：12398能源监管热线标识牌制作要求及式样 </font></p><p>&nbsp;</p><p align="right"><font style="font-size: 12pt; line-height: 200%">国家能源局综合司 &nbsp;</font></p><p align="right"><font style="font-size: 12pt; line-height: 200%">2017年6月15日&nbsp;&nbsp; </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+<li id="id_appendix1"><a href="./P020170703493501501991.doc">12398能源监管热线标识牌制作要求及式样</a></li>
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div><IFRAME border=0  name=search marginWidth=0 frameSpacing=0 
+                              marginHeight=0 
+                              src="http://www.nea.gov.cn/2017/201708bottom.htm" frameBorder=0 
+                              noResize width=100% height=120 scrolling=no 
+                              vspale="0"></IFRAME>
+
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

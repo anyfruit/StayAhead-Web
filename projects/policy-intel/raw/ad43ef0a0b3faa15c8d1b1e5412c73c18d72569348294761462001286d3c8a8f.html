@@ -1,0 +1,231 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="131055158.13.200.0"/><meta name="pageid" content="11200.1157.0.0.1116460.0.0.0.0.0.11248.131055158"/>
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>
+关于各城市申办第一届中国国际太阳能十项全能竞赛的公告---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/static/default/js/public/header.js"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="hr_10"></div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+关于各城市申办第一届中国国际太阳能十项全能竞赛的公告
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2011-06-27
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center; TEXT-INDENT: 30px; MARGIN: 0px 3px 15px" align="center"><strong>关于各城市申办第一届中国国际太阳能十项全能竞赛的公告</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">为落实中国国家能源局和美国能源部等于2011年1月18日签署的《国际“太阳能十项全能竞赛”合作协议谅解备忘录》，第一届中国国际太阳能十项全能竞赛（以下简称SD中国）已经于2011年4月28日启动，SD中国由中国国家能源局和美国能源部主办，北京大学承办。为做好第一届中国国际太阳能十项全能竞赛城市申办选拔工作，现将有关事项公告如下：</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>一、选拔原则</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">承办城市的选拔过程秉承“公平、公正、透明”的原则，选拔条件、选拔机构、选拔流程、评比过程和结果对所有申办城市公开。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">确保大赛顺利、圆满举办：承办城市必须有良好的社会声誉、一定国际知名度和与大赛相切合的社会形象，必须有坚实的物质保障大赛全程的顺利举办；承办城市人民政府和相关部门对申办大赛表示积极支持。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">促进城市转型和产业升级：申办城市有一定的太阳能产业规模和应用范例，拥有自己系统、科学、可实施的新能源城市发展规划（产业规划和应用规划）。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">申办城市具有较好的太阳能资源条件，发展潜力较大。 </p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>二、选拔条件</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">　　欢迎相关城市（地级市及以上）参与承办城市的申请，将本次申办工作作为一次系统梳理、规划当地太阳能产业和应用的契机，通过对后续活动的参与，进一步提升本地太阳能产业实力和应用水平。申办条件：</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">1.申办城市应具备地级市以上行政级别。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">2.申请主承办城市，当地应该具备适宜的光照、气候条件。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">3.强烈的申办意愿，愿意积极筹备申办事宜，具有举办大型国际性赛事的经验。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">4.申办工作得到申办城市所在省、自治区、直辖市人民政府以及相关部门的支持。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">5.申办城市所在的场馆设施能满足SD中国要求，能提供相关服务和办展条件，配套功能完善，方便公众参观。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">6.申办城市能够组织好赛事宣传、普及教育等系列活动，确保更多的社会公众能够通过各种方式参与其中。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">7.申办城市具有较好的太阳能产业基础，或者具有强烈地发展太阳能产业及应用的意愿，促进本地产业升级和城市转型。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>三、申办程序</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">实行各城市自愿申报制度，每个城市将申报材料提交给SD中国组织委员会，由组委会汇总后统一上交给国家能源局。申报材料清单等材料请查询www.SDChina.org。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>四、申报时间</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">申报截止时间为2011年7月25日，过期一概不予受理。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px"><strong>五、申办城市评选</strong></p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">根据SD中国相关章程规定，SD中国执行委员会将依据选拔原则和标准，推选出承办城市建议名单（含主承办城市和联合承办城市），经竞赛指导委员会审定批准后，择机公布结果。</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">国家能源局联系人：刘晓光</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">电话：010-68505673</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">北京大学联系人：杨光曦 毕波</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">电话：010-82350541，010-82355641</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">传真：010-82350633 </p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">电子邮箱：kathy.yang@ sdchina.org</p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">          bibo@sdchina.org </p>
+<p style="TEXT-INDENT: 30px; MARGIN: 0px 3px 15px">通信地址：北京市海淀区成府路298号方正大厦608室（邮编：100871）</p>
+<p style="TEXT-ALIGN: right; TEXT-INDENT: 30px; MARGIN: 0px 3px 15px" align="right">国家能源局新能源司和可再生能源司</p>
+<p style="TEXT-ALIGN: right; TEXT-INDENT: 30px; MARGIN: 0px 3px 15px" align="right">国家能源局国际合作司</p>
+<p style="TEXT-ALIGN: right; TEXT-INDENT: 30px; MARGIN: 0px 3px 15px" align="right">北京大学工学院</p>
+<p style="TEXT-ALIGN: right; TEXT-INDENT: 30px; MARGIN: 0px 3px 15px" align="right">二○一一年六月二十七日 </p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/static/default/js/public/footer.js"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

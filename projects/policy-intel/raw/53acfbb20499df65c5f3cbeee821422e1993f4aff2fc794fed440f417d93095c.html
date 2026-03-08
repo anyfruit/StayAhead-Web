@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局关于印发省级能源发展规划管理办法的通知</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局关于印发省级能源发展规划管理办法的通知 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2016-00235 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2016-02-17 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center">　　<img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020160406452064190468.jpg" src="./W020160406452064190468.jpg" /></p><p align="center">　　<font style="line-height: 200%; font-size: 12pt">国能规划〔2016〕46号</font></p><p align="center">　　<img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020160406452064203197.png" src="./W020160406452064203197.png" /></p><p align="center">　　<font style="line-height: 200%; font-size: 18pt"><strong style="font-size: 18pt">国家能源局关于印发省级能源发展 </strong></font></p><p align="center">　<strong>　<font style="font-size: 18pt">规划管理办法的通知 </font></strong></p><p><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 12pt">各省、自治区、直辖市发展改革委（能源局），新疆生产建设兵团发展改革委： </font></font></p><p><font style="font-size: 12pt">　　为加强能源规划管理，依据《国务院关于取消非行政许可审批事项的决定》（国发〔2015〕27号）、《国务院关于发布政府核准的投资项目目录（2014年本）的通知》（国发〔2014〕53号）等有关规定，国家能源局研究制定了《省级能源发展规划管理办法》，现印发给你们，请遵照执行。 </font></p><p align="right"><font style="font-size: 12pt">　　</font><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 12pt">国家能源局 </font></font></p><p align="right"><font style="font-size: 12pt">　　2016年2月17日</font></p><p align="center"><font style="font-size: 12pt">　<font style="font-size: 18pt">　<strong style="font-size: 18pt"><font style="font-size: 18pt">省级能源发展规划管理办法 </font></strong></font></font></p><p><font style="font-size: 12pt">　　</font><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 12pt">第一章 总 则 </font></font></p><p><font style="font-size: 12pt">　　第一条为规范省级能源规划工作，加强国家和省级能源规划衔接，发挥省级能源规划落实国家能源战略规划、引导本地区能源发展的统筹协调作用，依据《国务院关于取消非行政许可审批事项的决定》（国发〔2015〕27号）、《国务院关于发布政府核准的投资项目目录（2014年本）的通知》（国发〔2014〕53号）等有关规定，制定本办法。 </font></p><p><font style="font-size: 12pt">　　第二条本办法适用于省级能源发展规划编制、报批、发布和实施等工作。省级能源发展规划由省级能源主管部门负责编制、上报和组织实施，由国家能源局负责审批。 </font></p><p><font style="font-size: 12pt">　　第三条本办法所称省级能源发展规划，是指对一省（区、市）各类能源的发展思路、发展目标、建设布局、重点任务、重大项目、政策措施等进行统筹安排的综合性、总体性能源规划。省级能源发展规划与国民经济和社会发展规划配套编制实施，规划期原则上为五年。 </font></p><p><font style="font-size: 12pt">　　省级能源主管部门可以根据实际需要组织编制省级能源专项规划。省级能源专项规划是指对一省（区、市）煤炭、电力、油气、可再生能源、能源科技等能源发展特定领域进行具体安排的规划，其主要内容应当与省级能源发展规划衔接一致并纳入省级能源发展规划。 </font></p><p><font style="font-size: 12pt">　　第四条省级能源发展规划的编制和实施等工作应当遵循依法行政、责权对等、分级负责的原则。省级能源发展规划应当符合国家能源规划的总体要求和基本方向，主要指标应当衔接一致，并与本省（区、市）国民经济和社会发展规划及相关规划衔接。 </font></p><p><font style="font-size: 12pt">　　第五条经批准的省级能源发展规划，是指导本省（区、市）能源领域发展、核准（审批）能源项目、安排政府投资和财政支出预算、制定相关政策措施、实施能源行业管理和监管的重要依据。 </font></p><p><font style="font-size: 12pt">　　</font><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 12pt">第二章 规划编制 </font></font></p><p><font style="font-size: 12pt">　　第六条编制省级能源发展规划应当做好基础调研、专题研究、市场分析预测等前期工作，科学测算发展目标，并对需要纳入规划的能源项目进行充分论证。 </font></p><p><font style="font-size: 12pt">　　第七条省级能源发展规划一般包括以下内容： </font></p><p><font style="font-size: 12pt">　　（一）发展基础和面临形势。重点分析能源发展现状、主要问题、面临的机遇和挑战等。 </font></p><p><font style="font-size: 12pt">　　（二）指导思想、基本原则和发展目标。其中，发展目标包括定量指标和定性目标，应当与国家能源规划衔接一致。约束性发展目标应当符合国家有关规定。 </font></p><p><font style="font-size: 12pt">　　（三）重点任务。明确能源发展布局、政策导向、科技创新和体制创新等重大行动举措，以及规划期内的能源项目等内容。 </font></p><p><font style="font-size: 12pt">　　能源项目一般应当按照规划期内建成投产、开工建设、开展前期工作等三个类别，在规划正文中专门列出。需经优选明确的能源项目，可以列出备选项目清单。核电、大型水电等建设周期较长的项目，可以增设接续储备项目类别。国家级创新示范、试点试验类能源项目（工程）可以单独列出。 </font></p><p><font style="font-size: 12pt">　　属于国务院及有关部门、省级政府核准权限的能源项目，均应当纳入省级能源发展规划。 </font></p><p><font style="font-size: 12pt">　　各类能源项目应当符合国家能源规划确定的总量规模和有关法规、政策、标准等规定。 </font></p><p><font style="font-size: 12pt">　　（四）保障措施。主要包括保障规划任务顺利实施的政策措施和体制机制等内容。 </font></p><p><font style="font-size: 12pt">　　（五）环境影响评价以及法律、行政法规规定的其他内容。 </font></p><p><font style="font-size: 12pt">　　第八条省级能源主管部门应当采取多种形式广泛听取社会各方面意见，提高规划编制的透明度和公众参与度。 </font></p><p><font style="font-size: 12pt">　　</font><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 12pt">第三章 规划审批 </font></font></p><p><font style="font-size: 12pt">　　第九条省级能源发展规划审批程序包括衔接、预审和批复三个环节。 </font></p><p><font style="font-size: 12pt">　　第十条省级能源主管部门应当按照国家能源局有关要求上报衔接材料。 </font></p><p><font style="font-size: 12pt">　　国家能源局结合国家能源规划编制工作，组织开展省级能源发展规划衔接平衡等工作，并出具衔接意见。 </font></p><p><font style="font-size: 12pt">　　第十一条省级能源主管部门提出的能源项目，经衔接达成一致后，属于国务院及有关部门核准权限的，纳入相应的国家能源专项规划，其中重大项目纳入国家能源总体规划。属于省级政府核准权限的，纳入省级能源发展规划。 </font></p><p><font style="font-size: 12pt">　　未列入省级能源发展规划的能源项目，省级政府及有关部门原则上不得核准。 </font></p><p><font style="font-size: 12pt">　　第十二条省级能源主管部门应当按照衔接意见编制省级能源发展规划初稿，并按照国家能源局有关要求上报预审材料。有关省级能源专项规划可以作为省级能源发展规划初稿的附件一并上报。 </font></p><p><font style="font-size: 12pt">　　国家能源局组织审核省级能源发展规划初稿，并出具预审意见。预审意见是修改完善省级能源发展规划的重要依据。 </font></p><p><font style="font-size: 12pt">　　第十三条省级能源主管部门应当按照国家能源局预审意见修改完善省级能源发展规划，经本省（区、市）人民政府同意后，按照国家能源局有关要求上报规划送审稿及相关材料。 </font></p><p><font style="font-size: 12pt">　　国家能源局委托有相关资质的机构或专家对省级能源发展规划开展第三方论证，并按程序进行审批。 </font></p><p><font style="font-size: 12pt">　　省级人民政府或省级能源主管部门应当按照省级能源发展规划审批省级能源专项规划。省级能源专项规划与省级能源发展规划不一致时，以国家能源局批准的省级能源发展规划为准。 </font></p><p><font style="font-size: 12pt">　　第四章 规划实施 </font></p><p><font style="font-size: 12pt">　　第十四条省级能源发展规划应当在批准后由省级人民政府或省级能源主管部门向社会公布，法律、行政法规另有规定以及涉及国家秘密的内容除外。 </font></p><p><font style="font-size: 12pt">　　未经国家能源局批准的省级能源发展规划不得发布实施。 </font></p><p><font style="font-size: 12pt">　　第十五条省级能源主管部门应当及时组织推进省级能源发展规划实施，建立健全实施机制，分解落实目标任务，明确实施主体和责任，保障规划顺利实施。 </font></p><p><font style="font-size: 12pt">　　第十六条省级能源发展规划实施中期，省级能源主管部门应当对规划实施情况开展评估，必要时可以每年或适时开展评估工作。 </font></p><p><font style="font-size: 12pt">　　省级能源发展规划经评估需修订的，应当按程序报国家能源局审批。 </font></p><p><font style="font-size: 12pt">　　第十七条省级能源发展规划在实施过程中，经论证且经省级政府同意后，可以在已批复规划确定的总量规模和布局范围内，调整属于省级政府核准权限的能源项目，并将论证和调整说明材料报国家能源局备案。 </font></p><p><font style="font-size: 12pt">　　省级能源发展规划拟调整属于国务院及有关部门核准权限的能源项目时，省级能源主管部门应当组织论证并将论证报告及申请调整文件报国家能源局审批。 </font></p><p><font style="font-size: 12pt">　　国家能源总体规划或专项规划调整能源项目时，省级能源发展规划应当同步调整。 </font></p><p><font style="font-size: 12pt">　　第十八条国家能源局及派出机构应当加强对省级能源发展规划实施情况的监督与监管，每年编制并发布省级能源发展规划实施监管报告，推动规划有效实施。 </font></p><p><font style="font-size: 12pt">　　</font><font style="line-height: 200%; font-size: 12pt"><font style="font-size: 12pt">第五章 附则 </font></font></p><p><font style="font-size: 12pt">　　第十九条新疆生产建设兵团能源发展规划，以及涉及全国布局、总量控制和跨省输送的区域性能源综合发展规划的编制及审批参考本办法执行。 </font></p><p><font style="font-size: 12pt">　　第二十条本办法由国家能源局负责解释。 </font></p><p><font style="font-size: 12pt">　　第二十一条本办法自公布之日起实施。 </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

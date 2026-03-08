@@ -1,0 +1,229 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="138820419.13.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.115104.138820419"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局关于发布2023年煤电规划建设风险预警的通知" />
+<meta name="PubDate" content="2020-02-26 15:45:15" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+国家能源局关于发布2023年煤电规划建设风险预警的通知---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局关于发布2023年煤电规划建设风险预警的通知
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2020-02-26
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 16pt" size="1"><strong>国家能源局关于发布2023年煤电规划建设</strong></font></p>
+<p style="TEXT-ALIGN: center" align="center"><font style="FONT-SIZE: 16pt" size="1"><strong>风险预警的通知</strong></font></p>
+<p style="TEXT-ALIGN: center" align="center"><font face="楷体">国能发电力〔2020〕12号</font></p>
+<p>
+<p>各省、自治区、直辖市、新疆生产建设兵团能源局、有关省（直辖市）发展改革委，各派出机构，中电联，国家电网有限公司、中国南方电网有限责任公司，中国华能集团公司、中国大唐集团公司、中国华电集团公司、国家能源投资集团公司、国家电力投资集团公司，中国国际工程咨询公司、电力规划设计总院：</p>
+<p>　　为落实国家煤电发展政策提出的按年发布实施煤电规划建设风险预警的要求，增强电力、热力供应保障能力，更好指导地方和发电企业按需有序核准、建设省内自用煤电项目，现将2023年分省煤电规划建设风险预警结果印送你们，并就有关事项通知如下。</p>
+<p>　　一、煤电规划建设风险预警的指标体系分为煤电装机充裕度预警指标、资源约束指标、煤电建设经济性预警指标。其中，煤电装机充裕度预警指标是约束性指标，体现了当地煤电装机、电力供应的冗余情况；资源约束指标是约束性指标，反映了在当地规划建设煤电项目的可行性；煤电建设经济性预警指标是建议性指标，体现了建设省内自用煤电项目的经济性，为规划建设煤电项目提供决策参考。</p>
+<p>　　二、煤电装机充裕度预警指标基于2023年各省、自治区、直辖市电力系统备用率，分为红色、橙色、绿色三个等级。煤电装机明显冗余、系统备用率过高的为红色预警；煤电装机较为充裕、系统备用率偏高的为橙色预警；电力供需基本平衡或有缺口的、系统备用率适当或者偏低的为绿色。各省、自治区、直辖市电力系统参考备用率测算方法及预警结果见附件1和附件2。</p>
+<p>　　三、资源约束指标基于各省、自治区、直辖市的大气污染物排放、水资源、煤炭消费总量以及其他相关资源的约束情况，分为红色、绿色两个等级。对于《关于印发打赢蓝天保卫战三年行动计划的通知》（国发〔2018〕22号）确定的重点区域，资源约束指标为红色预警；其余为绿色。各省、自治区、直辖市资源约束情况见附件3。</p>
+<p>　　四、煤电建设经济性预警指标基于2023年各省、自治区、直辖市新投运省内自用煤电项目的预期投资回报率，分为红色、橙色、绿色三个等级。投资回报率低于当期中长期国债利率的为红色预警；投资回报率在当期中长期国债利率至一般项目收益率（电力项目通常为8%）之间的为橙色预警；投资回报率高于一般项目收益率的为绿色。煤电项目预期投资回报率计算方法、预警结果见附件4和附件5。</p>
+<p>　　五、在电力供需形势、煤价、电价等关键条件发生较大变化或者相关重大政策出台后，我局将及时更新风险预警结果，另行补充发布。</p>
+<p>　　特此通知。</p>
+<p>
+<p>　　附件：<a href="../../138820419_15827022503431n.docx" target="_blank"><font color="blue">1.各省、自治区、直辖市电力系统参考备用率</font></a></p>
+<p>　　<a href="../../138820419_15827022765751n.docx" target="_blank"><font color="blue">2.2023年装机充裕度情况</font></a></p>
+<p>　　<a href="../../138820419_15827022958071n.docx" target="_blank"><font color="blue">3.2023年资源约束情况</font></a></p>
+<p>　　<a href="../../138820419_15827023175431n.docx" target="_blank"><font color="blue">4.煤电项目预期投资回报率计算方法</font></a></p>
+<p>　　<a href="../../138820419_15827023393191n.docx" target="_blank"><font color="blue">5.2023年经济性预警情况</font></a></p>
+<p>
+<p>
+<p>
+<p>
+<p style="TEXT-ALIGN: right" align="right">国家能源局</p>
+<p style="TEXT-ALIGN: right" align="right">2020年2月11日</p>
+<p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

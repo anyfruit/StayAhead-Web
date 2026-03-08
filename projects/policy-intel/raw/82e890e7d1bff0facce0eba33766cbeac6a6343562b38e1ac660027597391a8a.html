@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---可再生能源发电项目审批简政放权落实情况驻点江苏监管报告</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">可再生能源发电项目审批简政放权落实情况驻点江苏监管报告 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2014-00060 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2014-07-07 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p align="center"><font style="line-height: 200%; font-size: 16pt"><strong style="line-height: 200%; font-size: 16pt">可再生能源发电项目审批简政放权</strong></font></p><p align="center"><font style="line-height: 200%; font-size: 16pt"><strong style="line-height: 200%; font-size: 16pt">落实情况驻点江苏监管报告</strong></font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;根据《国家能源局关于近期重点专项监管工作的通知》（国能监管〔2013〕432号）要求，2014年1月至4月，国家能源局市场监管司会同新能源和可再生能源司、江苏能源监管办、江苏省能源局组成驻点江苏工作组，开展了可再生能源发电项目审批简政放权落实情况专项监管工作。根据驻点情况，形成本次驻点监管报告。</font></p><p><strong><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;一、基本情况</font></strong></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（一）江苏可再生能源发电产业基本情况</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;近年来，江苏可再生能源发电产业发展迅猛、成效显著。截至2013年底，江苏可再生能源发电装机480.46万千瓦，同比增速53.01%, 占全省装机比重达5.84%。其中，风电装机256万千瓦；光伏装机130.4万千瓦（含分布式25.5万千瓦）。2013年，江苏可再生能源发电量为104.67亿千瓦时，同比增速24.55%。其中，风力发电量46.8亿千瓦时；光伏发电量5.97亿千瓦时。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（二）江苏省级层面简政放权总体落实情况</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;江苏省可再生能源发电项目审批简政放权工作在省级层面落实基本实现了“三个到位”：一是贯彻落实到位。国家简政放权有关文件下发后，省政府先后印发了承接工作及取消和下放审批项目的相关文件，进一步优化行政服务环境。二是深化推进到位。省能源局在承接下放项目审批工作的过程中，结合国家要求和江苏实际，同时又将部分风电项目权限、光伏电站和分布式光伏电站备案权限下放到各市发改委，审批手续更为便捷，手续相对简化，效率得到提高。三是优化流程到位。省电力公司对分布式光伏发电并网流程做了相应调整，由市或县供电公司负责，手续进一步简化。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（三）江苏市级及以下层面简政放权总体落实情况</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;各市严格按照简政放权工作要求，进一步优化核准或备案流程，提高服务效率，实现了“五化”并举：一是强化工作落实。各市认真落实上级部门关于取消和下放行政审批事项相关文件要求，确保“放得下，接得住，管得好”。二是深化规划引领。各市均注重可再生能源发展规划，力求建成可再生能源集群化、规模化、多元化、生态化综合开发利用的产业体系。三是优化政策扶持。各市通过加强财政资金扶持、提供金融融资优惠等措施，推进可再生能源快速、有序发展。四是简化服务流程。各市通过细化电网建设规划、加快实施配套电网工程以及主动靠前服务、开辟绿色通道，保证可再生能源项目安全、可靠、便捷、及时并网。五是量化服务期限。各市能源主管部门及电网企业均对项目核准、备案等各个服务环节明确办理内容、程序及时限，业务办理时间较简政放权前大幅缩短。</font></p><p><strong><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;二、存在的问题</font></strong></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;各相关部门和企业在认真贯彻执行简政放权措施和国家可再生能源发电产业政策的同时，仍存在一些问题。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（一）简政放权同步性、系统性需进一步加强</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;一是不同审批部门权限下放不同步。目前，国家能源局、省能源局核准或备案权限下放，但前置审批部门或相关联部门没有同时下放相应审批权限，项目业主仍需赴上级相关部门办理所需手续，其中土地、环评、安全预评价等审批手续相对复杂，导致简政放权的综合成效未能完全体现。能源主管部门只能根据实际情况采取部分临时性措施予以缓解，相关措施的合规性、科学性有待研究，也极易埋下争议隐患。如个别地市发改委采取了“容缺预审”，即对暂缺个别审批前置条件但承诺在一定期限内可按规定补齐的可再生能源发电项目，实行先受理预审的办法，以缩短项目审批时间。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;二是简政放权后有关行政流程的规范性和协调性需要加强。目前，政府对光伏发电项目管理已由核准制转向备案制，但江苏省各市对光伏发电项目备案内容、备案流程等不统一、不规范，给项目业主造成不便，也会影响政府的后续监管和精细化管理。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;另外，江苏省发改委《关于取消和下放行政审批事项实施方案的通知》明确提出“对于实行核准制管理的企业投资项目，取消出具同意项目开展前期工作的意见，在前置审批手续齐备的前提下直接办理项目核准手续”，但由于不同部门之间的配套落实措施不到位、不协调，部分地区反而出现项目业主因无“路条”而无法办理国土、规划等手续的现象。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（二）风电项目核准计划完成率偏低</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;江苏省列入国家能源局“十二五”拟核准风电项目计划的完成率偏低，第一批核准计划项目10个（61万千瓦），已核7个（36.45万千瓦），完成61%；第二批核准计划项目9个（66.55万千瓦），已核准6个（33.58万千瓦），完成50.5%；第三批核准计划项目27个（162.7万千瓦），已核准11个（58.4万千瓦），完成35.9%。国家能源局于2014年取消了江苏“十二五”第一批风电核准项目中超过文件规定期限的龙源南通启东风电二期、中电国际盐城大丰二期陆上风电场、国电新沂河口风力发电场等项目的核准资格。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;项目列入核准计划却迟迟不申请核准，反映出当地对整体规划工作重视不够，“抢占项目资源”的心态导致项目申报期间缺少与土地、环境保护等中长期规划的有效衔接，加之地方相关规划的频繁调整，致使项目建设在实际执行中无法落地。今年被取消核准资格的龙源南通启东风电二期、中电国际盐城大丰二期陆上风电场项目和国电新沂河口风力发电场不能按计划实施开展，原因分别为区域规划调整导致用地性质发生变化、项目选址改为丹顶鹤保护区无法通过环评以及项目影响水利设施运行。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（三）部分项目存在违规建设问题</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;现场检查时发现，部分可再生能源发电企业提前开工，存在违规建设问题（详见下表）。</font></p><p><table align="center" style="border-bottom: medium none; border-left: medium none; border-collapse: collapse; margin-left: 19.1pt; border-top: medium none; border-right: medium none" border="1" cellspacing="0" cellpadding="0">    <tbody>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: windowtext 1pt solid; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="font-family: 仿宋_GB2312; color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">序号</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: windowtext 1pt solid; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="font-family: 仿宋_GB2312; color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">项目名称</font></span></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: windowtext 1pt solid; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="font-family: 仿宋_GB2312; color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">核准日期</font></span></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: windowtext 1pt solid; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="font-family: 仿宋_GB2312; color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">开工日期</font></span></p>            </td>        </tr>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">1</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="font-family: 仿宋_GB2312; color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">龙源大丰陆上风电</font></span></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2011</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">11</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2011</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">8</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>        </tr>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">2</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="font-family: 仿宋_GB2312; color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">国华射阳陆上风电</font></span></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">9</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">4</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>        </tr>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">3</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="font-family: 仿宋_GB2312; color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">华电尚德东台（三期）</font></span></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">6</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">3</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>        </tr>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">4</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="font-family: 仿宋_GB2312; color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">中节能东台太阳能发电有限公司（三期）</font></span></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">11</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">4</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>        </tr>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">5</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="font-family: 仿宋_GB2312; color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">苏美达东台发电有限公司</font></span></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">9</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2012</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">10</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>        </tr>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">6</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="font-family: 仿宋_GB2312; color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">滨海振发太阳能电厂</font></span></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">9</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">4</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>        </tr>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">7</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">南通建海投资有限公司</span><span style="line-height: 200%; color: black; font-size: 12pt">6MW</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">光伏电站</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">9</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">4</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>        </tr>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">8</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">南通市弘煜投资有限公司</span><span style="line-height: 200%; color: black; font-size: 12pt">6MW</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">光伏电站</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">9</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">4</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>        </tr>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">9</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">中节能如皋分公司</span><span style="line-height: 200%; color: black; font-size: 12pt">10MW</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">光伏电站</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">9</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">6</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>        </tr>        <tr>            <td width="43" valign="top" style="border-bottom: windowtext 1pt solid; border-left: windowtext 1pt solid; padding-bottom: 0cm; padding-left: 5.4pt; width: 32.4pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><span style="color: black; font-size: 12pt"><font style="line-height: 200%; font-size: 12pt">10</font></span></p>            </td>            <td width="312" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 234pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">海安鼎辉新能源有限公司</span><span style="line-height: 200%; color: black; font-size: 12pt">15MW</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">光伏电站</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">12</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>            <td width="108" valign="top" style="border-bottom: windowtext 1pt solid; border-left: medium none; padding-bottom: 0cm; padding-left: 5.4pt; width: 81pt; padding-right: 5.4pt; border-top: medium none; border-right: windowtext 1pt solid; padding-top: 0cm">            <p style="line-height: 18pt"><font style="font-size: 12pt"><font style="line-height: 200%"><span style="line-height: 200%; color: black; font-size: 12pt">2013</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">年</span><span style="line-height: 200%; color: black; font-size: 12pt">6</span><span style="line-height: 200%; font-family: 仿宋_GB2312; color: black; font-size: 12pt">月</span></font></font></p>            </td>        </tr>    </tbody></table></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp; （四）可再生能源相关财税政策不完善</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;一是可再生能源电价附加补助资金资格与认定程序周期较长。自2013年2月可再生能源电价附加资金补助目录（第四批）下发后，后续补助目录迟迟未能下发，在此之后已并网发电的可再生能源发电项目无法享受补助。二是可再生能源电价附加补助资金拨付较为滞后。目前财政部门虽较往年已缩短了资金拨付时间，但实际尚未做到按季预拨，结算周期一般滞后3-5月，电网企业每月只能暂按火电的上网标杆电价与光伏发电企业结算，造成企业资金周转困难。三是附加补助资金税收政策有待完善。国家税务总局规定“纳税人取得的中央财政补贴，不属于增值税应税收入，不征收增值税”，但由于财政等相关部门的规定不一致，目前，可再生能源发电企业对附加补助金额均被要求开具增值税发票。此外，因分布式自然人光伏发电无法开具增值税专用发票，只能开具增值税普通发票，根据相关部委要求，江苏省电力公司及其下属供电企业在扣除17%增值税后，将电费余额支付给个人，个人实际取得补贴实际仅为每千瓦时0.359元。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（五）接网办理流程仍需进一步优化</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;目前，接网办理流程较为复杂，可再生能源发电企业反映较多。接入系统项目实行计划与投资全口径管理，特别是110千伏及以上项目需将投资计划上报国网总部审批，接入工程整体流程较长，而可再生能源发电项目建设周期相对较短，造成部分电源项目建成后无法及时并网，一些可再生能源企业为此只得自建接入系统。</font></p><p><strong><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;三、监管意见</font></strong></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（一）增强简政放权的协同性与系统性</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;加强相关主管部门协调，做到同一层面“简政共简，放权同放”，建议梳理和精简能源项目审批前置条件，在“放权”的同时推进“简政”；理顺上下级部门以及监管机构在简政放权中的工作关系，建立规范有序、权责清晰、分工合理、执行顺畅、监管有力的工作机制和管理机制，促进简政放权措施落到实处。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（二）推进核准计划实施，探索电源项目与送出工程同步核准</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;地方能源主管部门应做好风电等可再生能源发电项目核准计划管理相关工作，切实把好项目申报的前期关口。核准计划下达后，要加强项目前期工作协调力度，落实项目核准的条件，确保按计划完成项目核准工作。由于电源项目与送出工程前期工作时间相差较大，为了加快推进电源送出工程进度，缩短前期工程时间，建议探索电源本体项目与送出工程项目同步核准的有效方式。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（三）完善电价补贴相关政策和工作机制</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;建议相关部委进一步梳理、优化资格认定流程，争取按季度下发补助目录，确保符合条件的可再生能源发电企业在并网后的三个月内能确定补助资格；努力规范补助资金结算行为，缩短结算周期，由国家统一规定，明确由电网公司按月预结算，年底清算电费补助资金，保障发电企业的合法权益。同时，相关部委应明确补贴资金是否应缴纳增值税，便于电网企业执行相关政策，给予投资者明确预期。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（四）优化接网办理流程</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;电网企业应严格按照《新建电源接入电网监管暂行办法》规定要求，按照积极服务、简洁高效的原则，优化服务流程，缩短接入时限，减少工作环节，做好并网服务，努力加强可再生能源发电项目与配套接入系统建设的同步性。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;（五）建立机制，强化简政放权后续监管</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;应建立地方能源主管部门与监管派出机构的信息共享机制，密切配合、及时沟通、协调联动。加快相关监管政策法规和规范性文件的制定，明确对项目从开工建设、接入电网到竣工投产全过程监管的工作重点、监管内容和处罚措施，使监管工作有法可依。建立监管派出机构与地方能源主管部门的联合执法机制, 加强可再生能源发电产业规划的落实，引导和约束项目投资的有序实施，防止可再生能源项目过度建设和无序竞争。对于发现的违规建设项目，江苏能源主管部门应尽快研究提出防范措施，上报我局，同时进一步做好能源项目全过程管理，防止“未批先建”、“核准未建”、“未按核准要求建设”等问题的发生。</font></p><p><font style="line-height: 200%; font-size: 12pt">&nbsp;&nbsp;&nbsp;&nbsp;</font><a target="_blank" href="http://zfxxgk.nea.gov.cn/auto92/201407/P020140707546593701884.doc"><font style="font-size: 12pt">附件: 江苏省风电、光伏发电项目核准或备案流程</font></a></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

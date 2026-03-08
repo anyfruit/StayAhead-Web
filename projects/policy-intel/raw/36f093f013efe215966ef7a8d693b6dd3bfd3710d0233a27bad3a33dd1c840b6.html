@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<title>政府信息公开目录---国家能源局---国家能源局综合司关于切实做好防灾避险和受灾群众转移安置电力保障工作的紧急通知 国能综安全[2016]487号</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script src="../../images/daublogic.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+
+<style type="text/css">
+<!--
+
+.STYLE5 {
+    color: #006699;
+    font-size: 14px;
+    font-weight: bold;
+}
+td {
+    padding: 4px;
+}
+
+.table1 {
+    border: 1px solid #71AEE7;
+}
+
+.STYLE9 {
+    color: #006699;
+    font-size: 12px;
+}
+
+.STYLE10 {
+    color: #666666;
+}
+-->
+</style>
+</head>
+
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+	<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+	<div class="hr_10"></div>
+	<div class="channel-page">
+		<div class="article-box">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="article-content">
+            <table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="35" class="STYLE5">目录项的基本信息</td>
+    </tr>
+  </tbody></table>
+            	<table width="800" cellspacing="0" cellpadding="0" border="0" class="table1">
+<tbody><tr>
+        <td width="131" height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">公开事项名称:</span></td>
+      <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">国家能源局综合司关于切实做好防灾避险和受灾群众转移安置电力保障工作的紧急通知 国能综安全[2016]487号 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">索引号: </span></td>
+        <td width="290" height="28" bgcolor="#EEFCFF" align="left" class="STYLE9">000019705/2016-00342 </td>
+        <td width="75" bgcolor="#EEFCFF" align="left"><span class="STYLE10">主办单位:</span></td>
+        <td width="302" bgcolor="#EEFCFF" align="left" class="STYLE9">国家能源局 </td>
+    </tr>
+      <tr>
+        <td height="28" bgcolor="#EEFCFF" align="right"><span class="STYLE10">制发日期:</span></td>
+        <td height="28" bgcolor="#EEFCFF" align="left" class="STYLE9" colspan="3">2016-08-04 </td>
+    </tr>
+    </tbody></table>
+<table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td height="30">&nbsp;</td>
+    </tr>
+  </tbody></table>
+  
+<table width="800" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td><span class="font_14 line25 STYLE8"><p>　　</p><p align="center"><img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020160808523841968600.png" src="./W020160808523841968600.png" /></p><p align="center"><font face="楷体,楷体_GB2312" style="line-height: 200%; font-size: 12pt">国能综安全[2016]487号</font></p><p align="center">　　<img style="border-right-width: 0px; border-top-width: 0px; border-bottom-width: 0px; border-left-width: 0px" alt="" oldsrc="W020160808523841966040.png" src="./W020160808523841966040.png" /></p><p align="center">　　<font style="line-height: 200%; font-size: 18pt"><strong>国家能源局综合司关于切实做好防灾避险和受灾 </strong></font></p><p align="center"><font style="line-height: 200%; font-size: 18pt"><strong>　　群众转移安置电力保障工作的紧急通知 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">各派出机构，大坝中心，全国电力安全生产委员会企业成员单位： </font></p><p><font style="line-height: 200%; font-size: 12pt">　　为认真贯彻落实党中央、国务院领导同志关于防汛抗洪抢险救灾工作的重要批示指示和国务院办公厅《关于切实做好防灾避险和受灾群众转移安置工作的紧急通知》（国办发明电〔2016〕13号）精神，进一步做好电力防灾避险和受灾群众转移安置电力保障工作，现将有关事项通知如下： </font></p><p><font style="line-height: 200%; font-size: 12pt">　<strong>　一、高度重视，切实加强防灾避险工作的组织领导</strong> </font></p><p><font style="line-height: 200%; font-size: 12pt">　　当前，全国已进入“七下八上”防汛最关键时期，强降雨、强台风等极端灾害性天气仍有可能发生，防汛抗洪抢险救灾形势依然严峻。党中央、国务院对此高度重视，习近平总书记作了重要讲话，李克强总理作了重要批示指示。各单位要认真贯彻落实党中央、国务院关于防汛抗洪抢险救灾工作决策部署，高度重视，强化组织领导，始终坚持把保障人民群众生命安全摆在首要位置。要充分认识当前防汛抗洪工作的复杂性、严峻性、艰巨性，时刻保持清醒头脑，防止麻痹思想和侥幸心理，坚持预防为主，进一步强化措施，以对党和人民高度负责的精神，切实做好防灾避险工作。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>二、加强管理，扎实做好电力企业防灾避险工作 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　各单位要认真落实《国家能源局综合司关于进一步做好电力行业山洪和地质灾害防御工作的通知》（国能综安全〔2016〕390号）等系列文件要求，结合当前防汛形势，扎实抓好各方面工作。一是对灾害易发地区重要线路走廊、变电站、水电站和电力建设工程现场，深入开展隐患排查治理，强化灾害危险性评估和应急处置措施论证，严防洪涝、滑坡、泥石流等灾害引发安全事故。二是密切跟踪和监测灾情发展趋势，加强分析研判，做好灾害监测预警预报，突出抓好电力工程建设项目、水电站大坝安全监测，落实各项安全保障措施。三是当预判可能发生威胁企业员工生命安全的重大险情隐患时，要坚决、迅速采取一切必要手段，组织处于危险区域人员提前转移。四是积极组织开展针对洪涝、滑坡、泥石流灾害识灾防灾、避险自救等知识的宣传普及，特别是在山洪和地质灾害高易发区内的电力企业、电力建设单位，要着力强化一线人员防灾避险意识，提高自救互救能力。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　<strong>　三、落实措施，全力做好抢险救灾电力保障工作 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　各单位要认真履行社会责任，继续发扬电力行业优良传统，积极作为，主动配合地方人民政府、有关部门和单位全力做好抢险救灾和受灾群众转移安置电力保障工作。一是根据灾害情况，健全工作机制，做好应急准备，统一安排抢修力量，统筹调配应急装备和物资，确保做到抢险救灾电力保障工作有力、及时、可靠。二是全力做好受灾群众转移安置供电服务，要在受灾群众转移安置点设立供电服务机构，简化灾后重建、新建临时性用电业务环节，采取有效措施，加快供电速度，做到受灾群众转移安置供电设施与基础设施同时施工，同时使用，确保安全可靠。三是加强受灾群众转移安置点用电安全宣传，充分利用广播、电视、报刊等传统媒体和互联网、微博等新媒体，大力宣传电力安全知识，严防触电、火灾等事故发生，确保安置点用电安全。四是做好电力系统抢修恢复工作，提高电力抢修恢复过程中综合研判、方案制定、队伍调用、物资调配各环节反应速度，确保第一时间恢复受灾地区供电。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　<strong>四、强化应急管理，大力推进电力应急能力建设 </strong></font></p><p><font style="line-height: 200%; font-size: 12pt">　　电力企业要将防汛抗洪抢险救灾工作应急管理纳入本单位应急体系，建立快速反应、处置有效的应急响应机制，组织制修订相应的专项应急预案和现场处置方案，针对防汛抗洪重点工作，开展应急培训和演练。要加强电力应急队伍管理，抓好应急队伍训练，改善技术装备，提高队伍快速反应、协同作战和远程机动能力。要强化电力应急保障能力建设，结合本地区灾害特点，充分考虑防汛抗洪抢险救灾工作需求，不断完善救灾物资储备，做到数量充足、品种齐全、质量可靠。要建立跨地区、跨单位的电力物资储备、调拨和紧急配送机制，确保应急情况下快速投入使用。派出机构要加强电力应急工作的监管，指导、督促电力企业防汛抗洪抢险救灾应急能力建设，促进电力行业突发事件管理水平和应对能力稳步提高。 </font></p><p><font style="line-height: 200%; font-size: 12pt">　　</font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　国家能源局综合司 </font></p><p align="right"><font style="line-height: 200%; font-size: 12pt">　　2016年8月4日 </font></p></span></td>
+    </tr>
+  </tbody></table>
+  
+  <table width="700" cellspacing="0" cellpadding="0" border="0">
+    <tbody><tr>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody></table>  
+  	
+			</div>
+			<div class="back-top"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>		
+		</div>
+		<div id="id_appendix" class="article-other" style="display:none">
+			<div class="hr_10"></div>
+			<div class="hr_10"></div>
+            <div class="title-other">附件名称</div>
+<ul>
+
+
+
+
+</ul>
+<div class="clear"></div>
+		</div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+		<div class="hr_10"></div>
+	</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+<SCRIPT language="javascript"> 
+<!--
+runDaubLogic();
+if(document.getElementById("id_appendix1") != null)
+{
+	document.getElementById("id_appendix").style.display = "block";
+}
+//-->
+</SCRIPT>
+</body>
+</html>

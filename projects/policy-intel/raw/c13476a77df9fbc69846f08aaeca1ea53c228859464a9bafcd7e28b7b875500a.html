@@ -1,0 +1,231 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="139519859.12.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11247.139519859"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局关于征集“十四五”能源发展意见建议的公告" />
+<meta name="PubDate" content="2020-11-16 17:13:04" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+国家能源局关于征集“十四五”能源发展意见建议的公告---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局关于征集“十四五”能源发展意见建议的公告
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2020-11-16
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　“十四五”时期是我国全面建成小康社会、实现第一个百年奋斗目标之后，乘势而上开启全面建设社会主义现代化国家新征程、向第二个百年奋斗目标进军的第一个五年。能源是现代化建设的重要基础和动力，谋划好“十四五”能源发展至关重要。遵照习近平总书记关于“十四五”规划编制工作要开门问策、集思广益，把加强顶层设计和坚持问计于民统一起来，齐心协力把“十四五”规划编制好的重要指示精神，国家能源局公开征求对“十四五”能源规划研究编制工作的意见建议。现将有关事项公告如下。</p>
+<p><strong>　　一、活动时间</strong></p>
+<p>　　2020年11月16日至11月30日。</p>
+<p><strong>　　二、内容主题</strong></p>
+<p>　　请社会各界主要围绕落实中共中央关于制定国民经济和社会发展第十四个五年规划和二〇三五年远景目标的建议，在更高起点上推动“四个革命、一个合作”能源安全新战略走深走实，全面构建清洁低碳、安全高效的能源体系，就“十四五”能源发展的阶段性目标和任务举措提出意见和建议，包括但不限于以下方面：</p>
+<p>　　（一）能源安全保障。能源多元供给，能源产供储销体系建设，能源清洁高效开发，能源基础设施建设与安全等。</p>
+<p>　　（二）能源绿色低碳发展。支撑“二氧化碳排放力争于2030年前达到峰值”的阶段性目标和任务举措，能源清洁低碳安全高效利用，用能权、碳排放权市场化交易，节能减排等。</p>
+<p>　　（三）智慧能源系统建设。能源数字化、智能化发展，智慧能源创新示范等。</p>
+<p>　　（四）能源区域协调发展。能源资源合理配置，能源区域布局优化，城乡能源协调发展，能源民生保障，农村能源变革，边远地区能源供应等。</p>
+<p>　　（五）能源科技创新。能源科技创新能力建设，先进适用技术发展，关键核心技术创新与应用示范等。</p>
+<p>　　（六）能源改革。激发各类市场主体活力，能源行业竞争性环节市场化改革，现代能源市场体系建设，电力、油气体制机制改革等。</p>
+<p>　　（七）能源国际合作。开放条件下的能源安全，生态环保国际合作等。</p>
+<p><strong>　　三、参与方式</strong></p>
+<p>　　（一）平台留言。本次网上意见征求活动，分别在国家能源局官方网站、国家能源局微信公众号、中国电力报、中国电力新闻网等各类媒体平台上开设“十四五”能源规划建言专栏，广大网友可通过平台留言提出意见建议。</p>
+<p>　　（二）发送电子邮件。篇幅较长的建议文稿可通过电子邮件发至邮箱：gh@nea.gov.cn （主题注明“‘十四五’能源规划建言献策+关键词”）。</p>
+<p>　　（三）来信来函。意见建议纸质材料可邮寄至国家能源局发展规划司。邮寄地址：北京市西城区月坛南街新华大厦806室，邮政编码：100824（封面注明“‘十四五’能源规划建言献策”字样）。</p>
+<p><strong>　　四、成果运用</strong></p>
+<p>　　国家能源局负责组织实施本次活动，汇总整理社会各界提出的意见和建议，并进行认真研究，充分参考吸纳到“十四五”能源规划编制工作中。</p>
+<p>　　欢迎广大群众和社会各界积极参与，提供宝贵意见建议，共绘“十四五”能源发展蓝图。</p>
+<p></p>
+<p></p>
+<p></p>
+<p style="TEXT-ALIGN: right" align="right">　　国家能源局</p>
+<p style="TEXT-ALIGN: right" align="right">　　2020年11月16日</p>
+<p align="center"></p>
+<p align="center"><a title="" href="http://www.nea.gov.cn/hudong/mailbox/14-5jianyan/index.htm" target="_blank"><img id="{08BA4591-4164-434A-B538-9E342E9B3086}" title="" style="HEIGHT: 50px; WIDTH: 228px" border="0" src="139519859_16055179064301n.jpg" align="center" sourcename="本地文件" sourcedescription="编辑提供的本地文件" /></a></p>
+<p style="TEXT-ALIGN: center" align="center"> </p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

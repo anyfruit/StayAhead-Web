@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="137125033.13.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.11247.137125033"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="为新能源持续健康发展提供科学有力保障" />
+<meta name="PubDate" content="2018-04-20 14:54:19" />
+<meta name="ContentSource" content="中国电力报" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.xinhuanet.com/global/js/pageCore.js"></script>
+<title>
+为新能源持续健康发展提供科学有力保障---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+为新能源持续健康发展提供科学有力保障
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2018-04-20
+</span>
+<span class="author">
+来源：中国电力报
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p style="TEXT-ALIGN: center" align="center"><strong><font color="blue">为新能源持续健康发展提供科学有力保障</font></strong></p>
+<p style="TEXT-ALIGN: center; COLOR: blue" align="center"><strong><font color="blue">——电力规划设计总院党委书记、院长谢秋野就全国新能源消纳监测预警中心有关情况答记者问</font></strong></p>
+<p>    4月10日，全国新能源消纳监测预警中心在电力规划设计总院（以下简称“电规总院”）挂牌成立。成立仪式后，电规总院党委书记、院长谢秋野接受《中国电力报》记者专访，对全国新能源消纳监测预警中心的建设背景、职能作用及发展目标进行了深入细致解析。</p>
+<p>    <strong><font color="blue">《中国电力报》：为什么要成立全国新能源消纳监测预警中心？</font></strong></p>
+<p>    谢秋野：党的十九大报告提出，要壮大清洁能源产业，构建清洁低碳、安全高效的能源体系。作为清洁能源的重要组成，我国新能源发电在快速规模化发展的同时，也面临着消纳利用不充分、区域发展不均衡等问题。新能源产业发展瓶颈开始从技术装备和开发建设能力约束，向电力系统消纳能力和运行机制等方面制约转变。未来新能源发展的核心是通过系统优化实现新能源与系统的协调融合发展，充分发挥新能源绿色、低碳、低边际成本的价值。</p>
+<p>    新能源发电项目与电力系统运行耦合的机理相对复杂，传统的仅依靠事后监测调控的宏观统计方法已经难以满足新能源快速发展的形势需要，亟需建立全面科学准确的全国新能源消纳监测预警体系，提升事前预警能力，科学预测评估未来新能源消纳水平，有针对性的提出发展规划和政策措施建议，促进新能源高质量发展。</p>
+<p>    为深入贯彻落实党中央、国务院关于推动能源绿色发展的部署要求，按照国务院关于解决弃风弃光问题有关工作部署和国家发展改革委、国家能源局印发的《解决弃水弃风弃光问题实施方案》要求，国家能源局决定建设“全国新能源电力消纳监测预警平台”，旨在建立科学化常态化的新能源产业监测预警机制。</p>
+<p>    全国新能源电力消纳监测预警平台是在国家能源局管理和指导下建立的公益性、开放式、专业化的信息平台。平台将在广泛收集电网企业、新能源企业以及相关咨询机构定期发布的监测数据的基础上，综合各方意见，全面客观反映全国新能源发展和消纳状况，并通过电力规划数据滚动分析，对未来新能源发展和消纳前景进行系统性研判。考虑到电规总院在专业技术、人才队伍保障等方面拥有着良好的基础，国家能源局决定将全国新能源消纳监测预警平台的建设、运行和管理等工作交由电规总院挂牌成立的全国新能源消纳监测预警中心承担。</p>
+<p>    <font color="blue"><strong>《中国电力报》：全国新能源消纳监测预警中心将如何服务新能源发展？</strong></font></p>
+<p>    谢秋野：全国新能源消纳监测预警中心将对全国各地区新能源消纳状况进行按月监测、按季评估、按年预警，对各地区新能源并网、发电、消纳等情况进行常态化月度监测，对电力市场交易中的新能源占比、跨省跨区通道输送新能源占比，以及系统调峰能力等进行定期专项监测。在此基础上，运用科学方法与手段，定量预测研判季度、年度及未来1～3年各地区新能源消纳前景，提出各地区弃电率、弃电量、利用小时数等新能源消纳指标预测结果，并对消纳受限原因进行分析，为国家能源主管部门优化新能源发展规模和布局提供科学的决策依据。</p>
+<p>    <font color="blue"><strong>《中国电力报》：下一步，全国新能源消纳监测预警中心将重点开展那些工作？</strong></font></p>
+<p>    谢秋野：全国新能源消纳监测预警中心将根据国家能源局要求，重点按照以下思路开展工作：</p>
+<p>    一是开发完善科学准确的分析预测模型，建立新能源消纳评估综合指标体系。针对目前大规模分散的、出力随机波动的新能源发电特性，尽快开发完善适应性更好、精度更高的全时域、多区域联合优化仿真模型，为科学准确预警提供技术支撑。同时，从系统的运行效率和经济性最优的角度，提出新能源消纳所涉及的不同地域范围、时间范围和消纳环节的一系列综合指标，来全面衡量一个地区新能源消纳利用水平。</p>
+<p>    二是建立多方会商的工作机制，搭建开放共享的信息平台。监测预警平台拟采用多方会商形式，组织地方能源主管部门、电网企业、新能源发电企业和相关咨询机构，对新能源消纳预警初步结果和消纳受限原因等共同进行分析研判，充分吸纳各方意见，形成促进新能源消纳的共识；在遵守相关信息安全法律法规的前提下，电网公司、新能源发电企业、相关咨询机构将通过平台实现数据的互联共享。平台研究成果经国家能源局审核后，采取适当方式向社会发布。</p>
+<p>    三是做好与现有可再生能源信息统计体系的协调衔接。目前，相关技术咨询机构已经承担了部分新能源项目的信息统计报送工作，形成了常态化机制，为建立全国新能源消纳监测预警机制提供了很好的基础。在充分利用已有的信息渠道和数据的基础上，平台主要侧重于从电力系统整体角度，对未来新能源消纳趋势进行分析研判。因此，我们希望与相关技术咨询机构加强合作，共同为全国新能源的健康可持续发展服务。</p>
+<p>    目前，电规总院充分调动全院的精英力量，投入大量人力物力，成立了专业化的团队，将充分发挥专业技术优势，持续为新能源行业管理和行业发展提供全方位服务，为推动我国能源行业健康发展做出新的更大贡献。</p>
+<p></p>
+<p> </p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>

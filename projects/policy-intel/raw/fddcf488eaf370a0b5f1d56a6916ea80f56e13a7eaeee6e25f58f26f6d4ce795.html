@@ -1,0 +1,224 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="publishid" content="1310540855.11.3.0"/><meta name="pageid" content="11200.1176.0.0.1117575.0.0.0.0.0.115104.1310540855"/>
+<meta name="SiteName" content="国家能源局" />
+<meta name="SiteDomain" content="www.nea.gov.cn" />
+<meta name="SiteIDCode" content="bm62000002号" />
+<meta name="ArticleTitle" content="国家能源局科技司、科技部高新司负责同志就《“十四五”能源领域科技创新规划》答记者问" />
+<meta name="PubDate" content="2022-04-02 09:29:38" />
+<meta name="ContentSource" content="国家能源局" />
+<meta name="description" content="国家能源网" />
+<meta name="keywords" content="国家能源网" />
+<script src="http://www.news.cn/global/js/pageCore.js"></script>
+<title>
+国家能源局科技司、科技部高新司负责同志就《“十四五”能源领域科技创新规划》答记者问---国家能源局
+</title>
+<link href="http://www.nea.gov.cn/static/default/css/public/master_nyj_v1.0.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/static/default/css/article.css" rel="stylesheet" type="text/css" />
+<link href="http://www.nea.gov.cn/2015nyj/xinban/topbase.css" rel="stylesheet" />
+<script src="http://www.nea.gov.cn/static/default/js/public/jquery-1.9.1.min.js" type="text/javascript"></script>
+<script language="javascript">
+$(document).ready(function(){　
+
+var lefttmp = new Image();
+lefttmp.src= "http://www.xinhuanet.com/photo/static/arr_left.cur";
+var righttmp = new Image();
+righttmp.src= "http://www.xinhuanet.com/photo/static/arr_right.cur";
+leng = $("a",$("#div_currpage")).length;
+	
+if(leng!=0)
+//curr里有a标签==稿件不止一页
+	{
+
+		//看一共有多少个a标签
+		leng = leng -1;
+		var nextLin  = $("a",$("#div_currpage"))[leng].href;//对于多页的情况，取得下一页的地址
+		var oneword = location.href+"#";
+		if(nextLin==oneword)
+		{
+		leng = leng -1;
+		nextLin  = $("a",$("#div_currpage"))[leng].href;
+		}
+		var currurl = location.href;//当前页链接地址<meta http-equiv="expires" content="Sunday 26 October 2011 01:00 GMT" /> 
+				
+		var underpd = currurl.substring(currurl.indexOf("c_")+2,currurl.indexOf(".htm"));	
+		if (underpd.indexOf("_")==-1)
+			{
+
+			prevLink = location.href;//如果是文章首页，则左键仍是替换到本页面
+			nextLink = $("a",$("#div_currpage"))[0].href;      //下一页的赋值
+			setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+		}
+
+	else
+		//是末页，http://news.xinhuanet.com/photo/2011-08/06/c_121822530.htm
+		{
+			//当前页分页号判断
+			var currnum = currurl.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlineindex = currurl.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			//下一页的分页号
+			var nextnum = nextLin.indexOf(".htm");//链接中第一次出现.htm的位置
+			var underlinenext = nextLin.lastIndexOf("_")+1; //下划线甄别标识，第一页则不是下划线
+			var undernum = nextLin.substr(nextLin.indexOf("c_")).split("_").length-1;
+			
+			var temp = currurl.substring(underlineindex,currnum);//当前页的分页号
+			var nexttemp = 	nextLin.substring(underlinenext,nextnum);//最后a标签的分页号
+			var boolx = parseInt(temp,10)>parseInt(nexttemp,10);
+			
+			if((boolx)||(undernum==1))//末页
+
+					{
+					
+						if($("img",$("a",$("#content"))).length==0)//没有带链接的图片
+			
+							{
+								prevLink = nextLin;
+									if(undernum==1)
+									{
+										nextLink = nextLin;
+									}
+									else
+									{
+										nextLink = prevLink.substr(0,(prevLink.lastIndexOf("_")))+".htm";
+									}
+								setTimeout("window.opener=null;window.location.href='"+nextLink+"'",60000);//30秒跳转到下一页
+							}
+			
+						else//末页正文图片有链接
+							{
+								prevLink = nextLin;
+								nextLink = $("a",$("#content"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							}
+
+					}
+
+				else//不是末页
+					{
+
+							prevLink = $("a",$("#div_currpage"))[0].href;//把正文第一个带链接的链接地址赋给下一页
+							nextLink = nextLin;//把正文最后一个带链接的链接地址赋给下一页
+					}
+
+		}
+	}
+else
+//只有一页
+	{
+		prevLink = location.href;
+		nextLink = location.href;
+	}
+
+document.onkeydown = pageEvent;
+  function pageEvent(evt) {
+    evt = evt || window.event;
+    var key = evt.which || evt.keyCode;
+    if (key == 37) location = prevLink;
+    if (key == 39) location = nextLink;
+  };
+		
+		var lefturl		= prevLink;
+		var righturl	= nextLink;
+		var imgurl		= righturl;
+
+			$("#content img").each(function(){ 
+				var width = $(this).width();
+				var thisImage=$(this); 
+				//alert("01");
+				$(thisImage)[0].onmousemove=function(){
+					
+					if(event.offsetX<width/2){
+					
+						this.style.cursor	= 'url('+lefttmp.src+'),auto';
+						imgurl				= lefturl;
+					}
+					
+					else{
+					
+						this.style.cursor	= 'url('+righttmp.src+'),auto';
+						imgurl				= righturl;
+					}
+					
+	                                                }
+	               
+				$(thisImage)[0].onmouseup=function(){
+					top.location=imgurl;
+	
+				}   
+             });
+　　　　
+　　	});
+</script>
+</head>
+<body>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/topnav.js" type="text/javascript"></script>
+<div class="main-colum">
+<div class="now-site">您当前位置：<a href="http://www.nea.gov.cn/" target="_blank">首页</a> > 正文</div>
+<div class="channel-page">
+<div class="article-title">
+<div class="hr_10"></div>
+<div class="titles">
+国家能源局科技司、科技部高新司负责同志就《“十四五”能源领域科技创新规划》答记者问
+</div>
+<div class="hr_10"></div>
+<span class="times">
+发布时间：2022-04-02
+</span>
+<span class="author">
+来源：国家能源局
+</span>
+<span class="switchsize"><b class="bigger">大</b><b class="medium">中</b><b class="smaller">小</b></span>
+<div class="arrow"></div>
+</div>
+<div class="article-box">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="article-content">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td align="left" valign="top">
+<p>　　近期，国家能源局、科学技术部印发了<a href="http://zfxxgk.nea.gov.cn/2021-11/29/c_1310540453.htm" target="_blank"><font color="blue">《“十四五”能源领域科技创新规划》（国能发科技〔2021〕58号，以下简称《规划》）</font></a>。国家能源局科技司、科技部高新司负责同志就《规划》有关情况回答了记者的提问。</p>
+<p><strong>　　一、《规划》出台的背景是什么？</strong></p>
+<p>　　能源是攸关国家安全和发展的重点领域。我国已连续多年成为世界上最大的能源生产国和消费国。在“碳达峰、碳中和”目标、生态文明建设和“六稳六保”等总体要求下，我国能源发展面临保安全、转方式、调结构、补短板等严峻挑战，对科技创新的需求比以往任何阶段都更为迫切。经过前两个五年规划期，我国初步建立了重大技术研发、重大装备研制、重大示范工程、科技创新平台“四位一体”的能源科技创新体系，按照集中攻关一批、示范试验一批、应用推广一批“三个一批”的路径，推动能源技术革命取得了重要阶段性进展，有力支撑了重大能源工程建设，对保障能源安全、促进产业转型升级发挥了重要作用。</p>
+<p>　　进入“十四五”时期，在能源革命和数字革命双重驱动下，全球新一轮科技革命和产业变革方兴未艾。能源科技创新进入持续高度活跃期，可再生能源、非常规油气、核能、储能、氢能、智慧能源等一大批新兴能源技术正以前所未有的速度加快迭代，成为全球能源向绿色低碳转型的核心驱动力，推动能源产业从资源、资本主导向技术主导转变，对世界地缘政治格局和经济社会发展带来重大而深远的影响。</p>
+<p>　　但与此同时，我国能源科技创新与世界能源科技强国和引领能源革命的内在要求相比还存在明显差距，突出表现为：<strong>一是</strong>部分能源技术装备尚存短板。关键零部件、专用软件、基础材料等大量依赖国外。<strong>二是</strong>能源技术装备长板优势不明显。能源领域原创性、引领性、颠覆性技术偏少，绿色低碳技术发展难以有效支撑能源绿色低碳转型。<strong>三是</strong>推动能源科技创新的政策机制有待完善。重大能源科技创新产学研“散而不强”，重大技术攻关、成果转化、首台（套）依托工程机制、容错以及标准、检测、认证等公共服务机制尚需完善。必须充分发挥科技创新引领能源发展第一动力作用，立足能源产业需求，着眼能源发展未来，健全科技创新体系、夯实科技创新基础、突破关键技术瓶颈，为推动能源技术革命，构建清洁低碳、安全高效的能源体系提供坚强保障。</p>
+<p>　　为此，国家能源局、科技部共同编制印发了《规划》，提出了“十四五”时期能源科技创新的总体目标，按照集中攻关、示范试验和应用推广“三个一批”的路径确定了相关任务，制定了技术路线图，结合“十四五”能源发展和项目布局，部署了相关示范工程，有效承接示范应用任务，并明确了相关政策措施。</p>
+<p><strong>　　二、请问“十四五”时期能源科技创新的总体要求和主要目标是什么？</strong></p>
+<p>　　《规划》以习近平新时代中国特色社会主义思想为指导，深入贯彻党的十九大和十九届历次全会精神，全面落实“四个革命、一个合作”能源安全新战略和创新驱动发展战略，聚焦保障能源安全、促进能源转型、引领能源革命和支撑“碳达峰、碳中和”目标等重大需求，坚持创新在能源发展全局中的核心地位，统筹发展与安全，以实现能源科技自立自强为重点，以完善能源科技创新体系为依托，着力补强能源技术装备“短板”和锻造能源技术装备“长板”，支撑增强能源持续稳定供应和风险管控能力，引领清洁低碳、安全高效的能源体系建设。</p>
+<p>　　《规划》遵循“补强短板，支撑发展”“锻造长板，引领未来”“依托工程，注重实效”“协同创新，形成合力”的基本原则，立足当前、着眼长远，提出了“十四五”时期能源科技创新的总体目标为：能源领域现存的主要短板技术装备基本实现突破；前瞻性、颠覆性能源技术快速兴起，新业态、新模式持续涌现，形成一批能源长板技术新优势；适应高质量发展要求的能源科技创新体系进一步健全；能源科技创新有力支撑引领能源产业高质量发展。《规划》从引领新能源占比逐渐提高的新型电力系统建设、支撑在确保安全的前提下积极有序发展核电、推动化石能源清洁低碳高效开发利用、促进能源产业数字化智能化升级等方面提出了相关具体目标。</p>
+<p><strong>　　三、《规划》部署了哪些重点任务？</strong></p>
+<p>　　《规划》围绕先进可再生能源、新型电力系统、安全高效核能、绿色高效化石能源开发利用、能源数字化智能化等方面，确定了相关集中攻关、示范试验和应用推广任务，以专栏形式部署了相关示范工程，并制定了技术路线图。</p>
+<p>　　<strong>一是</strong>先进可再生能源发电及综合利用技术方面。提出聚焦大规模高比例可再生能源开发利用，研发更高效、更经济、更可靠的水能、风能、太阳能、生物质能、地热能以及海洋能等可再生能源先进发电及综合利用技术，支撑可再生能源产业高质量开发利用；攻克高效氢气制备、储运、加注和燃料电池关键技术，推动氢能与可再生能源融合发展。</p>
+<p>　　<strong>二是</strong>新型电力系统及其支撑技术方面。提出加快战略性、前瞻性电网核心技术攻关，支撑建设适应大规模可再生能源和分布式电源友好并网、源网荷双向互动、智能高效的先进电网；突破能量型、功率型等储能本体及系统集成关键技术和核心装备，满足能源系统不同应用场景储能发展需要。</p>
+<p>　　<strong>三是</strong>安全高效核能技术方面。提出围绕提升核电技术装备水平及项目经济性，开展三代核电关键技术优化研究，支撑建立标准化型号和型号谱系；加强战略性、前瞻性核能技术创新，开展小型模块化反应堆、（超）高温气冷堆、熔盐堆等新一代先进核能系统关键核心技术攻关；开展放射性废物处理处置、核电站长期运行、延寿等关键技术研究，推进核能全产业链上下游可持续发展。</p>
+<p>　　<strong>四是</strong>绿色高效化石能源开发利用技术方面。提出聚焦增强油气安全保障能力，开展常规油气和非常规油气勘探开发、输运和炼化领域相关关键核心技术攻关，有效支撑油气勘探开发和天然气产供销体系建设。聚焦煤炭绿色智能开采、重大灾害防控、分质分级转化、污染物控制等重大需求，形成煤炭绿色智能高效开发利用技术体系。突破燃气轮机相关瓶颈技术，提升燃气发电技术水平。</p>
+<p>　　<strong>五是</strong>能源系统数字化智能化技术方面。提出聚焦新一代信息技术和能源融合发展，开展能源领域用数字化、智能化共性关键技术研究，推动煤炭、油气、电厂、电网等传统行业与数字化、智能化技术深度融合，开展各种能源厂站和区域智慧能源系统集成试点示范，引领能源产业转型升级。</p>
+<p><strong>　　四、《规划》提出了哪几个方面的保障措施？</strong></p>
+<p>　　为确保“十四五”期间能源科技创新工作有序开展，《规划》围绕创新协同机制、创新平台体系、成果示范应用、企业主体地位、技术标准体系、规划资金支持、科技国际合作、科技人才培养等8个方面，提出了相关保障措施。</p>
+<p>　　<strong>一是</strong>健全能源科技创新协同机制。在加强部门协同基础上，指导地方完善能源科技配套政策，支持建立跨领域、跨学科的创新联合体。<strong>二是</strong>完善能源科技创新平台体系。建立健全国家、部门、地方、企业各级各类能源科技创新平台体系，构建开放合作、共创共享创新生态圈。<strong>三是</strong>推动能源科技成果示范应用。完善能源装备首台（套）政策，鼓励地方、用户制定配套措施，以“凡有必用”原则推进示范应用。<strong>四是</strong>突出企业技术创新主体地位。鼓励各类所有制企业围绕能源产业链、创新链开展强强联合和产学研深度协作，集中突破关键核心技术。<strong>五是</strong>优化能源行业技术标准体系。加快能源新型标准体系建设，培育发展社会团体标准，推进能源标准国际化。<strong>六是</strong>加大能源科技资金支持力度。吸引各类社会资本投资能源科技领域。<strong>七是</strong>加强能源科技创新国际合作。立足开放条件下自主创新，积极参与能源科技领域多边机制和国际组织的务实合作。<strong>八是</strong>加速能源科技创新人才培养。依托重大能源工程加速技术研发、技术管理、成果转化等方面的中青年骨干人才培养，满足跨学科专业人才供给。</p>
+<p>　　</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="back-top"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+<div class="article-other">
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+
+<div class="clear"></div>
+</div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+<div class="hr_10"></div>
+</div>
+</div>
+<script src="http://www.nea.gov.cn/2015nyj/xinban/bottom.js" type="text/javascript"></script>
+<script src="http://www.nea.gov.cn/static/default/js/public/article-font.js" type="text/javascript"></script>
+</body>
+</html>
